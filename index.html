@@ -897,11 +897,30 @@ html,body{overscroll-behavior-y:none}
 #ptr.ready #ptrArrow{transform:rotate(180deg)}
 #ptr.refreshing #ptrArrow{animation:ptrSpin .7s linear infinite}
 @keyframes ptrSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+/* ===== v3.2 价格/记账设备密码锁 ===== */
+#pinLockModal{position:fixed;inset:0;z-index:500;background:rgba(2,8,16,.9);display:flex;align-items:center;justify-content:center;padding:22px;box-sizing:border-box}
+#pinLockModal[hidden]{display:none}
+.pinbox{width:100%;max-width:340px;background:#0a1a2e;border:1px solid var(--line2);border-radius:20px;padding:26px 22px calc(20px + env(safe-area-inset-bottom,0px));color:#e8f4ff;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.pinbox .pin-ico{font-size:34px;line-height:1}
+.pinbox h3{margin:10px 0 4px;font-size:20px}
+.pinbox .pin-sub{color:var(--dim);font-size:13.5px;line-height:1.6;margin:0 0 6px}
+.pin-dots{display:flex;justify-content:center;gap:13px;margin:18px 0 6px}
+.pin-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #3d6a94;background:transparent;box-sizing:border-box}
+.pin-dots i.on{background:#7dd3fc;border-color:#7dd3fc}
+.pin-msg{min-height:22px;font-size:14px;color:#ff9d8a;font-weight:700;margin:4px 0 8px}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.pin-pad button{min-height:60px;border-radius:14px;border:1px solid var(--line2);background:#0e2238;color:#e8f4ff;font-size:24px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pin-pad button:active{background:#16406b}
+.pin-pad button.pin-fn{font-size:15px;color:var(--dim);background:transparent;border-color:transparent}
+.pin-pad button:disabled{opacity:.45}
+@keyframes pinShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.pinbox.shake{animation:pinShake .45s ease}
+
 </style>
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.1";
+window.__BANGXIN_PAGE_VERSION="3.2";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false};
@@ -920,7 +939,7 @@ window.__bangxinVerSnap=(function(){
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.1</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.2</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -939,7 +958,7 @@ window.__bangxinVerSnap=(function(){
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.1。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.2。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1219,7 +1238,7 @@ window.__bangxinVerSnap=(function(){
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.1（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.2（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1510,9 +1529,25 @@ window.__bangxinVerSnap=(function(){
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.1</b></h3>
+    <h3>已更新到 <b id="updVer">v3.2</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
+  </div>
+</div>
+
+<div id="pinLockModal" hidden role="alertdialog" aria-modal="true" aria-label="设备密码">
+  <div class="pinbox" id="pinBox">
+    <div class="pin-ico" aria-hidden="true">🔒</div>
+    <h3>输入密码</h3>
+    <p class="pin-sub">新设备首次进入价格/记账，请输入6位数字密码<br>解锁一次后，这台设备以后免密</p>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pin-msg" id="pinMsg" role="status"></div>
+    <div class="pin-pad" id="pinPad">
+      <button type="button" data-pin="1">1</button><button type="button" data-pin="2">2</button><button type="button" data-pin="3">3</button>
+      <button type="button" data-pin="4">4</button><button type="button" data-pin="5">5</button><button type="button" data-pin="6">6</button>
+      <button type="button" data-pin="7">7</button><button type="button" data-pin="8">8</button><button type="button" data-pin="9">9</button>
+      <button type="button" class="pin-fn" data-pin="cancel">返回</button><button type="button" data-pin="0">0</button><button type="button" class="pin-fn" data-pin="del">删除</button>
+    </div>
   </div>
 </div>
 <nav class="tabbar" role="tablist" aria-label="主导航">
@@ -6061,7 +6096,7 @@ window.__bangxinLedger={
     return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable));
   }
   function modalOpen(){
-    var ids=["updModal","invModal","makeModal"];
+    var ids=["updModal","invModal","makeModal","pinLockModal"];
     for(var i=0;i<ids.length;i++){
       var m=document.getElementById(ids[i]);
       if(m&&!m.hidden)return true;
@@ -6149,11 +6184,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.1";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.2";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.2":"· 价格/记账加设备密码锁：本机已用过免密直接进\n· 新手机首次打开价格或记账，需输入6位密码解锁\n· 解锁一次后该设备以后免密，首页/设计不锁",
     "3.1":"· 新增下拉刷新：页面顶部下拉、松开即可刷新，自动拉取最新版\n· 修正页脚保护板参考价（60A ¥96/101、200A ¥170/178）",
     "3.0":"· 热更新测试版：验证不用重新下载 IPA 即可更新\n· 打开 App 弹窗提示、首页显示 v3.0 即热更新成功\n· 功能与 v2.9 相同，无其他改动",
     "2.9":"· 全品牌电芯库 367 款，搜索筛选更好找\n· 新增价格页：报价公式、保护板/充电器自动匹配\n· 记账聚合进来，确认制作可直接计入账簿\n· 可上传每日库存截图更新价格和库存"
@@ -6189,6 +6225,87 @@ window.__bangxinLedger={
   modal.addEventListener("click",function(e){if(e.target===modal)dismiss();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)dismiss();});
   setTimeout(function(){modal.hidden=false;buzz();},600);
+})();
+</script>
+
+<script>
+/* v3.2 价格/记账设备密码锁：本机已安装用过（页面加载快照里已有版本记录/记账/设计等本地数据）自动可信、免密；
+   全新安装点价格/记账弹6位数字密码层，输对预设密码（页面只存哈希）标记可信、之后免密；输错拒绝+震动。
+   首页/设计/按尺寸搜不锁。无设置/修改/关闭入口。 */
+(function(){
+  var TRUST_KEY="bangxinDeviceTrusted";
+  var PIN_HASH="h249b0043";
+  var LOCKED={price:true,ledger:true};
+  var modal=document.getElementById("pinLockModal");
+  if(!modal)return;
+  var box=document.getElementById("pinBox"),msg=document.getElementById("pinMsg"),
+      dots=document.getElementById("pinDots").children,pad=document.getElementById("pinPad");
+  var buf="",pendingPage=null,pendingReset=false,busy=false;
+  function markTrusted(){try{localStorage.setItem(TRUST_KEY,"1");}catch(e){}}
+  function isTrusted(){
+    try{if(localStorage.getItem(TRUST_KEY)==="1")return true;}catch(e){}
+    /* 用页面头部加载时的快照判断是不是已安装用过的设备，避免主程序本次写入的默认数据误判 */
+    var snap=window.__bangxinVerSnap||{last:null,hadData:false};
+    if(snap.last||snap.hadData){markTrusted();return true;}
+    return false;
+  }
+  var trusted=isTrusted();
+  function hashPin(pin){
+    var h=2166136261>>>0,str="bangxin-device:"+pin;
+    for(var r=0;r<20000;r++){
+      for(var i=0;i<str.length;i++){h^=(str.charCodeAt(i)+(r%251));h=Math.imul(h,16777619)>>>0;}
+      h^=h>>>13;h=Math.imul(h,0x5bd1e995)>>>0;h^=h>>>15;
+    }
+    return "h"+h.toString(16);
+  }
+  function buzz(kind){
+    try{
+      var mh=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haptic;
+      if(mh&&mh.postMessage){mh.postMessage(kind);return;}
+    }catch(e){}
+    try{if(navigator.vibrate)navigator.vibrate(kind==="medium"?[40,60,40]:10);}catch(e){}
+  }
+  function renderDots(){for(var i=0;i<6;i++)dots[i].className=i<buf.length?"on":"";}
+  function setPad(on){var bs=pad.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].disabled=!on;}
+  function show(page,reset){
+    pendingPage=page;pendingReset=!!reset;buf="";busy=false;
+    msg.textContent="";renderDots();setPad(true);modal.hidden=false;
+  }
+  function hide(){modal.hidden=true;buf="";renderDots();}
+  function fail(){
+    buzz("medium");msg.textContent="密码错误，再试一次";buf="";renderDots();
+    box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");
+    busy=true;setPad(false);
+    setTimeout(function(){busy=false;setPad(true);},1000);
+  }
+  function complete(){
+    var pin=buf;buf="";renderDots();
+    if(hashPin(pin)!==PIN_HASH){fail();return;}
+    trusted=true;markTrusted();buzz("light");
+    var p=pendingPage,r=pendingReset;pendingPage=null;pendingReset=false;
+    hide();
+    if(p&&typeof window.__pinOrigShowPage==="function")window.__pinOrigShowPage(p,r);
+  }
+  pad.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("button[data-pin]"):null;
+    if(!b||busy)return;
+    var k=b.getAttribute("data-pin");
+    if(k==="cancel"){pendingPage=null;hide();return;}
+    if(k==="del"){buf=buf.slice(0,-1);renderDots();return;}
+    if(buf.length>=6)return;
+    buf+=k;renderDots();buzz("light");
+    if(buf.length===6)setTimeout(complete,120);
+  });
+  if(typeof window.showPage==="function"&&!window.__pinOrigShowPage){
+    window.__pinOrigShowPage=window.showPage;
+    window.showPage=function(page,resetScroll){
+      if(LOCKED[page]&&!trusted){show(page,resetScroll);return;}
+      return window.__pinOrigShowPage(page,resetScroll);
+    };
+  }
+  window.__pinLockState=function(){
+    return{trusted:trusted,modalHidden:modal.hidden,pendingPage:pendingPage,bufLen:buf.length};
+  };
 })();
 </script>
 </body>

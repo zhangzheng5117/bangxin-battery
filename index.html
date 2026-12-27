@@ -505,7 +505,7 @@ details.sec>summary{min-height:54px;font-size:16px;padding:13px 15px}
 .prow .plabel small{display:block;color:var(--dim);font-size:12px;margin-top:1px}
 .prow .pval{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prow.total .pval{font-size:24px;color:#ffe98a}
-.formula-rest{color:#ffd94d;font-size:1.4em;font-weight:900;background:rgba(255,217,77,.18);border:1px solid rgba(255,217,77,.6);border-radius:7px;padding:1px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula-rest{display:inline-block;color:#ffd94d;font-size:1.4em;font-weight:900;background:rgba(255,217,77,.18);border:1px solid rgba(255,217,77,.6);border-radius:7px;padding:1px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .markupbox{display:inline-flex;align-items:center;gap:5px;color:#ffe98a;font-size:13px;font-weight:700;white-space:nowrap}
 .prow .markupbox input[type=number]{width:62px;padding:8px 7px;text-align:center}
 .prow input[type=number]{width:96px;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#081627;color:#fff;padding:8px 10px;font-size:15px}
@@ -514,9 +514,9 @@ details.sec>summary{min-height:54px;font-size:16px;padding:13px 15px}
 .price-summary .ps-sub{color:var(--dim);font-size:13px;line-height:1.7;margin-top:3px}
 .price-summary .ps-go{color:var(--cyan);font-size:13px;font-weight:700;margin-top:5px}
 .price-mini{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid rgba(255,217,77,.45);border-radius:14px;background:linear-gradient(180deg,rgba(60,48,10,.35),rgba(10,26,46,.65));padding:12px 14px;margin-top:12px}
-.price-mini .pm-label{flex:1 1 150px;font-size:14px}
-.price-mini .pm-label small{display:block;color:var(--dim);font-size:12px;margin-top:1px}
-.price-mini .pm-val{font-size:21px;font-weight:800;color:#ffe98a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-mini .pm-label{flex:1 1 100%;font-size:14px;min-width:0}
+.price-mini .pm-label small{display:block;color:var(--dim);font-size:12.5px;line-height:2.1;margin-top:2px;overflow-wrap:break-word}
+.price-mini .pm-val{margin-right:auto;font-size:24px;font-weight:800;color:#ffe98a;font-variant-numeric:tabular-nums;white-space:nowrap}
 .price-mini button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);background:#0c1d33;color:#ffe98a;font-size:14px;font-weight:700;cursor:pointer}
 .copyquote{width:100%;min-height:52px;margin-top:12px;border-radius:12px;border:0;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 .prow input[type=checkbox]{width:22px;height:22px;accent-color:#ffd94d;flex:none}
@@ -879,7 +879,7 @@ img,canvas,svg,video{max-width:100%}
 .makebox{scrollbar-width:none}
 @media(max-width:430px){
   .tabbtn{font-size:12.5px;padding:6px 0}
-  .formula-rest{white-space:normal;font-size:1.22em}
+  .formula-rest{white-space:nowrap;font-size:1.22em}
   .makerow input{flex-basis:118px;width:118px}
   .updbox{padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 }
@@ -892,7 +892,7 @@ img,canvas,svg,video{max-width:100%}
 
 /* ===== v3.1 下拉刷新 ===== */
 html,body{overscroll-behavior-y:none}
-#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:390;display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;background:rgba(10,26,46,.94);border:1px solid var(--line2);color:#cfe6f7;font-size:13.5px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;opacity:0;transform:translate(-50%,-64px);will-change:transform,opacity}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:390;display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:rgba(10,26,46,.94);border:1px solid var(--line2);color:#cfe6f7;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;opacity:0;transform:translate(-50%,-64px);will-change:transform,opacity}
 #ptrArrow{display:inline-block;font-size:16px;line-height:1;color:var(--cyan2);transition:transform .18s ease}
 #ptr.ready #ptrArrow{transform:rotate(180deg)}
 #ptr.refreshing #ptrArrow{animation:ptrSpin .7s linear infinite}
@@ -920,7 +920,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.2";
+window.__BANGXIN_PAGE_VERSION="3.3";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false};
@@ -939,7 +939,7 @@ window.__bangxinVerSnap=(function(){
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.2</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.3</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -958,7 +958,7 @@ window.__bangxinVerSnap=(function(){
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.2。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.3。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1238,7 +1238,7 @@ window.__bangxinVerSnap=(function(){
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.2（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.3（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1529,7 +1529,7 @@ window.__bangxinVerSnap=(function(){
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.2</b></h3>
+    <h3>已更新到 <b id="updVer">v3.3</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -6165,6 +6165,7 @@ window.__bangxinLedger={
       ptr.style.transform="translate(-50%,0)";
       ptr.style.opacity="1";
       setTimeout(function(){location.reload();},280);
+      setTimeout(function(){if(refreshing){refreshing=false;ptr.classList.remove("refreshing");hide();}},2500); /* 刷新慢/失败也不卡住遮挡 */
     }else{
       hide();
     }
@@ -6184,11 +6185,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.2";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.3";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.3":"· 修下拉刷新提示位置，刷新后自动消失不遮挡\n· 修设计页预估总价公式排版，高亮标签不拆行",
     "3.2":"· 价格/记账加设备密码锁：本机已用过免密直接进\n· 新手机首次打开价格或记账，需输入6位密码解锁\n· 解锁一次后该设备以后免密，首页/设计不锁",
     "3.1":"· 新增下拉刷新：页面顶部下拉、松开即可刷新，自动拉取最新版\n· 修正页脚保护板参考价（60A ¥96/101、200A ¥170/178）",
     "3.0":"· 热更新测试版：验证不用重新下载 IPA 即可更新\n· 打开 App 弹窗提示、首页显示 v3.0 即热更新成功\n· 功能与 v2.9 相同，无其他改动",

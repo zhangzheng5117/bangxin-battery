@@ -920,7 +920,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.8";
+window.__BANGXIN_PAGE_VERSION="3.9";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -940,7 +940,7 @@ window.__bangxinVerSnap=(function(){
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.8</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.9</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -959,7 +959,7 @@ window.__bangxinVerSnap=(function(){
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>定制服务平台</h1>
-          <p class="hero-sub">电池包排布设计 · v3.8。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.9。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -3550,8 +3550,8 @@ function renderPrice(S,bmsSel,sd){
   var eff=sd?sd:(bd2?bd2:{l:S.lengthMm,w:S.depthMm,h:S.heightMm});
   var dimTxt=Math.round(eff.l)+"×"+Math.round(eff.w)+"×"+Math.round(eff.h)+"mm"; /* 与设计页统计/复制尺寸统一整数口径 */
   var stateTxt=(bmsSel?"极空"+bmsSel.amps+"A保护板":"未装保护板")+" · "+(sd?"201不锈钢外壳":"未装外壳");
-  $("priceMiniVal").textContent=money(total);
-  $("priceMiniNote").innerHTML=_formula.html;
+  var _pmv=$("priceMiniVal");if(_pmv)_pmv.textContent=money(total);
+  var _pmn=$("priceMiniNote");if(_pmn)_pmn.innerHTML=_formula.html;
   $("priceSummaryTitle").textContent=P.cellName+" · "+P.series+"S"+P.parallel+"P";
   $("priceSummarySub").textContent=fmt(S.nominalVoltage)+"V "+fmt(S.capacityAh,0)+"Ah · "+fmt(S.energyWh/1000,2)+"kWh · 共"+S.totalCells+"只 · 整包 "+dimTxt+" · "+stateTxt;
   window._quote={cellName:P.cellName,series:P.series,parallel:P.parallel,
@@ -3688,7 +3688,7 @@ $("btnChargerAutoReset").addEventListener("click",function(){
   var _o=chargerSyncAuto(P.series,P.chem);lsSet("bangxinFee",customFee);render();
   toast("已恢复自动匹配"+(_o?"："+_o.name+" ¥"+trimN(_o.price):""));
 });
-$("btnGoPrice").addEventListener("click",function(){enterPrice();});
+var _bgp=$("btnGoPrice");if(_bgp)_bgp.addEventListener("click",function(){enterPrice();});
 $("priceSummary").addEventListener("click",function(){enterDesign();});
 $("btnCopyDims").addEventListener("click",function(){
   var text=window._dimsStr;if(!text)return;
@@ -6172,12 +6172,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.8";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.9";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
-    "3.8":"· 用户版改名「合肥邦芯科技定制服务平台」，去掉价格和库存显示，只看尺寸等信息\n· 主人版功能不变",
+    "3.9":"· 修复用户版启动卡住问题，用户版改名「合肥邦芯科技定制服务平台」，去掉价格和库存显示，只看尺寸等信息\n· 主人版功能不变",
     "3.6":"· 修密码锁漏洞：新手机第二次打开也不会免密，每次进价格/记账都要输密码\n· 本机已用过免密不变",
     "3.5":"· 密码锁规则调整：本机已用过免密不变\n· 新手机每次进入价格/记账都要输密码，离开页签或切后台重新锁",
     "3.4":"· 新增设备使用统计（匿名心跳，不含账目和个人信息）",
@@ -6370,6 +6370,7 @@ window.__bangxinLedger={
 </script>
 <style>
 #pagePrice,#pageLedgerTab,#pinLockModal,.sc-price,.stk,.prc,.taxprice,.stock{display:none!important}
+.tabbar{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 </style>
 <script>
 (function(){
@@ -6383,8 +6384,7 @@ window.__bangxinLedger={
   }
   document.querySelectorAll('[data-tab="price"],[data-tab="ledger"]').forEach(function(b){b.remove();});
   var pm=document.getElementById("priceMini"); if(pm)pm.remove();
-  var pp=document.getElementById("pagePrice"); if(pp)pp.remove();
-  var pl=document.getElementById("pageLedgerTab"); if(pl)pl.remove();
+  /* 价格/记账页DOM保留但CSS隐藏: showPage要设置hidden, 删掉会报错卡死切页 */
 })();
 </script>
 </body>

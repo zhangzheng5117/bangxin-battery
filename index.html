@@ -920,7 +920,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.3";
+window.__BANGXIN_PAGE_VERSION="3.4";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false};
@@ -939,7 +939,7 @@ window.__bangxinVerSnap=(function(){
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.3</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.4</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -958,7 +958,7 @@ window.__bangxinVerSnap=(function(){
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.3。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.4。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1238,7 +1238,7 @@ window.__bangxinVerSnap=(function(){
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.3（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.4（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1529,7 +1529,7 @@ window.__bangxinVerSnap=(function(){
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.3</b></h3>
+    <h3>已更新到 <b id="updVer">v3.4</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -6185,11 +6185,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.3";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.4";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.4":"· 新增设备使用统计（匿名心跳，不含账目和个人信息）",
     "3.3":"· 修下拉刷新提示位置，刷新后自动消失不遮挡\n· 修设计页预估总价公式排版，高亮标签不拆行",
     "3.2":"· 价格/记账加设备密码锁：本机已用过免密直接进\n· 新手机首次打开价格或记账，需输入6位密码解锁\n· 解锁一次后该设备以后免密，首页/设计不锁",
     "3.1":"· 新增下拉刷新：页面顶部下拉、松开即可刷新，自动拉取最新版\n· 修正页脚保护板参考价（60A ¥96/101、200A ¥170/178）",
@@ -6308,6 +6309,44 @@ window.__bangxinLedger={
   window.__pinLockState=function(){
     return{trusted:trusted,modalHidden:modal.hidden,pendingPage:pendingPage,bufLen:buf.length};
   };
+})();
+</script>
+
+<script>
+/* v3.4 设备心跳上报：打开页面时向后台主题POST一条匿名JSON（随机设备ID/页面版本/系统/是否可信设备/时间），
+   每设备最少间隔4小时上报一次；只报匿名统计，不报记账/价格/个人信息；失败静默不影响使用。 */
+(function(){
+  try{
+    var ID_KEY="bangxinDeviceId",LAST_KEY="bangxinHeartbeatLast";
+    var now=Date.now();
+    var last=0;try{last=+localStorage.getItem(LAST_KEY)||0;}catch(e){}
+    if(now-last<4*3600*1000)return;
+    var id=null;try{id=localStorage.getItem(ID_KEY);}catch(e){}
+    if(!id){
+      id="dev-"+now.toString(36)+"-"+Math.random().toString(36).slice(2,10);
+      try{localStorage.setItem(ID_KEY,id);}catch(e){}
+    }
+    var ua=navigator.userAgent||"";
+    var sys=/iPhone|iPad/.test(ua)?"iOS":(/Android/.test(ua)?"Android":(/Windows/.test(ua)?"Windows":(/Macintosh/.test(ua)?"Mac":"其他")));
+    var trusted=false;
+    try{trusted=localStorage.getItem("bangxinDeviceTrusted")==="1";}catch(e){}
+    if(!trusted){var snap=window.__bangxinVerSnap||{};trusted=!!(snap.last||snap.hadData);}
+    var payload={
+      device:id,
+      version:window.__BANGXIN_PAGE_VERSION||"",
+      system:sys,
+      ua:ua.slice(0,80),
+      trusted:trusted,
+      time:new Date(now).toISOString()
+    };
+    try{localStorage.setItem(LAST_KEY,String(now));}catch(e){}
+    fetch("https://ntfy.sh/bangxin-dev-69c80a8d642a5d2c",{
+      method:"POST",
+      headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify(payload),
+      keepalive:true
+    }).catch(function(){});
+  }catch(e){}
 })();
 </script>
 </body>

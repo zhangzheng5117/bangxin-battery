@@ -920,7 +920,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.8";
+window.__BANGXIN_PAGE_VERSION="3.10";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -935,12 +935,154 @@ window.__bangxinVerSnap=(function(){
   return snap;
 })();
 </script>
-</head>
+<style>
+/* ===== 界面重新设计（深色现代化，只改视觉，两版共用） ===== */
+:root{
+  --bg:#050a12; --panel:rgba(16,29,47,.88); --panel2:rgba(22,40,63,.92);
+  --line:rgba(125,184,232,.16); --line2:rgba(125,184,232,.30);
+  --ink:#f2f7fd; --dim:#a7bdd3; --faint:#718aa3;
+  --cyan:#22d3ee; --cyan2:#67e8f9; --blue:#2563eb; --teal:#2dd4bf;
+  --radius:18px;
+  --shadow:0 18px 44px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
+  --glow:0 10px 30px rgba(34,211,238,.18);
+}
+html{background:#050a12}
+body{
+  background:
+    radial-gradient(760px 420px at 12% -80px, rgba(37,99,235,.34), transparent 62%),
+    radial-gradient(680px 420px at 96% 4%, rgba(45,212,191,.20), transparent 60%),
+    radial-gradient(900px 640px at 50% 112%, rgba(14,116,233,.16), transparent 64%),
+    linear-gradient(180deg,#07111f 0%,#050a12 46%,#04080f 100%);
+  background-attachment:fixed;
+  font-size:15px;letter-spacing:.01em;
+}
+.wrap{max-width:1120px;padding-left:14px;padding-right:14px;padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+.home-verline{color:#7f9ab5;font-size:12px;letter-spacing:.06em;margin:2px 4px 10px}
+/* Hero */
+.hero{
+  border:1px solid rgba(103,232,249,.28);border-radius:26px;padding:24px 20px 20px;
+  background:
+    radial-gradient(420px 220px at 92% -30px, rgba(45,212,191,.34), transparent 64%),
+    radial-gradient(520px 300px at -10% 110%, rgba(37,99,235,.42), transparent 62%),
+    linear-gradient(150deg,rgba(18,48,84,.96),rgba(7,18,34,.98) 62%);
+  box-shadow:var(--shadow), var(--glow);
+}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 48%,transparent 62%);pointer-events:none}
+.hero h1{font-size:clamp(25px,6.4vw,36px);font-weight:900;letter-spacing:.015em;line-height:1.18}
+.hero h1 .grad{background:linear-gradient(90deg,#5eead4,#22d3ee 55%,#60a5fa);-webkit-background-clip:text;background-clip:text}
+.hero .hero-sub{color:#b8cadd;font-size:14px;line-height:1.7}
+.hero-contact{background:rgba(4,12,24,.42);border:1px solid rgba(255,217,77,.26);border-radius:18px;padding:10px 14px;backdrop-filter:blur(10px)}
+.hero-contact .hc-phone{color:#fde68a;text-shadow:0 4px 22px rgba(253,224,71,.22)}
+.hero-actions{gap:10px;margin-top:18px}
+.hero-actions .btn{min-height:52px;border-radius:16px}
+/* Panels & cards */
+.panel,.home-panel,.size-panel,.brand-card,details.sec,.viewer,.pricebox,.price-mini,.price-summary,#pageLedgerTab .card{
+  border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(180deg,rgba(20,38,62,.90),rgba(9,20,37,.94));
+  box-shadow:var(--shadow);backdrop-filter:blur(12px);
+}
+.home-panel,.size-panel{padding:18px 16px;margin-bottom:14px}
+.home-panel h2,.size-panel h2{font-size:19px;font-weight:850;letter-spacing:.01em}
+.home-panel .home-note,.size-panel .home-note{color:var(--dim);line-height:1.7}
+.brand-card{overflow:hidden;margin-bottom:12px}
+.brand-head{min-height:64px;padding:14px 16px;background:linear-gradient(90deg,rgba(20,58,96,.92),rgba(12,34,59,.92))}
+.brand-head .brand-name{font-size:19px;font-weight:900}
+.brand-head .brand-count{background:rgba(34,211,238,.16);border-color:rgba(103,232,249,.45);color:#cffafe}
+.brand-head .brand-arrow{background:rgba(255,255,255,.07);border-color:var(--line)}
+.grouptitle{color:var(--cyan2);font-size:13px;font-weight:850;letter-spacing:.08em;border-left:0;padding-left:0}
+.grouptitle::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;box-shadow:0 0 12px rgba(45,212,191,.8);vertical-align:2px}
+/* Search & filters */
+.home-searchbar{top:10px;border:1px solid rgba(103,232,249,.24);border-radius:20px;padding:12px;background:rgba(7,17,31,.88);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 16px 38px rgba(0,0,0,.42)}
+.searchbox input,.field input,.field select,.namebox input,#pageLedgerTab input,#pageLedgerTab select,#pageLedgerTab textarea{
+  border:1px solid rgba(125,184,232,.22);border-radius:14px;background:rgba(3,10,20,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.searchbox input:focus,.field input:focus,.field select:focus,.namebox input:focus,#pageLedgerTab input:focus,#pageLedgerTab select:focus{
+  border-color:rgba(34,211,238,.75);box-shadow:0 0 0 3px rgba(34,211,238,.16),0 8px 24px rgba(34,211,238,.10);background:rgba(5,16,30,.92);outline:none;
+}
+.chip{border-radius:999px;border-color:rgba(125,184,232,.22);background:rgba(15,32,54,.78);color:#b9cddd;transition:all .18s}
+.chip.on{background:linear-gradient(90deg,#0e7490,#2563eb);border-color:rgba(103,232,249,.65);color:#fff;box-shadow:0 8px 22px rgba(37,99,235,.32)}
+.filterrow.scrollrow{scrollbar-width:none}.filterrow.scrollrow::-webkit-scrollbar{display:none}
+/* Cell cards */
+.presets{gap:10px}
+.preset{
+  position:relative;border:1px solid rgba(125,184,232,.18);border-radius:18px;padding:13px 14px;
+  background:linear-gradient(160deg,rgba(24,48,78,.88),rgba(9,22,40,.94));
+  box-shadow:0 10px 26px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.045);
+  transition:transform .16s,border-color .16s,box-shadow .16s,background .16s;
+}
+.preset:active{transform:scale(.985)}
+.preset .nm{font-size:17px;font-weight:900;letter-spacing:.01em}
+.preset .dm{color:#b6c9dc;font-size:12.5px;margin-top:5px}
+.preset .md{color:#7d97b0}
+.preset .tag2{border-color:rgba(125,184,232,.24);background:rgba(255,255,255,.045);color:#b9cddd;padding:2px 8px}
+.preset .prc{color:#7dd3fc;font-weight:800}
+.preset.home-preset{min-height:108px;padding:13px 30px 12px 13px}
+.preset.home-preset .go{color:#67e8f9;background:rgba(34,211,238,.12);border:1px solid rgba(103,232,249,.28);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:18px;right:10px}
+.preset.on,.pickopt.on,.bmsopt.on{
+  border-color:rgba(45,212,191,.85)!important;
+  background:linear-gradient(160deg,rgba(13,84,104,.96),rgba(12,45,84,.97))!important;
+  box-shadow:inset 0 0 0 1px rgba(94,234,212,.55),0 14px 34px rgba(20,184,166,.22)!important;
+}
+/* Buttons & toggles */
+.btn{border-radius:15px;border-color:rgba(125,184,232,.26);background:linear-gradient(180deg,rgba(31,58,92,.95),rgba(17,38,64,.95));font-weight:750;box-shadow:0 8px 22px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary,.btn.direct{background:linear-gradient(135deg,#10b981,#059669 55%,#047857);border-color:rgba(110,231,183,.55);box-shadow:0 12px 30px rgba(16,185,129,.30)}
+.btn.cyan,.btn.back{background:linear-gradient(135deg,#0891b2,#2563eb);border-color:rgba(103,232,249,.55);box-shadow:0 12px 30px rgba(37,99,235,.32)}
+.btn.ghost{background:rgba(255,255,255,.035);box-shadow:none}
+.toggle{border-radius:16px;border-color:rgba(125,184,232,.22);background:rgba(15,32,54,.82);color:#b9cddd;transition:all .18s}
+.toggle.on{background:linear-gradient(145deg,rgba(8,145,178,.95),rgba(37,99,235,.95));border-color:rgba(103,232,249,.65);color:#fff;box-shadow:0 12px 28px rgba(37,99,235,.30)}
+.toggle.on small{color:#cffafe!important}
+.stepper button{border-radius:13px!important;background:linear-gradient(180deg,#1d3d63,#122a47)!important;border-color:rgba(125,184,232,.28)!important;color:#e0f2fe!important;font-weight:900}
+details.sec>summary{border-radius:22px;font-weight:850}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}
+/* Stats */
+.stats{gap:9px;background:transparent;border:0;padding:12px}
+.stat{border:1px solid rgba(125,184,232,.16);border-radius:17px;background:linear-gradient(160deg,rgba(24,48,78,.82),rgba(9,22,40,.92));padding:12px 13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.stat .k{color:#829cb6;font-size:12px;letter-spacing:.04em}
+.stat .v{font-size:20px;font-weight:900;color:#f8fafc}
+.stat.accent .v{color:#67e8f9}
+.viewer{overflow:hidden}
+.pricebox,.price-mini{border-color:rgba(253,224,71,.34);background:linear-gradient(160deg,rgba(74,56,10,.42),rgba(10,24,43,.94))}
+.price-mini .pm-val{color:#fde68a;text-shadow:0 6px 24px rgba(253,224,71,.18)}
+/* Docked bottom tab bar */
+.tabbar{
+  left:0;right:0;bottom:0;
+  border:none;border-top:1px solid rgba(125,184,232,.26);border-radius:0;
+  padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));
+  background:rgba(6,15,28,.94);backdrop-filter:blur(20px) saturate(1.35);
+  box-shadow:0 -10px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.tabbtn{min-height:58px;border-radius:18px;color:#8fa9c2;font-size:12.5px;font-weight:700;gap:3px;transition:all .2s}
+.tabbtn svg{width:24px;height:24px}
+.tabbtn.on{color:#fff;background:linear-gradient(160deg,rgba(8,145,178,.96),rgba(37,99,235,.96));box-shadow:0 12px 28px rgba(37,99,235,.38),inset 0 1px 0 rgba(255,255,255,.18)}
+.tabbtn.on::before{display:none}
+.tabbtn:active{transform:scale(.97)}
+/* Dialogs / ledger polish */
+#pageLedgerTab .stat{border:1px solid rgba(125,184,232,.16);border-radius:17px;background:linear-gradient(160deg,rgba(24,48,78,.82),rgba(9,22,40,.92))}
+#pageLedgerTab .navbtn{border-radius:999px;background:rgba(15,32,54,.85);border-color:rgba(125,184,232,.28)}
+#pageLedgerTab .navbtn.active{background:linear-gradient(90deg,#0e7490,#2563eb);box-shadow:0 10px 26px rgba(37,99,235,.32)}
+::selection{background:rgba(34,211,238,.35)}
+@media (max-width:430px){
+  .wrap{padding-left:11px;padding-right:11px}
+  .hero{border-radius:23px;padding:20px 16px 17px}
+  .hero h1{font-size:25px}
+  .hero-contact{text-align:left;margin-left:0}
+  .home-panel,.size-panel{padding:15px 12px;border-radius:20px}
+  .presets.home-presets{gap:9px}
+  .preset.home-preset{min-height:106px;padding:12px 27px 11px 11px;border-radius:17px}
+  .preset .nm{font-size:16.5px}
+  .tabbar{left:0;right:0;border-radius:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbtn{min-height:56px;border-radius:16px;font-size:12px}
+  .stats{padding:10px;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script></head>
 <body>
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.8</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.10</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -959,7 +1101,7 @@ window.__bangxinVerSnap=(function(){
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.8。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.10。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1239,7 +1381,7 @@ window.__bangxinVerSnap=(function(){
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.8（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.10（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1530,7 +1672,7 @@ window.__bangxinVerSnap=(function(){
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.8</b></h3>
+    <h3>已更新到 <b id="updVer">v3.10</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -6186,11 +6328,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.8";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.10";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.10":"· 界面升级：深色渐变背景、玻璃卡片、普通贴底底栏\n· 功能不变，主人版/用户版同步新界面",
     "3.8":"· 用户版改名「合肥邦芯科技定制服务平台」，去掉价格和库存显示，只看尺寸等信息\n· 主人版功能不变",
     "3.6":"· 修密码锁漏洞：新手机第二次打开也不会免密，每次进价格/记账都要输密码\n· 本机已用过免密不变",
     "3.5":"· 密码锁规则调整：本机已用过免密不变\n· 新手机每次进入价格/记账都要输密码，离开页签或切后台重新锁",

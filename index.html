@@ -920,15 +920,16 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.4";
+window.__BANGXIN_PAGE_VERSION="3.5";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
-  var snap={last:null,hadData:false};
+  var snap={last:null,hadData:false,keys:[]};
   try{
     snap.last=localStorage.getItem("bangxinLastVersion");
     for(var i=0;i<localStorage.length;i++){
       var k=localStorage.key(i)||"";
-      if(k!=="bangxinLastVersion"&&(k.indexOf("bangxin")===0||k.indexOf("battery-pack-")===0)){snap.hadData=true;break;}
+      if(k.indexOf("bangxin")===0||k.indexOf("battery-pack-")===0)snap.keys.push(k);
+      if(k!=="bangxinLastVersion"&&(k.indexOf("bangxin")===0||k.indexOf("battery-pack-")===0)){snap.hadData=true;}
     }
   }catch(e){}
   return snap;
@@ -939,7 +940,7 @@ window.__bangxinVerSnap=(function(){
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.4</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.5</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -958,7 +959,7 @@ window.__bangxinVerSnap=(function(){
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.4。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.5。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1238,7 +1239,7 @@ window.__bangxinVerSnap=(function(){
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.4（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.5（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1529,7 +1530,7 @@ window.__bangxinVerSnap=(function(){
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.4</b></h3>
+    <h3>已更新到 <b id="updVer">v3.5</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -1539,7 +1540,7 @@ window.__bangxinVerSnap=(function(){
   <div class="pinbox" id="pinBox">
     <div class="pin-ico" aria-hidden="true">🔒</div>
     <h3>输入密码</h3>
-    <p class="pin-sub">新设备首次进入价格/记账，请输入6位数字密码<br>解锁一次后，这台设备以后免密</p>
+    <p class="pin-sub">请输入6位数字密码</p>
     <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="pin-msg" id="pinMsg" role="status"></div>
     <div class="pin-pad" id="pinPad">
@@ -6185,11 +6186,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.4";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.5";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.5":"· 密码锁规则调整：本机已用过免密不变\n· 新手机每次进入价格/记账都要输密码，离开页签或切后台重新锁",
     "3.4":"· 新增设备使用统计（匿名心跳，不含账目和个人信息）",
     "3.3":"· 修下拉刷新提示位置，刷新后自动消失不遮挡\n· 修设计页预估总价公式排版，高亮标签不拆行",
     "3.2":"· 价格/记账加设备密码锁：本机已用过免密直接进\n· 新手机首次打开价格或记账，需输入6位密码解锁\n· 解锁一次后该设备以后免密，首页/设计不锁",
@@ -6232,8 +6234,9 @@ window.__bangxinLedger={
 </script>
 
 <script>
-/* v3.2 价格/记账设备密码锁：本机已安装用过（页面加载快照里已有版本记录/记账/设计等本地数据）自动可信、免密；
-   全新安装点价格/记账弹6位数字密码层，输对预设密码（页面只存哈希）标记可信、之后免密；输错拒绝+震动。
+/* v3.2 价格/记账设备密码锁，v3.5 改规则：本机已安装用过（已标记可信，或加载快照里已有记账/设计等旧数据）免密；
+   新设备每次进入价格/记账都要输6位密码（页面只存哈希），输对只解锁当次进入该页签，
+   离开页签、切到另一个锁定页签或切后台后重新锁，不再写可信标记；输错拒绝+震动。
    首页/设计/按尺寸搜不锁。无设置/修改/关闭入口。 */
 (function(){
   var TRUST_KEY="bangxinDeviceTrusted";
@@ -6244,12 +6247,18 @@ window.__bangxinLedger={
   var box=document.getElementById("pinBox"),msg=document.getElementById("pinMsg"),
       dots=document.getElementById("pinDots").children,pad=document.getElementById("pinPad");
   var buf="",pendingPage=null,pendingReset=false,busy=false;
+  var unlockedPage=null,currentPage="home";
   function markTrusted(){try{localStorage.setItem(TRUST_KEY,"1");}catch(e){}}
   function isTrusted(){
     try{if(localStorage.getItem(TRUST_KEY)==="1")return true;}catch(e){}
-    /* 用页面头部加载时的快照判断是不是已安装用过的设备，避免主程序本次写入的默认数据误判 */
-    var snap=window.__bangxinVerSnap||{last:null,hadData:false};
-    if(snap.last||snap.hadData){markTrusted();return true;}
+    /* 用页面头部加载时的快照判断是不是已安装用过的本机：快照里已有记账/设计等旧数据才算。
+       新装设备首次打开自动写入的版本记录/设备ID/心跳时间不算，避免新手机第二次打开被误判免密。 */
+    var snap=window.__bangxinVerSnap||{last:null,hadData:false,keys:[]};
+    var fresh={"bangxinLastVersion":1,"bangxinDeviceId":1,"bangxinHeartbeatLast":1,"bangxinDeviceTrusted":1};
+    var keys=snap.keys||[];
+    for(var i=0;i<keys.length;i++){
+      if(!fresh[keys[i]]){markTrusted();return true;}
+    }
     return false;
   }
   var trusted=isTrusted();
@@ -6284,16 +6293,25 @@ window.__bangxinLedger={
   function complete(){
     var pin=buf;buf="";renderDots();
     if(hashPin(pin)!==PIN_HASH){fail();return;}
-    trusted=true;markTrusted();buzz("light");
+    /* 只解锁当次进入该页签，不写可信标记：离开页签/切后台后重新锁 */
+    buzz("light");
     var p=pendingPage,r=pendingReset;pendingPage=null;pendingReset=false;
+    unlockedPage=p;
     hide();
-    if(p&&typeof window.__pinOrigShowPage==="function")window.__pinOrigShowPage(p,r);
+    if(p&&typeof window.__pinOrigShowPage==="function"){currentPage=p;window.__pinOrigShowPage(p,r);}
   }
   pad.addEventListener("click",function(e){
     var b=e.target.closest?e.target.closest("button[data-pin]"):null;
     if(!b||busy)return;
     var k=b.getAttribute("data-pin");
-    if(k==="cancel"){pendingPage=null;hide();return;}
+    if(k==="cancel"){
+      pendingPage=null;hide();
+      /* 切后台重锁时点返回：不能停留在已锁页签内容上，退回首页 */
+      if(!trusted&&LOCKED[currentPage]&&unlockedPage!==currentPage&&typeof window.__pinOrigShowPage==="function"){
+        currentPage="home";window.__pinOrigShowPage("home");
+      }
+      return;
+    }
     if(k==="del"){buf=buf.slice(0,-1);renderDots();return;}
     if(buf.length>=6)return;
     buf+=k;renderDots();buzz("light");
@@ -6302,12 +6320,20 @@ window.__bangxinLedger={
   if(typeof window.showPage==="function"&&!window.__pinOrigShowPage){
     window.__pinOrigShowPage=window.showPage;
     window.showPage=function(page,resetScroll){
-      if(LOCKED[page]&&!trusted){show(page,resetScroll);return;}
+      if(LOCKED[page]&&!trusted&&unlockedPage!==page){show(page,resetScroll);return;}
+      if(!LOCKED[page])unlockedPage=null; /* 离开锁定页签重新锁 */
+      currentPage=page;
       return window.__pinOrigShowPage(page,resetScroll);
     };
   }
+  /* 切后台重新锁；回来时若正停在锁定页签，立即弹密码层 */
+  document.addEventListener("visibilitychange",function(){
+    if(trusted)return;
+    if(document.hidden){unlockedPage=null;}
+    else if(LOCKED[currentPage]&&unlockedPage!==currentPage&&modal.hidden){show(currentPage,false);}
+  });
   window.__pinLockState=function(){
-    return{trusted:trusted,modalHidden:modal.hidden,pendingPage:pendingPage,bufLen:buf.length};
+    return{trusted:trusted,modalHidden:modal.hidden,pendingPage:pendingPage,bufLen:buf.length,unlockedPage:unlockedPage,currentPage:currentPage};
   };
 })();
 </script>

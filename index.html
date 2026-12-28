@@ -937,7 +937,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.26";
+window.__BANGXIN_PAGE_VERSION="3.27";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1321,7 +1321,7 @@ button{min-height:44px;touch-action:manipulation}
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉检查更新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.26</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.27</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1340,7 +1340,7 @@ button{min-height:44px;touch-action:manipulation}
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>工作台</h1>
-          <p class="hero-sub">电池包排布设计 · v3.26。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.27。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1621,7 +1621,7 @@ button{min-height:44px;touch-action:manipulation}
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">合肥邦芯科技工作台 · v3.26（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">合肥邦芯科技工作台 · v3.27（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -6802,12 +6802,12 @@ window.__bangxinLedger={
     }catch(e){}
     return false;
   }
-  /* 壳检查结果回调：latest=已是最新，error=检查失败；有新版壳直接弹窗确认退出 */
+  /* 壳检查结果回调：latest=已是最新，error=检查失败，updated=已原地热更新（壳随即重载新页面，不退出） */
   window.__bangxinUpdateResult=function(r){
     if(!refreshing)return;
     refreshing=false;
     ptr.classList.remove("refreshing");
-    ptrText.textContent=(r==="latest")?"已是最新版本":"检查失败，稍后再试";
+    ptrText.textContent=(r==="latest")?"已是最新版本":(r==="updated")?"更新完成":"检查失败，稍后再试";
     buzz();
     setTimeout(hide,1600);
   };
@@ -6885,11 +6885,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.26";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.27";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.27":"· 下拉检查更新不再退出：有新版直接原地热更新，不用退出重开\n· 打开App自动检查也原地更新，更新完弹窗提示",
     "3.26":"· 合同页标题贴顶修复，顶部不再大片空白\n· 所有界面UI优化：间距统一、卡片层级、按钮输入框对齐、字号对比度、底栏弹窗",
     "3.25":"· 记账页标题贴顶修复：不用装新包，热更新后记账页顶部不再大片空白，下拉不整页位移\n· 下拉检查更新保留",
     "3.24":"· 下拉刷新检查更新：页面顶部下拉松开，自动检查新版，有新版弹窗确认退出、无新版提示已是最新\n· 记账页顶部大片空白修复：内容真正贴顶，下拉不再整页位移",

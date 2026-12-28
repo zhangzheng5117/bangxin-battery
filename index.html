@@ -551,6 +551,9 @@ details.sec>summary{min-height:54px;font-size:16px;padding:13px 15px}
 #bGradeBox{margin-top:10px;border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:10px 12px;background:rgba(251,191,36,.06)}
 #bGradeBox summary{color:#fbbf24;font-weight:800;cursor:pointer;min-height:36px;display:flex;align-items:center}
 #bGradeBox .bgrow{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(251,191,36,.14);font-size:13px;font-variant-numeric:tabular-nums}
+.taxseg{display:inline-flex;border:1px solid rgba(125,184,232,.35);border-radius:999px;overflow:hidden;vertical-align:middle}
+.taxseg button{appearance:none;border:0;background:transparent;color:#a7bdd3;padding:7px 14px;font-size:13px;font-weight:750;cursor:pointer}
+.taxseg button.on{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 #bGradeBox .bgrow b{color:#fde68a;font-weight:700;white-space:nowrap}
 #bGradeBox .bgnote{color:#a7bdd3;font-size:12px;margin-top:6px;line-height:1.6}
 .preset .prc{color:#7dd3fc;font-size:11.5px;font-weight:700;margin-top:1px;letter-spacing:-.2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -929,7 +932,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.20";
+window.__BANGXIN_PAGE_VERSION="3.21";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1272,7 +1275,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.20</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.21</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1291,7 +1294,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.20。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.21。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1572,7 +1575,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.20（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.21（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1602,6 +1605,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                   </div>
                   <details id="bGradeBox"><summary>国轩B品库存价格（均为国轩品牌 · 2026-12-28 B品表 · 30条 · 共864,865只）</summary><div class="bgrow"><span>国轩20Ah B品 · 库存 54,367 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩27Ah B品 · 库存 10,105 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩52Ah B品 · 库存 9,645 只</span><b>含税 ¥53.00 · 不含税 ¥51.94</b></div><div class="bgrow"><span>国轩53Ah B品 · 库存 2,684 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩54Ah B品 · 库存 924 只</span><b>含税 ¥63.00 · 不含税 ¥61.74</b></div><div class="bgrow"><span>国轩54Ah B品 · 库存 199 只</span><b>含税 ¥65.00 · 不含税 ¥63.70</b></div><div class="bgrow"><span>国轩56Ah B品 · 库存 1,109 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩63Ah B品 · 库存 1,003 只</span><b>不含税 ¥70.00 · 含税约 ¥71.43</b></div><div class="bgrow"><span>国轩67Ah B品 · 库存 70,383 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩72Ah B品 · 库存 543 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩78Ah B品 · 库存 244 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩87Ah B品 · 库存 3,897 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩102Ah B品 · 库存 54,936 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩104Ah B品 · 库存 112,592 只</span><b>含税 ¥108.00 · 不含税 ¥105.84</b></div><div class="bgrow"><span>国轩105Ah B品 · 库存 1,217 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩106Ah B品 · 库存 1,227 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩114Ah B品 · 库存 13,824 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩120Ah B品 · 库存 170,257 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩123Ah B品 · 库存 21,131 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩134Ah B品 · 库存 5,291 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩138.5Ah B品 · 库存 29,687 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩139Ah B品 · 库存 22,099 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩146Ah B品 · 库存 172,578 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩156Ah B品 · 库存 35,542 只</span><b>含税 ¥175.00 · 不含税 ¥150.00</b></div><div class="bgrow"><span>国轩166Ah B品 · 库存 32,755 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩230Ah B品 · 库存 3,355 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩314Ah B品 · 库存 804 只</span><b>不含税 ¥300.00 · 含税约 ¥306.12</b></div><div class="bgrow"><span>国轩330Ah B品 · 库存 20,363 只</span><b>含税 ¥285.00 · 不含税 ¥279.30</b></div><div class="bgrow"><span>国轩340Ah B品 · 库存 202 只</span><b>价格待定</b></div><div class="bgrow"><span>国轩588Ah B品 · 库存 11,902 只</span><b>价格待定</b></div><div class="bgnote">A品价/库存看上方电芯单价和首页卡片蓝色行；B品为橙色行，以上B品均为国轩品牌。22款新增B品暂无价格，标「价格待定」，报价前先确认。54Ah B品两条为不同货源价（¥63/¥65）。</div></details>
                   <div class="prow"><span class="plabel">电芯单价<small id="cellPriceSrc"></small></span>
+                    <span class="taxseg" role="group" aria-label="含税不含税口径"><button type="button" id="btnTaxModeTax">含税</button><button type="button" id="btnTaxModeNoTax">不含税</button></span>
                     <input type="number" id="inCellPrice" min="0" step="0.1" inputmode="decimal" aria-label="电芯最终单价元每只">
                     <span class="markupbox">每只加价<input type="number" id="inCellMarkup" min="0" step="0.5" inputmode="decimal" aria-label="每只电芯加价元">元</span>
                     <button type="button" class="presetbtn" id="btnCellPriceReset">恢复预估</button>
@@ -1643,7 +1647,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </main>
 </div>
 <main class="page" id="pageLedgerTab" aria-label="记账：邦芯记账" hidden>
-<div class="lg-note">记账数据存在这个程序自己的存储里（和旧「邦芯记账」App分开，旧App里记的数据带不过来；2026年10月10单已带入）。以后都在这里记，导出Excel表格/复制账单照常用。</div>
 
 <div class="wrap">
 <nav class="topnav">
@@ -1989,7 +1992,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.20</b></h3>
+    <h3>已更新到 <b id="updVer">v3.21</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -2171,14 +2174,21 @@ function brandOf(pr){return pr.brand||(pr.name.indexOf("国轩")===0?"国轩":"�
 /* ===== v2.9预览 价格估算 =====
    电芯单价：优先2026-12-28库存价格表对得上的型号（含税价）；
    对不上的按体系/容量段 元/Wh 推算，标「预估」。自定义价按型号存 localStorage。 */
-var PRICE_TABLE={"国轩21":20.4,"国轩27":47,"国轩30":30.6,"国轩52":61,"国轩54":74,
-"国轩91.5":107.1,"国轩96":109,"国轩104":117,"国轩105":127.68,"国轩119":145,"国轩139":140,"国轩146":146,
-"国轩156":190,"国轩164.5":163,"国轩314":288,"国轩588":498,"中创88":118.4,"中创314":330,"鹏辉100":110};
-/* 库存数量：2026-12-28库存表（52款）按品牌+容量匹配到程序型号，共21款。
+var PRICE_TABLE={"国轩21":20.41,"国轩27":47,"国轩30":30.61,"国轩52":61,"国轩54":74,"国轩55":120,
+"国轩91.5":107.14,"国轩96":109,"国轩102":121,"国轩104":117,"国轩105":127.68,"国轩119":145,"国轩120":122,"国轩139":140,"国轩146":146,
+"国轩156":190,"国轩164.5":163,"国轩314":288,"国轩588":497.96,"中创88":118.37,"中创314":330,"鹏辉100":110};
+/* 2026-12-28库存表逐条核对: 上表为含税价。下表为库存表不含税原值(表里两个价都有时用原值,
+   如国轩96含税109/不含税105、中创314含税330/不含税300, 不按0.98硬算);
+   不在下表的型号不含税=含税×0.98换算并标注。PRICE_TAX_DERIVED为表里只有不含税价、
+   含税由不含税÷0.98换算的型号(国轩21不含税20、国轩30不含税30、国轩91.5不含税105、
+   国轩588不含税488、中创88不含税116, 库存表型号写中航88/中航314)。 */
+var PRICE_NOTAX_TABLE={"国轩21":20,"国轩30":30,"国轩55":115,"国轩91.5":105,"国轩96":105,"国轩102":109,"国轩588":488,"中创88":116,"中创314":300};
+var PRICE_TAX_DERIVED={"国轩21":1,"国轩30":1,"国轩91.5":1,"国轩588":1,"中创88":1};
+/* 库存数量：2026-12-28库存表（52款）按品牌+容量匹配到程序型号，共24款。
    同型号多个货源/品级时，取与上表仓库价对应、品牌写明的那一行，不跨货源相加；
    表里没有的型号不显示数量（库存 —），不猜。 */
-var STOCK_TABLE={"国轩21":2,"国轩27":106,"国轩30":8,"国轩52":1867,"国轩54":422,
-"国轩91.5":2041,"国轩96":146,"国轩104":7840,"国轩105":11437,"国轩119":7,"国轩139":18,"国轩146":240,
+var STOCK_TABLE={"国轩21":2,"国轩27":106,"国轩30":8,"国轩52":1867,"国轩54":422,"国轩55":1,
+"国轩91.5":2041,"国轩96":146,"国轩102":11,"国轩104":7840,"国轩105":11437,"国轩119":7,"国轩120":162,"国轩139":18,"国轩146":240,
 "国轩156":408,"国轩164.5":5270,"国轩314":1108,"国轩588":208,"中创88":396,"中创314":8,
 "鹏辉100":1187,"蜂巢122":1920,"蜂巢184刀片":448};
 var uploadedInv=null; /* 上传库存截图更新 {date,items:{型号:{price,stock}}}，localStorage 持久化 */
@@ -2205,8 +2215,9 @@ function bGradeHtml(pr){var t=bGradeText(pr);return t?'<div class="bgrade">'+t+"
 
 /* 卡片价格：每日库存表含税价（上传更新优先，其次2026-12-26库存表），不含税=含税×0.98；
    库存表没有的型号显示元/Wh推算价并标注「预估」，不冒充库存表价。 */
-function taxPriceText(pr){var e=estCellPrice(pr),tax=e.price,noTax=Math.round(tax*0.98*100)/100;
-  return (e.src==="预估"?"A品预估含税 ¥":"A品含税 ¥")+tax.toFixed(2)+" · 不含税 ¥"+noTax.toFixed(2)+(e.src==="预估"?"（预估）":"");}
+function taxPriceText(pr){var tp=cellTaxPrices(pr);
+  if(tp.src==="预估")return "A品预估含税 ¥"+tp.tax.toFixed(2)+" · 不含税 ¥"+tp.noTax.toFixed(2)+"（预估·换算）";
+  return "A品含税 ¥"+tp.tax.toFixed(2)+(tp.taxOrig?"":"（换算）")+" · 不含税 ¥"+tp.noTax.toFixed(2)+(tp.noTaxOrig?"":"（换算）");}
 function taxPriceHtml(pr){return '<span class="taxprice">'+taxPriceText(pr)+"</span>";}
 function pricePerWh(pr){
   if(pr.chem==="LFP"){var a=pr.capacityAh;return a<30?0.55:a<70?0.42:a<120?0.36:a<200?0.33:0.30;}
@@ -2234,10 +2245,27 @@ if(!customFee.charger18V1){if(!/^c(48|60|72)(lfp|nmc)(10|15|20)$/.test(customFee
 if(!customFee.shell150V1){delete customFee.shell;customFee.shell150V1=1;lsSet("bangxinFee",customFee);} /* 不锈钢外壳统一默认150元：清旧按面积估算/自定义价 */
 if(!customFee.chargerAutoV1){customFee.chargerManual=0;customFee.chargerAmps=10;delete customFee.chargerPriceSel;customFee.chargerAutoV1=1;lsSet("bangxinFee",customFee);} /* 充电器自动匹配首次打开：默认10A，按当前串数/体系带规格价 */
 function cellMarkupOf(pr){var m=+customCellMarkup[pr.name];return isFinite(m)&&m>0?m:0;}
+/* 含税/不含税口径: 价格页开关, 保存本机; 单价/总价/报价单按所选口径 */
+var taxMode=lsGet("bangxinTaxMode","tax")==="noTax"?"noTax":"tax";
+function taxModeLabel(){return taxMode==="noTax"?"不含税":"含税";}
+function cellTaxPrices(pr){
+  var est=estCellPrice(pr);
+  if(est.src==="库存表价"){
+    var tax=PRICE_TABLE[pr.name],nt=PRICE_NOTAX_TABLE[pr.name];
+    return{tax:tax,noTax:nt!=null?nt:Math.round(tax*0.98*100)/100,
+      taxOrig:!PRICE_TAX_DERIVED[pr.name],noTaxOrig:nt!=null,src:est.src};
+  }
+  /* 上传库存价/预估价均为含税口径, 不含税按×0.98换算 */
+  return{tax:est.price,noTax:Math.round(est.price*0.98*100)/100,taxOrig:est.src!=="预估",noTaxOrig:false,src:est.src};
+}
 function cellPriceOf(pr){
-  var est=estCellPrice(pr),custom=customCellPrice.hasOwnProperty(pr.name);
-  var base=custom?+customCellPrice[pr.name]:est.price;if(!isFinite(base)||base<0)base=est.price;var markup=cellMarkupOf(pr);
-  return{price:Math.round((base+markup)*100)/100,base:base,markup:markup,src:custom?"自定义仓库价":est.src};
+  var tp=cellTaxPrices(pr),custom=customCellPrice.hasOwnProperty(pr.name);
+  var taxBase=custom?+customCellPrice[pr.name]:tp.tax;if(!isFinite(taxBase)||taxBase<0)taxBase=tp.tax;
+  var noTaxBase=custom?Math.round(taxBase*0.98*100)/100:tp.noTax;
+  var base=taxMode==="noTax"?noTaxBase:taxBase;var markup=cellMarkupOf(pr);
+  return{price:Math.round((base+markup)*100)/100,base:base,taxBase:taxBase,noTaxBase:noTaxBase,
+    taxOrig:custom?false:tp.taxOrig,noTaxOrig:custom?false:tp.noTaxOrig,
+    markup:markup,src:custom?"自定义仓库价":tp.src,taxMode:taxMode};
 }
 var PRESET_BY_NAME={};PRESETS.forEach(function(pr){PRESET_BY_NAME[pr.name]=pr;});
 function presetByName(n){return PRESET_BY_NAME[n]||null;}
@@ -4026,8 +4054,10 @@ function renderPrice(S,bmsSel,sd){
   var total=cellTotal+material;
   if(document.activeElement!==$("inCellPrice"))$("inCellPrice").value=cp.price;
   if(document.activeElement!==$("inCellMarkup"))$("inCellMarkup").value=cp.markup||0;
-  $("cellPriceSrc").textContent=P.cellName+" · 仓库价"+trimN(cp.base)+"元"+(cp.src==="上传库存价"?"（"+invDateLabel()+"上传库存价）":cp.src==="库存表价"?"（2026-12-28库存含税价）":cp.src==="预估"?"（按元/Wh推算）":"（手动改单价反推，已保存）")+ " + 每只加价"+trimN(cp.markup||0)+"元 = 单价"+trimN(cp.price)+"元/只 · "+stockText(pr)+(stockOf(pr)!=null?"（"+invDateLabel()+"库存表）":"（库存表里没有）")+(bGradeText(pr)?" · "+bGradeText(pr)+"（2026-12-28 B品表）":"");
-  $("cellTotalNote").textContent=trimN(cp.price)+" 元/只 × "+S.totalCells+" 只（纯电芯）";
+  var _tm=taxModeLabel(),_conv=cp.src==="预估"?"预估·换算":(taxMode==="noTax"?(cp.noTaxOrig?"库存表原值":"含税×0.98换算"):(cp.taxOrig?"库存表原值":"不含税÷0.98换算"));
+  $("btnTaxModeTax").classList.toggle("on",taxMode==="tax");$("btnTaxModeNoTax").classList.toggle("on",taxMode==="noTax");
+  $("cellPriceSrc").textContent=P.cellName+" · "+_tm+"仓库价"+trimN(cp.base)+"元"+(cp.src==="上传库存价"?"（"+invDateLabel()+"上传库存价·"+_conv+"）":cp.src==="库存表价"?"（2026-12-28库存表"+_tm+"价·"+_conv+"；含税¥"+trimN(cp.taxBase)+"/不含税¥"+trimN(cp.noTaxBase)+"）":cp.src==="预估"?"（A品库存表无此型号，按元/Wh推算预估"+_tm+"价）":"（手动改单价反推含税基准，已保存）")+ " + 每只加价"+trimN(cp.markup||0)+"元 = "+_tm+"单价"+trimN(cp.price)+"元/只 · "+stockText(pr)+(stockOf(pr)!=null?"（"+invDateLabel()+"库存表）":"（A品库存表里没有）")+(bGradeText(pr)?" · "+bGradeText(pr)+"（2026-12-28 B品表）":"");
+  $("cellTotalNote").textContent=taxModeLabel()+" "+trimN(cp.price)+" 元/只 × "+S.totalCells+" 只（纯电芯·"+taxModeLabel()+"口径）";
   $("cellTotalVal").textContent=money(cellTotal);
   if(typeof invStatusRefresh==="function")invStatusRefresh();
   $("inBmsPrice").disabled=!bmsSel;
@@ -4046,7 +4076,7 @@ function renderPrice(S,bmsSel,sd){
   $("btnChargerAutoReset").hidden=!customFee.chargerManual;
   $("chargerNote").textContent=chargerOn?("已加购 "+_co.name+" · "+_co.note+" · "+(customFee.chargerManual?"手动选择（改串数/体系不覆盖，点「恢复自动匹配」回到自动10A）":chargerMatchNote(P.series,P.chem))):("默认不含 · "+chargerMatchNote(P.series,P.chem)+" "+_co.name+" ¥"+trimN(_co.price)+"，勾选加购或点「选择」展开挑");
   var _formula=priceFormula(cellTotal,bmsP,!!bmsSel,shellP,!!sd,auxP,chargerP,chargerOn);
-  $("priceTotalNote").innerHTML=_formula.html+" · 预估，以实际报价为准";
+  $("priceTotalNote").innerHTML=_formula.html+" · 电芯"+taxModeLabel()+"口径 · 预估，以实际报价为准";
   $("priceTotalVal").textContent=money(total);
   /* 设计页简版总价 + 价格页方案摘要（同源数据） */
   var bd2=bmsSel?bmsDims(S,bmsSel):null;
@@ -4061,7 +4091,7 @@ function renderPrice(S,bmsSel,sd){
     voltage:fmt(S.nominalVoltage),capacityAh:fmt(S.capacityAh,0),kwh:fmt(S.energyWh/1000,2),
     cells:S.totalCells,dim:dimTxt,state:stateTxt,cellUnit:cp.price,cellTotal:cellTotal,
     receipt:receipt,material:material,chargerName:(chargerOptOf(P.series,P.chem)?chargerOptOf(P.series,P.chem).name:""),bmsSel:bmsSel?bmsSel.amps:0,bmsP:bmsP,shell:!!sd,shellP:shellP,
-auxP:auxP,chargerOn:chargerOn,chargerP:chargerP,rest:_formula.rest,formula:_formula.text,total:total};
+auxP:auxP,chargerOn:chargerOn,chargerP:chargerP,rest:_formula.rest,formula:_formula.text,total:total,taxMode:taxMode};
 }
 /* ===== 价格页展开选择：电芯 / 保护板 / 充电器 ===== */
 function togglePanel(btnId,panelId){
@@ -4211,13 +4241,13 @@ $("btnCopyQuote").addEventListener("click",function(){
   var lines=["【邦芯科技锂电池定制报价】",
     "方案："+q.cellName+" "+q.series+"S"+q.parallel+"P · "+q.voltage+"V "+q.capacityAh+"Ah（"+q.kwh+"kWh）",
     "整包尺寸："+q.dim+" · "+q.state,
-    "电芯："+trimN(q.cellUnit)+"元/只 × "+q.cells+"只 = "+money(q.cellTotal)];
+    "电芯（"+(q.taxMode==="noTax"?"不含税":"含税")+"）："+trimN(q.cellUnit)+"元/只 × "+q.cells+"只 = "+money(q.cellTotal)];
   if(q.bmsSel)lines.push("极空保护板"+q.bmsSel+"A："+money(q.bmsP));
   lines.push(q.shell?"不锈钢外壳："+money(q.shellP):"不锈钢外壳：¥0（未装）");
   if(q.auxP>0)lines.push("辅材小计："+money(q.auxP));
   if(q.chargerOn)lines.push("充电器"+(q.chargerName?"（"+q.chargerName+"）":"")+"："+money(q.chargerP));
   lines.push("总价公式："+q.formula);
-  lines.push("预估总价："+money(q.total)+"（预估，以实际报价为准）");
+  lines.push("预估总价："+money(q.total)+"（电芯"+(q.taxMode==="noTax"?"不含税":"含税")+"口径，预估，以实际报价为准）");
   lines.push("锂电池定制联系方式：17681102031，张师傅");
   var text=lines.join("\n");
   function done(){toast("报价单已复制，可粘贴到微信发客户");}
@@ -4318,16 +4348,18 @@ $("btnMakeConfirm").addEventListener("click",function(){
   toast("已计入账簿："+name+" 收款金额"+money(c.ledgerSales)+"，利润"+money(c.net));
 });
 
+$("btnTaxModeTax").addEventListener("click",function(){if(taxMode!=="tax"){taxMode="tax";lsSet("bangxinTaxMode",taxMode);render();toast("电芯单价切换为含税口径");}});
+$("btnTaxModeNoTax").addEventListener("click",function(){if(taxMode!=="noTax"){taxMode="noTax";lsSet("bangxinTaxMode",taxMode);render();toast("电芯单价切换为不含税口径");}});
 $("inCellPrice").addEventListener("change",function(){
   var v=clampMoney(this.value),pr=presetByName(P.cellName),markup=pr?cellMarkupOf(pr):0;
-  if(isFinite(v)){customCellPrice[P.cellName]=Math.max(0,Math.round((v-markup)*100)/100);lsSet("bangxinCellPrice",customCellPrice);}
+  if(isFinite(v)){var base=Math.max(0,v-markup);if(taxMode==="noTax")base=base/0.98;customCellPrice[P.cellName]=Math.round(base*100)/100;lsSet("bangxinCellPrice",customCellPrice);}
   render();
 });
 $("inCellMarkup").addEventListener("change",function(){
   var v=clampMoney(this.value);
   if(isFinite(v)){if(v>0)customCellMarkup[P.cellName]=v;else delete customCellMarkup[P.cellName];lsSet("bangxinCellMarkup",customCellMarkup);}
   render();
-  var pr=presetByName(P.cellName);if(pr){var cp=cellPriceOf(pr);toast(P.cellName+" 仓库价"+trimN(cp.base)+" + 加价"+trimN(cp.markup)+" = 单价"+trimN(cp.price)+"元/只");}
+  var pr=presetByName(P.cellName);if(pr){var cp=cellPriceOf(pr);toast(P.cellName+" "+taxModeLabel()+"仓库价"+trimN(cp.base)+" + 加价"+trimN(cp.markup)+" = "+taxModeLabel()+"单价"+trimN(cp.price)+"元/只");}
 });
 $("btnCellPriceReset").addEventListener("click",function(){
   delete customCellPrice[P.cellName];delete customCellMarkup[P.cellName];
@@ -5134,7 +5166,7 @@ function sizeCardHtml(c,cons,gi,ci){
     (function(){var cp=cellPriceOf(c.pr);
       var aux=auxSubtotal(); /* 辅材小计默认50 */
       var tot=cp.price*c.series*c.parallel+aux;
-      return '<div class="sc-price">预估总价 '+money(tot)+' <small>'+priceFormula(cp.price*c.series*c.parallel,0,false,0,false,aux,0,false).html+"（电芯"+trimN(cp.price)+"元/只·仓库价"+trimN(cp.base)+(cp.markup?"+加价"+trimN(cp.markup):"")+"·"+cp.src+"，未含保护板/外壳/充电器）</small></div>";})()+
+      return '<div class="sc-price">预估总价 '+money(tot)+' <small>'+priceFormula(cp.price*c.series*c.parallel,0,false,0,false,aux,0,false).html+"（电芯"+taxModeLabel()+trimN(cp.price)+"元/只·"+taxModeLabel()+"仓库价"+trimN(cp.base)+(cp.markup?"+加价"+trimN(cp.markup):"")+"·"+cp.src+"，未含保护板/外壳/充电器）</small></div>";})()+
     (margins.length?'<div class="sc-margin">'+margins.join(" · ")+'</div>':"")+
     (shMargins.length?'<div class="sc-shell-margin">装板装壳余量 '+shMargins.join(" · ")+'</div>':"")+
     '<div class="sc-go">点这里进「设计」页看 3D 和连接片 ›</div></button>';
@@ -6741,11 +6773,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.20";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.21";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.21":"· 价格页电芯单价加含税/不含税开关，单价/总价/报价单按所选口径并标注\n· 库存表74条逐条核对：含税不含税用表里原值优先，只有一个价按0.98换算并标注；补国轩55/102/120价格库存\n· 国轩63 A品库存表没有显示预估价，B品不含税70元/1,003只分开标注\n· 记账页顶部说明文字删除",
     "3.20":"· 按尺寸搜推算方案不再只给6个：60V/72V全部符合方案都显示，先看12个、点查看全部加载其余，推荐优先排序\n· 推算加品牌选择按键：全部+各品牌可多选，只显示选中品牌方案",
     "3.19":"· 测试自动检查更新弹窗：打开App发现新版弹窗，确认退出后重开即更新",
     "3.18":"· B品汇总全部标注国轩品牌（均为国轩B品）\n· 国轩104 B品含税价修正为108",

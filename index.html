@@ -937,7 +937,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.25";
+window.__BANGXIN_PAGE_VERSION="3.26";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1275,18 +1275,53 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #pageContractTab .fmt-opt small{display:block;margin-top:2px;font-size:12.5px;color:#a7bdd3}
 #pageContractTab .fmt-cancel{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--ctline);background:transparent;color:#cfe2f5;font-size:15px;cursor:pointer}
 </style><!--CONTRACT-CSS-END-->
-<style>.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tabbtn{font-size:12px;padding-left:2px;padding-right:2px}</style><style>/* v3.25 记账页fixed贴顶(旧壳热更新即可,不依赖壳改bounces) */
+<style>.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tabbtn{font-size:12px;padding-left:2px;padding-right:2px}</style><style>/* v3.26 记账页fixed贴顶(旧壳热更新即可,不依赖壳改bounces) */
 html,body{overscroll-behavior:none!important}
 #pageLedgerTab:not([hidden]){position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;touch-action:pan-y;padding:0 12px calc(118px + env(safe-area-inset-bottom,0px))!important;margin:0!important;background:linear-gradient(180deg,#07111f 0%,#050a12 46%,#04080f 100%)}
 #pageLedgerTab .wrap{padding:0 0 8px!important;margin:0 auto!important}
 #pageLedgerTab .topnav{position:sticky;top:0;z-index:20;padding-top:calc(env(safe-area-inset-top,0px) + 18px)!important;padding-bottom:8px!important;margin-top:0!important;background:rgba(6,16,30,.97)}
+</style>
+<style>/* v3.26 合同贴顶+全界面UI优化(深色玻璃,不改功能) */
+:root{--ui-gap:14px;--ui-radius:20px;--ui-line:rgba(125,184,232,.20);--ui-dim:#b3c6da}
+html,body{overscroll-behavior:none!important}
+body{line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
+.page>*:first-child{margin-top:0!important}
+h1,h2,h3{letter-spacing:.01em}
+.panel,.home-panel,.size-panel,.brand-card,details.sec,.viewer,.pricebox,.price-mini,.price-summary,.card{border-radius:var(--ui-radius)!important;border-color:var(--ui-line)!important}
+.home-panel,.size-panel,.panel{padding:16px 14px!important;margin-bottom:var(--ui-gap)!important}
+.brand-card{margin-bottom:12px!important}
+input,select,textarea{font-size:16px!important;min-height:48px;border-radius:12px!important;box-sizing:border-box}
+textarea{min-height:76px;line-height:1.55}
+label{color:var(--ui-dim);line-height:1.45}
+button{min-height:44px;touch-action:manipulation}
+.btn{border-radius:14px!important;font-weight:800}
+.note,.hint,.sub,.home-note{color:var(--ui-dim)!important;line-height:1.65}
+.tabbar{gap:4px;padding-top:7px!important;background:rgba(6,15,28,.97)!important;border-top:1px solid var(--ui-line)!important;backdrop-filter:blur(16px) saturate(1.2)}
+.tabbtn{border-radius:14px!important;padding:7px 2px 6px!important;color:#9fb8d0}
+.tabbtn.active{color:#fff;background:linear-gradient(180deg,rgba(37,99,235,.95),rgba(14,116,233,.88));box-shadow:0 8px 22px rgba(37,99,235,.35)}
+#ptr{z-index:200;border:1px solid var(--ui-line);backdrop-filter:blur(12px)}
+/* 弹窗统一 */
+.modal-box,.dialog,.sheet,.fmt-sheet,.lg-delbox{border-radius:22px!important;border:1px solid var(--ui-line)!important;box-shadow:0 24px 60px rgba(0,0,0,.55)!important}
+/* 合同页 fixed贴顶,同记账v3.25 */
+#pageContractTab:not([hidden]){position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;touch-action:pan-y;margin:0!important;padding:0 0 calc(196px + env(safe-area-inset-bottom,0px))!important;min-height:0!important;background:radial-gradient(760px 420px at 12% -80px,rgba(37,99,235,.30),transparent 62%),linear-gradient(180deg,#07111f 0%,#050a12 46%,#04080f 100%)}
+#pageContractTab .wrap{max-width:1120px;margin:0 auto!important;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 8px!important}
+#pageContractTab .page-title{font-size:24px;font-weight:900;margin:0 0 6px!important;line-height:1.3}
+#pageContractTab .sub{margin:0 0 14px!important;font-size:14px}
+#pageContractTab .card{padding:16px 14px!important;margin-bottom:var(--ui-gap)!important;background:linear-gradient(180deg,rgba(20,38,62,.90),rgba(9,20,37,.94))!important;box-shadow:0 14px 36px rgba(0,0,0,.32)}
+#pageContractTab .grid{gap:12px!important}
+#pageContractTab .bottombar{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;padding:10px 14px!important;background:rgba(6,15,28,.96)!important;border-top:1px solid var(--ui-line)!important;backdrop-filter:blur(16px)}
+#pageContractTab .bottombar .btn{min-height:52px}
+/* 记账保持贴顶,统一卡片间距 */
+#pageLedgerTab .card{margin:12px 0!important;padding:16px 14px!important}
+@media(max-width:640px){.home-panel,.size-panel,.panel{padding:15px 13px!important}.hero{padding:20px 16px 16px!important}}
 </style>
 <script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script></head>
 <body>
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉检查更新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.25</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.26</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1305,7 +1340,7 @@ html,body{overscroll-behavior:none!important}
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>工作台</h1>
-          <p class="hero-sub">电池包排布设计 · v3.25。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.26。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1586,7 +1621,7 @@ html,body{overscroll-behavior:none!important}
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">合肥邦芯科技工作台 · v3.25（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">合肥邦芯科技工作台 · v3.26（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -4747,6 +4782,7 @@ function showPage(page,resetScroll){
   if(page==="home")renderPresets();
   window.scrollTo(0,resetScroll?0:(pageScrollY[page]||0));
   if(page==="ledger"&&resetScroll){var _lg=$("pageLedgerTab");if(_lg)_lg.scrollTop=0;}
+  if(page==="contract"&&resetScroll){var _ct=$("pageContractTab");if(_ct)_ct.scrollTop=0;}
   if(page==="design"){
     /* 页面刚显示时 canvas 才有尺寸，下一帧重绘 3D */
     requestAnimationFrame(function(){try{render();}catch(err){}});
@@ -6725,6 +6761,8 @@ window.__bangxinLedger={
   function activeScrollTop(){
     var lg=document.getElementById("pageLedgerTab");
     if(lg&&!lg.hidden)return lg.scrollTop||0;
+    var ct=document.getElementById("pageContractTab");
+    if(ct&&!ct.hidden)return ct.scrollTop||0;
     return window.scrollY||document.documentElement.scrollTop||0;
   }
   function inputFocused(){
@@ -6847,11 +6885,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.25";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.26";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.26":"· 合同页标题贴顶修复，顶部不再大片空白\n· 所有界面UI优化：间距统一、卡片层级、按钮输入框对齐、字号对比度、底栏弹窗",
     "3.25":"· 记账页标题贴顶修复：不用装新包，热更新后记账页顶部不再大片空白，下拉不整页位移\n· 下拉检查更新保留",
     "3.24":"· 下拉刷新检查更新：页面顶部下拉松开，自动检查新版，有新版弹窗确认退出、无新版提示已是最新\n· 记账页顶部大片空白修复：内容真正贴顶，下拉不再整页位移",
     "3.23":"· 记账页顶部留空收紧，内容贴顶显示",

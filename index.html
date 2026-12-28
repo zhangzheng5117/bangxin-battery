@@ -633,6 +633,25 @@ img,canvas,svg,video{max-width:100%}
 .size-cards{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
 .barlist .head,.barlist .row{grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr) minmax(0,.95fr)}
 @media(max-width:430px){.barlist .head,.barlist .row{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.8fr)}}
+#pageCustomersTab select{width:100%;min-height:50px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(0,0,0,.28);color:#fff;font-size:16px;padding:0 18px;outline:none;margin-bottom:14px;appearance:none;-webkit-appearance:none}
+#pageCustomersTab select:focus{border-color:#59a7ff;box-shadow:0 0 0 3px rgba(47,123,255,.25)}
+#pageCustomersTab .cu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#pageCustomersTab .cu-status{flex:none;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;border:1px solid}
+#pageCustomersTab .cu-st-意向客户{background:rgba(255,159,46,.16);color:#ffb35c;border-color:rgba(255,159,46,.5)}
+#pageCustomersTab .cu-st-待跟进{background:rgba(96,165,250,.16);color:#93c5fd;border-color:rgba(96,165,250,.5)}
+#pageCustomersTab .cu-st-已报价{background:rgba(167,139,250,.16);color:#c4b5fd;border-color:rgba(167,139,250,.5)}
+#pageCustomersTab .cu-st-已成交{background:rgba(34,197,94,.16);color:#4ade80;border-color:rgba(34,197,94,.5)}
+#pageCustomersTab .cu-st-老客户{background:rgba(45,212,191,.16);color:#5eead4;border-color:rgba(45,212,191,.5)}
+#pageCustomersTab .cu-st-已流失{background:rgba(148,163,184,.16);color:#94a3b8;border-color:rgba(148,163,184,.5)}
+#pageCustomersTab .cu-follow{margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+#pageCustomersTab .cu-follow h3{font-size:14px;margin:0 0 10px}
+#pageCustomersTab .cu-follow input{margin-bottom:10px}
+#pageCustomersTab .cu-follow-add{width:100%;min-height:46px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#e6f0fb;font-size:15px;font-weight:800}
+#pageCustomersTab .cu-follow-add:active{transform:scale(.98)}
+#pageCustomersTab .cu-follow-item{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 11px;margin-top:8px}
+#pageCustomersTab .cu-follow-txt{flex:1;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#pageCustomersTab .cu-follow-date{color:#9db2cc;font-size:12px;margin-top:2px}
+#pageCustomersTab .cu-follow-del{flex:none;border:0;background:transparent;color:#ff9d9d;font-size:13px;font-weight:700;padding:2px 4px}
 .tabbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
 :where(.layout,.stats,.grid2,.grid3,.bmslist,.layoutswitch,.voltswitch,.size-grid,.presets,.size-cards,.tabbar)>*{min-width:0}
 .layoutswitch.layout-under,.voltswitch{max-width:calc(100% - 24px)}
@@ -937,7 +956,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="6.68";
+window.__BANGXIN_PAGE_VERSION="6.69";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1275,7 +1294,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #pageContractTab .fmt-opt small{display:block;margin-top:2px;font-size:12.5px;color:#a7bdd3}
 #pageContractTab .fmt-cancel{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--ctline);background:transparent;color:#cfe2f5;font-size:15px;cursor:pointer}
 </style><!--CONTRACT-CSS-END-->
-<style>.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tabbtn{font-size:12px;padding-left:2px;padding-right:2px}</style><style>/* v3.26 记账页fixed贴顶(旧壳热更新即可,不依赖壳改bounces) */
+<style>.tabbar{grid-template-columns:repeat(7,minmax(0,1fr))!important}.tabbtn{font-size:12px;padding-left:2px;padding-right:2px}</style><style>/* v3.26 记账页fixed贴顶(旧壳热更新即可,不依赖壳改bounces) */
 html,body{overscroll-behavior:none!important}
 #pageLedgerTab:not([hidden]){position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;touch-action:pan-y;padding:0 12px calc(118px + env(safe-area-inset-bottom,0px))!important;margin:0!important;background:linear-gradient(180deg,#07111f 0%,#050a12 46%,#04080f 100%)}
 #pageLedgerTab .wrap{padding:0 0 8px!important;margin:0 auto!important}
@@ -1316,12 +1335,12 @@ button{min-height:44px;touch-action:manipulation}
 #pageLedgerTab .card{margin:12px 0!important;padding:16px 14px!important}
 @media(max-width:640px){.home-panel,.size-panel,.panel{padding:15px 13px!important}.hero{padding:20px 16px 16px!important}}
 </style>
-<script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script></head>
+<script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script><script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script></head>
 <body>
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉检查更新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v6.68</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v6.69</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1340,7 +1359,7 @@ button{min-height:44px;touch-action:manipulation}
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>工作台</h1>
-          <p class="hero-sub">电池包排布设计 · v6.68。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v6.69。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1621,7 +1640,7 @@ button{min-height:44px;touch-action:manipulation}
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">合肥邦芯科技工作台 · v6.68（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">合肥邦芯科技工作台 · v6.69（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同 / 我的客户；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -2093,6 +2112,10 @@ button{min-height:44px;touch-action:manipulation}
   <button class="tabbtn" type="button" role="tab" aria-selected="false" data-tab="contract" aria-label="合同：一键制作合同">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
     <span>合同</span>
+  </button>
+  <button class="tabbtn" type="button" role="tab" aria-selected="false" data-tab="customers" aria-label="我的客户：查找和管理客户">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4 4.4"/></svg>
+    <span>我的客户</span>
   </button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -4767,7 +4790,7 @@ function initBrandChips(){
    iPhone 文件预览/WebView 里历史栈不可靠。各页滚动位置分别保留，
    切页签不丢型号、设置、尺寸输入和推算结果（DOM 不销毁）。 */
 var currentPage="home";
-var pageScrollY={home:0,design:0,size:0,price:0,ledger:0,contract:0};
+var pageScrollY={home:0,design:0,size:0,price:0,ledger:0,contract:0,customers:0};
 function markTabs(page){
   document.querySelectorAll("[data-tab]").forEach(function(b){
     var on=b.getAttribute("data-tab")===page;
@@ -4776,7 +4799,7 @@ function markTabs(page){
   });
 }
 function showPage(page,resetScroll){
-  if(["home","design","size","price","ledger","contract"].indexOf(page)<0)page="home";
+  if(["home","design","size","price","ledger","contract","customers"].indexOf(page)<0)page="home";
   if(page===currentPage&&!resetScroll){window.scrollTo(0,0);return;}
   pageScrollY[currentPage]=window.scrollY||window.pageYOffset||0;
   currentPage=page;
@@ -4786,6 +4809,7 @@ function showPage(page,resetScroll){
   $("pagePrice").hidden=page!=="price";
   $("pageLedgerTab").hidden=page!=="ledger";
   var _pct=$("pageContractTab");if(_pct)_pct.hidden=page!=="contract";
+  var _pcu=$("pageCustomersTab");if(_pcu)_pcu.hidden=page!=="customers";
   if(page==="contract"&&window.__bangxinContractInit)window.__bangxinContractInit();
   markTabs(page);
   if(page==="home")renderPresets();
@@ -6894,12 +6918,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"6.68";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"6.69";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
-    "6.68":"· 价格更新：国轩164.5未税152活动到月底；孚能58整车106散单108、55整车96散单98；储能正A314 323；东驰314 A-品打包267零售275（未注税口径待确认）",
+    "6.69":"· 新增我的客户：底栏七页签，二级页面查找客户，微信号、需要的型号、客户状态、跟进记录，本地保存\n· 价格更新：国轩164.5未税152活动到月底；孚能58整车106散单108、55整车96散单98；储能正A314 323；东驰314 A-品打包267零售275（未注税口径待确认）",
     "6.67":"· 合同页新增重置按钮：一键清空甲方乙方信息恢复默认（带确认防误触）",
     "6.66":"· 下拉检查更新修复：弱网慢也不再误报检查失败，有新版原地更新",
     "3.27":"· 下拉检查更新不再退出：有新版直接原地热更新，不用退出重开\n· 打开App自动检查也原地更新，更新完弹窗提示",
@@ -7929,5 +7953,154 @@ window.__bangxinContractInit=function(){if(_ctInited)return;_ctInited=true;try{f
 
 })();
 </script><!--CONTRACT-JS-END-->
+
+<!--CUSTOMERS-START-->
+<style>/* v6.69 我的客户正式版UI优化 */#pageCustomersTab .cu-card{border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.32)}#pageCustomersTab input,#pageCustomersTab textarea,#pageCustomersTab select{border-radius:16px!important}#pageCustomersTab .cu-save,#pageCustomersTab .cu-follow-add{border-radius:16px}#pageCustomersTab .cu-search{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:2;background:rgba(8,17,31,.92)!important;backdrop-filter:blur(14px)}</style>
+<style>
+#pageCustomersTab{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:none;z-index:59;animation:cuSlideIn .22s ease-out;background:radial-gradient(900px 500px at 15% -5%,rgba(47,123,255,.32),transparent 60%),linear-gradient(180deg,#0a1628,#08111f 40%,#060d18);color:#eef4ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#pageCustomersTab[hidden]{display:none!important}
+#pageCustomersTab *{box-sizing:border-box}
+#pageCustomersTab .cu-wrap{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 18px}
+#pageCustomersTab h1{font-size:24px;margin:4px 0 4px}
+#pageCustomersTab .cu-sub{color:#9db2cc;font-size:13px;margin:0 0 14px}
+#pageCustomersTab .cu-badge{display:inline-block;background:rgba(255,159,46,.16);color:#ffb35c;border:1px solid rgba(255,159,46,.45);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:3px;margin-left:8px}
+#pageCustomersTab .cu-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 14px;margin-bottom:14px;backdrop-filter:blur(10px)}
+#pageCustomersTab .cu-card h2{font-size:16px;margin:0 0 12px}
+#pageCustomersTab label{display:block;font-size:13px;color:#c7d7ea;margin:0 0 6px;font-weight:600}
+#pageCustomersTab input,#pageCustomersTab textarea{width:100%;min-height:50px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(0,0,0,.28);color:#fff;font-size:16px;padding:0 18px;outline:none;margin-bottom:14px}
+#pageCustomersTab textarea{border-radius:18px;padding:13px 18px;min-height:64px;resize:vertical;line-height:1.5}
+#pageCustomersTab input:focus,#pageCustomersTab textarea:focus{border-color:#59a7ff;box-shadow:0 0 0 3px rgba(47,123,255,.25)}
+#pageCustomersTab .cu-save{width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(160deg,#0891b2,#2563eb);color:#fff;font-size:16px;font-weight:800;box-shadow:0 10px 24px rgba(37,99,235,.35)}
+#pageCustomersTab .cu-save:active{transform:scale(.98)}
+#pageCustomersTab .cu-cancel{width:100%;min-height:46px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:transparent;color:#c7d7ea;font-size:15px;margin-top:10px}
+#pageCustomersTab .cu-search{margin-bottom:12px!important}
+#pageCustomersTab .cu-empty{text-align:center;color:#9db2cc;padding:34px 10px 26px;font-size:15px}
+#pageCustomersTab .cu-empty svg{width:44px;height:44px;opacity:.65;margin-bottom:8px}
+#pageCustomersTab .cu-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+#pageCustomersTab .cu-name{font-size:16px;font-weight:800}
+#pageCustomersTab .cu-meta{color:#9db2cc;font-size:13px;margin-top:3px;line-height:1.6;overflow-wrap:anywhere}
+#pageCustomersTab .cu-meta a{color:#7dd3fc;text-decoration:none}
+#pageCustomersTab .cu-model{margin-top:8px;background:rgba(255,159,46,.12);border:1px solid rgba(255,159,46,.35);color:#ffcf99;border-radius:12px;padding:8px 11px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#pageCustomersTab .cu-model b{color:#ffb35c}
+#pageCustomersTab .cu-acts{display:flex;gap:8px;margin-top:10px}
+#pageCustomersTab .cu-acts button{flex:1;min-height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e6f0fb;font-size:14px;font-weight:700}
+#pageCustomersTab .cu-acts .cu-del{color:#ff9d9d;border-color:rgba(255,120,120,.35)}
+#pageCustomersTab .cu-wechat{display:flex;align-items:center;gap:8px;margin-top:8px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);color:#bbf7d0;border-radius:12px;padding:7px 8px 7px 11px;font-size:14px;line-height:1.5}
+#pageCustomersTab .cu-wechat b{color:#4ade80;white-space:nowrap}
+#pageCustomersTab .cu-wechat span{flex:1;overflow-wrap:anywhere}
+#pageCustomersTab .cu-copy{flex:none;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(74,222,128,.45);background:rgba(34,197,94,.16);color:#dcfce7;font-size:13px;font-weight:700}
+#pageCustomersTab .cu-copy:active{transform:scale(.96)}
+@keyframes cuSlideIn{from{transform:translateX(36px);opacity:.4}to{transform:none;opacity:1}}
+#pageCustomersTab .cu-topbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:calc(-14px - env(safe-area-inset-top,0px)) -14px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:rgba(7,17,31,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+#pageCustomersTab .cu-back{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-size:15px;font-weight:800}
+#pageCustomersTab .cu-back:active{transform:scale(.96)}
+#pageCustomersTab .cu-topbar h1{font-size:20px;margin:0}
+.tabbar{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2px!important;padding-left:4px!important;padding-right:4px!important}
+.tabbar .tabbtn{padding-left:0!important;padding-right:0!important;min-width:0}
+.tabbar .tabbtn span{font-size:11px;letter-spacing:-.5px}
+.tabbar .tabbtn svg{width:22px;height:22px}
+</style>
+<section id="pageCustomersTab" hidden aria-label="我的客户">
+ <div class="cu-wrap">
+  <div class="cu-topbar"><button class="cu-back" id="cuBack" type="button" aria-label="返回">‹ 返回</button><h1>我的客户<span class="cu-badge">预览版</span></h1></div>
+  <p class="cu-sub">客户管理：记录客户和他需要的型号，方便跟进报价。数据保存在本机。</p>
+  <div class="cu-card">
+   <h2>查找客户</h2>
+   <input class="cu-search" id="cuSearch" placeholder="搜客户 / 公司 / 电话 / 微信号 / 需要的型号" autocomplete="off" style="margin-bottom:0!important">
+  </div>
+  <div class="cu-card">
+   <h2 id="cuFormTitle">新增客户</h2>
+   <label for="cuName">客户名称 / 联系人</label>
+   <input id="cuName" placeholder="输入客户或联系人名称" autocomplete="off">
+   <label for="cuCompany">公司名称</label>
+   <input id="cuCompany" placeholder="输入公司名称" autocomplete="off">
+   <label for="cuPhone">联系电话</label>
+   <input id="cuPhone" placeholder="输入联系电话" inputmode="tel" autocomplete="off">
+   <label for="cuWechat">微信号</label>
+   <input id="cuWechat" placeholder="输入微信号" autocomplete="off" autocapitalize="off" spellcheck="false">
+   <label for="cuStatus">客户状态</label>
+   <select id="cuStatus">
+    <option>意向客户</option><option>待跟进</option><option>已报价</option><option>已成交</option><option>老客户</option><option>已流失</option>
+   </select>
+   <label for="cuModel">备注需要的型号</label>
+   <textarea id="cuModel" placeholder="如：国轩104Ah A品，要2000只；或72V组包"></textarea>
+   <button class="cu-save" id="cuSave" type="button">＋ 保存客户</button>
+   <button class="cu-cancel" id="cuCancel" type="button" hidden>取消编辑</button>
+  </div>
+  <div class="cu-card">
+   <h2 id="cuCount">客户列表 · 0 位</h2>
+   <div id="cuList"></div>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+ var KEY="bangxinCustomersV1",editId=null;
+ function $(id){return document.getElementById(id)}
+ function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(d)?d:[]}catch(e){return[]}}
+ function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+ function esc(t){return String(t||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function render(){
+  var d=load(),q=($("cuSearch").value||"").trim().toLowerCase();
+  $("cuCount").textContent="客户列表 · "+d.length+" 位";
+  var rows=d.filter(function(c){return !q||[c.name,c.company,c.phone,c.wechat,c.model,c.status,(c.follows||[]).map(function(f){return f.text}).join(" ")].join(" ").toLowerCase().indexOf(q)>=0});
+  if(!rows.length){$("cuList").innerHTML='<div class="cu-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4 4.4"/></svg><div>'+(d.length?"没有搜到这个客户":"还没有客户记录")+'</div></div>';return}
+  $("cuList").innerHTML=rows.map(function(c){
+   var st=c.status||"意向客户";
+   var fl=(c.follows||[]).map(function(f){return '<div class="cu-follow-item"><div class="cu-follow-txt">'+esc(f.text)+'<div class="cu-follow-date">'+esc(f.date)+'</div></div><button type="button" class="cu-follow-del" data-cu-fdel="'+c.id+':'+f.id+'">删除</button></div>'}).join("");
+   return '<div class="cu-item"><div class="cu-head"><div class="cu-name">'+esc(c.name||"未命名客户")+'</div><span class="cu-status cu-st-'+esc(st)+'">'+esc(st)+'</span></div>'
+   +'<div class="cu-meta">'+(c.company?esc(c.company)+"<br>":"")+(c.phone?'<a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+"</a>":"")+'</div>'
+   +(c.wechat?'<div class="cu-wechat"><b>微信号：</b><span>'+esc(c.wechat)+'</span><button type="button" class="cu-copy" data-cu-copy="'+esc(c.wechat)+'">复制</button></div>':"")
+   +(c.model?'<div class="cu-model"><b>需要的型号：</b>'+esc(c.model)+"</div>":"")
+   +'<div class="cu-follow"><h3>客户跟进记录</h3><input placeholder="输入跟进内容" data-cu-finput="'+c.id+'" autocomplete="off"><button type="button" class="cu-follow-add" data-cu-fadd="'+c.id+'">添加跟进记录</button>'+fl+'</div>'
+   +'<div class="cu-acts"><button type="button" data-cu-edit="'+c.id+'">编辑</button><button type="button" class="cu-del" data-cu-del="'+c.id+'">删除</button></div></div>';
+  }).join("");
+ }
+ function clearForm(){editId=null;$("cuName").value="";$("cuCompany").value="";$("cuPhone").value="";$("cuWechat").value="";$("cuModel").value="";$("cuStatus").value="意向客户";$("cuFormTitle").textContent="新增客户";$("cuSave").textContent="＋ 保存客户";$("cuCancel").hidden=true}
+ $("cuSave").onclick=function(){
+  var name=$("cuName").value.trim(),company=$("cuCompany").value.trim(),phone=$("cuPhone").value.trim(),wechat=$("cuWechat").value.trim(),model=$("cuModel").value.trim(),status=$("cuStatus").value;
+  if(!name&&!company){alert("先填客户名称或公司名称");return}
+  var d=load();
+  if(editId){d=d.map(function(c){return c.id===editId?{id:c.id,name:name,company:company,phone:phone,wechat:wechat,model:model,status:status,follows:c.follows||[]}:c})}
+  else d.unshift({id:Date.now(),name:name,company:company,phone:phone,wechat:wechat,model:model,status:status,follows:[]});
+  save(d);clearForm();render();
+ };
+ $("cuCancel").onclick=clearForm;
+ $("cuSearch").addEventListener("input",render);
+ $("cuList").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.matches("[data-cu-finput]")){var b=document.querySelector('[data-cu-fadd="'+e.target.getAttribute("data-cu-finput")+'"]');if(b)b.click()}});
+ $("cuList").addEventListener("click",function(e){
+  var fa=e.target.closest("[data-cu-fadd]"),fd=e.target.closest("[data-cu-fdel]");
+  if(fa){var inp=document.querySelector('[data-cu-finput="'+fa.getAttribute("data-cu-fadd")+'"]'),txt=inp?inp.value.trim():"";
+   if(!txt){alert("先输入跟进内容");return}
+   var now=new Date(),ds=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+   var dd=load();dd=dd.map(function(c){if(String(c.id)===fa.getAttribute("data-cu-fadd")){c.follows=c.follows||[];c.follows.unshift({id:Date.now(),text:txt,date:ds})}return c});
+   save(dd);render();return}
+  if(fd){if(!confirm("删除这条跟进记录？"))return;
+   var parts=fd.getAttribute("data-cu-fdel").split(":");
+   var dd2=load();dd2=dd2.map(function(c){if(String(c.id)===parts[0])c.follows=(c.follows||[]).filter(function(f){return String(f.id)!==parts[1]});return c});
+   save(dd2);render();return}
+  var cb=e.target.closest("[data-cu-copy]");
+  if(cb){var txt=cb.getAttribute("data-cu-copy")||"";
+   var done=function(){cb.textContent="已复制";setTimeout(function(){cb.textContent="复制"},1500)};
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
+   function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(err){alert("复制失败，微信号："+txt)}document.body.removeChild(ta)}
+   return}
+  var eb=e.target.closest("[data-cu-edit]"),db=e.target.closest("[data-cu-del]"),d=load();
+  if(eb){var c=d.filter(function(x){return String(x.id)===eb.getAttribute("data-cu-edit")})[0];if(!c)return;
+   editId=c.id;$("cuName").value=c.name||"";$("cuCompany").value=c.company||"";$("cuPhone").value=c.phone||"";$("cuWechat").value=c.wechat||"";$("cuModel").value=c.model||"";$("cuStatus").value=c.status||"意向客户";
+   $("cuFormTitle").textContent="编辑客户";$("cuSave").textContent="保存修改";$("cuCancel").hidden=false;
+   $("pageCustomersTab").scrollTop=0;}
+  if(db){if(!confirm("删除这个客户？"))return;
+   save(d.filter(function(x){return String(x.id)!==db.getAttribute("data-cu-del")}));render();}
+ });
+ render();
+ /* 二级页面：点底栏「我的客户」打开可查找，返回回首页 */
+ var _tab=document.querySelector('[data-tab="customers"]');
+ if(_tab)_tab.addEventListener("click",function(){var pg=$("pageCustomersTab");if(pg){pg.hidden=false;pg.scrollTop=0;}});
+ var _back=$("cuBack");
+ if(_back)_back.onclick=function(){try{showPage("home",false)}catch(e){var pg=$("pageCustomersTab");if(pg)pg.hidden=true;}};
+})();
+</script>
+<!--CUSTOMERS-END-->
 </body>
 </html>

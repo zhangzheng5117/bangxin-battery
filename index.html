@@ -928,7 +928,7 @@ img,canvas,svg,video{max-width:100%}
 
 /* ===== v3.1 下拉刷新 ===== */
 html,body{overscroll-behavior-y:none}
-#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:390;display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:rgba(10,26,46,.94);border:1px solid var(--line2);color:#cfe6f7;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;opacity:0;transform:translate(-50%,-64px);will-change:transform,opacity}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:390;display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:rgba(10,26,46,.94);border:1px solid var(--line2);color:#cfe6f7;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none;opacity:0;transform:translate(-50%,-64px);will-change:transform,opacity}
 #ptrArrow{display:inline-block;font-size:16px;line-height:1;color:var(--cyan2);transition:transform .18s ease}
 #ptr.ready #ptrArrow{transform:rotate(180deg)}
 #ptr.refreshing #ptrArrow{animation:ptrSpin .7s linear infinite}
@@ -956,7 +956,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="6.69";
+window.__BANGXIN_PAGE_VERSION="6.70";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1340,7 +1340,7 @@ button{min-height:44px;touch-action:manipulation}
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉检查更新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v6.69</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v6.70</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1359,7 +1359,7 @@ button{min-height:44px;touch-action:manipulation}
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>工作台</h1>
-          <p class="hero-sub">电池包排布设计 · v6.69。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v6.70。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1640,7 +1640,7 @@ button{min-height:44px;touch-action:manipulation}
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">合肥邦芯科技工作台 · v6.69（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同 / 我的客户；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">合肥邦芯科技工作台 · v6.70（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同 / 我的客户；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -6796,6 +6796,8 @@ window.__bangxinLedger={
     if(lg&&!lg.hidden)return lg.scrollTop||0;
     var ct=document.getElementById("pageContractTab");
     if(ct&&!ct.hidden)return ct.scrollTop||0;
+    var cu=document.getElementById("pageCustomersTab");
+    if(cu&&!cu.hidden)return cu.scrollTop||0;
     return window.scrollY||document.documentElement.scrollTop||0;
   }
   function inputFocused(){
@@ -6844,8 +6846,10 @@ window.__bangxinLedger={
     buzz();
     setTimeout(hide,1600);
   };
+  function onHomePage(){var h=document.getElementById("pageHome");return !h||!h.hidden;}
   document.addEventListener("touchstart",function(e){
     if(refreshing||pulling)return;
+    if(!onHomePage())return; /* 下拉检查更新仅首页生效,其他页签下拉正常滚动 */
     if(!e.touches||e.touches.length!==1)return;
     if(activeScrollTop()>0)return;
     if(inputFocused()||modalOpen())return;
@@ -6918,12 +6922,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"6.69";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"6.70";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
-    "6.69":"· 新增我的客户：底栏七页签，二级页面查找客户，微信号、需要的型号、客户状态、跟进记录，本地保存\n· 价格更新：国轩164.5未税152活动到月底；孚能58整车106散单108、55整车96散单98；储能正A314 323；东驰314 A-品打包267零售275（未注税口径待确认）",
+    "6.70":"· 我的客户页调整：下拉提示不再遮挡返回/标题，下拉检查更新仅首页生效、其他页签下拉正常滚动，搜索框吸顶不重叠\n· 新增我的客户：底栏七页签，二级页面查找客户，微信号、需要的型号、客户状态、跟进记录，本地保存\n· 价格更新：国轩164.5未税152活动到月底；孚能58整车106散单108、55整车96散单98；储能正A314 323；东驰314 A-品打包267零售275（未注税口径待确认）",
     "6.67":"· 合同页新增重置按钮：一键清空甲方乙方信息恢复默认（带确认防误触）",
     "6.66":"· 下拉检查更新修复：弱网慢也不再误报检查失败，有新版原地更新",
     "3.27":"· 下拉检查更新不再退出：有新版直接原地热更新，不用退出重开\n· 打开App自动检查也原地更新，更新完弹窗提示",
@@ -7955,9 +7959,9 @@ window.__bangxinContractInit=function(){if(_ctInited)return;_ctInited=true;try{f
 </script><!--CONTRACT-JS-END-->
 
 <!--CUSTOMERS-START-->
-<style>/* v6.69 我的客户正式版UI优化 */#pageCustomersTab .cu-card{border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.32)}#pageCustomersTab input,#pageCustomersTab textarea,#pageCustomersTab select{border-radius:16px!important}#pageCustomersTab .cu-save,#pageCustomersTab .cu-follow-add{border-radius:16px}#pageCustomersTab .cu-search{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:2;background:rgba(8,17,31,.92)!important;backdrop-filter:blur(14px)}</style>
+<style>/* v6.70 我的客户正式版UI优化 */#pageCustomersTab .cu-card{border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.32)}#pageCustomersTab input,#pageCustomersTab textarea,#pageCustomersTab select{border-radius:16px!important}#pageCustomersTab .cu-save,#pageCustomersTab .cu-follow-add{border-radius:16px}#pageCustomersTab .cu-search{position:sticky;top:calc(70px + env(safe-area-inset-top,0px));z-index:1;background:rgba(8,17,31,.92)!important;backdrop-filter:blur(14px)}</style>
 <style>
-#pageCustomersTab{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:none;z-index:59;animation:cuSlideIn .22s ease-out;background:radial-gradient(900px 500px at 15% -5%,rgba(47,123,255,.32),transparent 60%),linear-gradient(180deg,#0a1628,#08111f 40%,#060d18);color:#eef4ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#pageCustomersTab{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:none;z-index:59;animation:cuSlideIn .22s ease-out;background:radial-gradient(900px 500px at 15% -5%,rgba(47,123,255,.32),transparent 60%),linear-gradient(180deg,#0a1628,#08111f 40%,#060d18);color:#eef4ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 #pageCustomersTab[hidden]{display:none!important}
 #pageCustomersTab *{box-sizing:border-box}
 #pageCustomersTab .cu-wrap{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 18px}
@@ -7991,7 +7995,7 @@ window.__bangxinContractInit=function(){if(_ctInited)return;_ctInited=true;try{f
 #pageCustomersTab .cu-copy{flex:none;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(74,222,128,.45);background:rgba(34,197,94,.16);color:#dcfce7;font-size:13px;font-weight:700}
 #pageCustomersTab .cu-copy:active{transform:scale(.96)}
 @keyframes cuSlideIn{from{transform:translateX(36px);opacity:.4}to{transform:none;opacity:1}}
-#pageCustomersTab .cu-topbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:calc(-14px - env(safe-area-inset-top,0px)) -14px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:rgba(7,17,31,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+#pageCustomersTab .cu-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:calc(-14px - env(safe-area-inset-top,0px)) -14px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:rgba(7,17,31,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
 #pageCustomersTab .cu-back{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-size:15px;font-weight:800}
 #pageCustomersTab .cu-back:active{transform:scale(.96)}
 #pageCustomersTab .cu-topbar h1{font-size:20px;margin:0}
@@ -8002,7 +8006,7 @@ window.__bangxinContractInit=function(){if(_ctInited)return;_ctInited=true;try{f
 </style>
 <section id="pageCustomersTab" hidden aria-label="我的客户">
  <div class="cu-wrap">
-  <div class="cu-topbar"><button class="cu-back" id="cuBack" type="button" aria-label="返回">‹ 返回</button><h1>我的客户<span class="cu-badge">预览版</span></h1></div>
+  <div class="cu-topbar"><button class="cu-back" id="cuBack" type="button" aria-label="返回">‹ 返回</button><h1>我的客户</h1></div>
   <p class="cu-sub">客户管理：记录客户和他需要的型号，方便跟进报价。数据保存在本机。</p>
   <div class="cu-card">
    <h2>查找客户</h2>

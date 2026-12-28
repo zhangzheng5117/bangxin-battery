@@ -937,7 +937,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.23";
+window.__BANGXIN_PAGE_VERSION="3.24";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1275,17 +1275,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #pageContractTab .fmt-opt small{display:block;margin-top:2px;font-size:12.5px;color:#a7bdd3}
 #pageContractTab .fmt-cancel{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--ctline);background:transparent;color:#cfe2f5;font-size:15px;cursor:pointer}
 </style><!--CONTRACT-CSS-END-->
-<style>.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tabbtn{font-size:12px;padding-left:2px;padding-right:2px}</style><style>/* v3.23 记账页贴顶 */
-#pageLedgerTab{padding-top:0!important}
+<style>.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tabbtn{font-size:12px;padding-left:2px;padding-right:2px}</style><style>/* v3.24 记账页真正贴顶+下拉不位移 */
+html,body{overscroll-behavior:none!important}
+#pageLedgerTab{padding-top:0!important;margin-top:0!important}
 #pageLedgerTab .wrap{padding-top:0!important;margin-top:0!important}
-#pageLedgerTab .topnav{padding-top:calc(env(safe-area-inset-top,0px) + 6px)!important;padding-bottom:8px!important;margin-top:0!important}
+#pageLedgerTab .topnav{position:sticky;top:0;padding-top:calc(env(safe-area-inset-top,0px) + 6px)!important;padding-bottom:8px!important;margin-top:0!important}
 </style>
 <script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script></head>
 <body>
-<div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
+<div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉检查更新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.23</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.24</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1304,7 +1305,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>工作台</h1>
-          <p class="hero-sub">电池包排布设计 · v3.23。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.24。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1585,7 +1586,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">合肥邦芯科技工作台 · v3.23（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">合肥邦芯科技工作台 · v3.24（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -4784,7 +4785,7 @@ $("btnClearSearchHome").addEventListener("click",function(){$("inSearchHome").va
 initBrandChips();
 $("btnDirect").addEventListener("click",function(){enterDesign();});
 document.querySelectorAll("[data-tab]").forEach(function(b){
-  b.addEventListener("click",function(){showPage(b.getAttribute("data-tab"),false);});
+  b.addEventListener("click",function(){var _t=b.getAttribute("data-tab");showPage(_t,_t==="ledger");});
 });
 document.querySelectorAll("[data-step]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -6746,6 +6747,25 @@ window.__bangxinLedger={
   function reset(){
     pulling=false;ready=false;buzzed=false;
   }
+  function triggerCheckUpdate(){
+    try{
+      var mh=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.checkUpdate;
+      if(mh&&mh.postMessage){mh.postMessage("check");return true;}
+    }catch(e){}
+    try{
+      if(window.AndroidBridge&&AndroidBridge.checkUpdate){AndroidBridge.checkUpdate();return true;}
+    }catch(e){}
+    return false;
+  }
+  /* 壳检查结果回调：latest=已是最新，error=检查失败；有新版壳直接弹窗确认退出 */
+  window.__bangxinUpdateResult=function(r){
+    if(!refreshing)return;
+    refreshing=false;
+    ptr.classList.remove("refreshing");
+    ptrText.textContent=(r==="latest")?"已是最新版本":"检查失败，稍后再试";
+    buzz();
+    setTimeout(hide,1600);
+  };
   document.addEventListener("touchstart",function(e){
     if(refreshing||pulling)return;
     if(!e.touches||e.touches.length!==1)return;
@@ -6776,7 +6796,7 @@ window.__bangxinLedger={
     if(nowReady!==ready){
       ready=nowReady;
       ptr.classList.toggle("ready",ready);
-      ptrText.textContent=ready?"松开刷新":"下拉刷新";
+      ptrText.textContent=ready?"松开检查更新":"下拉检查更新";
       if(ready&&!buzzed){buzzed=true;buzz();} /* 到阈值轻震一次 */
     }
   },{passive:false});
@@ -6788,12 +6808,18 @@ window.__bangxinLedger={
       refreshing=true;
       ptr.classList.remove("ready");
       ptr.classList.add("refreshing");
-      ptrText.textContent="正在刷新…";
+      ptrText.textContent="正在检查更新…";
       ptr.style.transition="transform .2s ease,opacity .2s ease";
       ptr.style.transform="translate(-50%,0)";
       ptr.style.opacity="1";
-      setTimeout(function(){location.reload();},280);
-      setTimeout(function(){if(refreshing){refreshing=false;ptr.classList.remove("refreshing");hide();}},2500); /* 刷新慢/失败也不卡住遮挡 */
+      if(!triggerCheckUpdate()){
+        /* 网页版无壳桥接：照旧刷新页面 */
+        setTimeout(function(){location.reload();},280);
+        setTimeout(function(){if(refreshing){refreshing=false;ptr.classList.remove("refreshing");hide();}},2500);
+      }else{
+        /* 壳检查中：等 __bangxinUpdateResult 回调，超时提示失败不卡住 */
+        setTimeout(function(){if(refreshing)window.__bangxinUpdateResult("error");},15000);
+      }
     }else{
       hide();
     }
@@ -6805,6 +6831,7 @@ window.__bangxinLedger={
   },{passive:true});
   /* 供验证脚本读取状态 */
   window.__ptrState=function(){return{pulling:pulling,ready:ready,refreshing:refreshing,threshold:THRESH};};
+  window.__ptrTriggerCheck=function(){refreshing=true;return triggerCheckUpdate();};
 })();
 </script>
 
@@ -6813,11 +6840,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.23";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.24";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.24":"· 下拉刷新检查更新：页面顶部下拉松开，自动检查新版，有新版弹窗确认退出、无新版提示已是最新\n· 记账页顶部大片空白修复：内容真正贴顶，下拉不再整页位移",
     "3.23":"· 记账页顶部留空收紧，内容贴顶显示",
     "3.22":"· 软件改名「合肥邦芯科技工作台」\n· 价格页含税/不含税上方加A品/B品选项，单价/总价/报价单/带入合同按所选品级与含税口径同步计算标注\n· B品无价格型号标价格待定不算总价（手动填单价后可算），A品无库存型号预估标注\n· 首页卡片A品/B品行随选择高亮",
     "3.21":"· 价格页电芯单价加含税/不含税开关，单价/总价/报价单按所选口径并标注\n· 库存表74条逐条核对：含税不含税用表里原值优先，只有一个价按0.98换算并标注；补国轩55/102/120价格库存\n· 国轩63 A品库存表没有显示预估价，B品不含税70元/1,003只分开标注\n· 记账页顶部说明文字删除",

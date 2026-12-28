@@ -927,7 +927,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.14";
+window.__BANGXIN_PAGE_VERSION="3.15";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1101,12 +1101,149 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .empty{padding:22px 16px;text-align:center;color:var(--dim);line-height:1.7}
 ::placeholder{color:#5f7a94;opacity:1}
 </style>
-</head>
+<!--CONTRACT-CSS-START--><style>
+/* ===== 合同制作（主人版专属，用户版生成时整段去除） ===== */
+
+#pageContractTab *{box-sizing:border-box}
+#pageContractTab{
+  --ctbg:#08111f;--ctcard:rgba(255,255,255,.06);--ctline:rgba(255,255,255,.12);
+  --cttext:#eef4ff;--ctmuted:#9db2cc;--ctblue:#2f7bff;--ctblue2:#59a7ff;--ctorange:#ff9f2e;
+  --ctinput:rgba(0,0,0,.28);--ctradius:16px;
+}
+#pageContractTab{margin:0;color:var(--cttext);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(900px 500px at 15% -5%,rgba(47,123,255,.35),transparent 60%),
+             radial-gradient(700px 420px at 95% 0,rgba(0,196,255,.16),transparent 55%),
+             linear-gradient(180deg,#0a1628,#08111f 40%,#060d18);
+  min-height:100vh;overflow-x:hidden;padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#pageContractTab .wrap{max-width:1280px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top,0px)) 14px 18px}
+#pageContractTab h1{font-size:23px;line-height:1.35;margin:0 0 6px;letter-spacing:.02em}
+#pageContractTab .sub{color:var(--ctmuted);font-size:13px;margin:0 0 16px;line-height:1.6}
+#pageContractTab .layout{display:grid;grid-template-columns:minmax(340px,480px) minmax(0,1fr);gap:18px;align-items:start}
+#pageContractTab .form-col,#pageContractTab .preview-col{min-width:0}
+@media(max-width:900px){#pageContractTab .layout{grid-template-columns:minmax(0,1fr)}}
+#pageContractTab .card{background:var(--ctcard);border:1px solid var(--ctline);border-radius:var(--ctradius);padding:16px 14px;margin-bottom:14px;backdrop-filter:blur(10px)}
+#pageContractTab .card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+#pageContractTab .card h2 #pageContractTab .no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--ctblue);font-size:12px;flex:none}
+#pageContractTab .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#pageContractTab .grid>*{min-width:0}
+#pageContractTab .grid #pageContractTab .full{grid-column:1/-1}
+@media(max-width:430px){#pageContractTab .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#pageContractTab .grid #pageContractTab .mfull{grid-column:1/-1}}
+#pageContractTab label{display:block;font-size:12px;color:var(--ctmuted);margin:0 0 5px}
+#pageContractTab input,#pageContractTab select,#pageContractTab textarea{width:100%;max-width:100%;min-width:0;min-height:46px;border:1px solid var(--ctline);border-radius:10px;background:var(--ctinput);
+  color:var(--cttext);padding:10px 11px;font-size:16px;outline:none;font-family:inherit}
+#pageContractTab input:focus,#pageContractTab select:focus,#pageContractTab textarea:focus{border-color:var(--ctblue2);box-shadow:0 0 0 3px rgba(47,123,255,.25)}
+#pageContractTab input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none;font-size:14px;padding:10px 6px;text-align:left}
+#pageContractTab input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+#pageContractTab input[type=number]{-moz-appearance:textfield}input::-webkit-outer-spin-button,#pageContractTab input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#pageContractTab .seg{display:flex;background:rgba(0,0,0,.32);border:1px solid var(--ctline);border-radius:12px;padding:4px;gap:4px}
+#pageContractTab .seg button{flex:1;min-width:0;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ctmuted);font-size:14px;font-weight:600;cursor:pointer;padding:6px 4px;line-height:1.25}
+#pageContractTab .seg button.on{background:linear-gradient(180deg,var(--ctblue2),var(--ctblue));color:#fff;box-shadow:0 4px 14px rgba(47,123,255,.4)}
+#pageContractTab .seg button small{display:block;font-size:11px;font-weight:400;opacity:.85}
+#pageContractTab .hint{font-size:12px;color:var(--ctmuted);line-height:1.6;margin:8px 0 0}
+#pageContractTab .hint b{color:#ffd9a0;font-weight:600}
+#pageContractTab .prod{border:1px solid var(--ctline);border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(0,0,0,.18)}
+#pageContractTab .prod-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#pageContractTab .prod-head b{font-size:13px}
+#pageContractTab .prod-total{font-size:13px;color:#8fd0ff;font-weight:700}
+#pageContractTab .del{min-height:40px;border:1px solid rgba(255,107,107,.4);background:rgba(255,80,80,.12);color:#ff9c9c;border-radius:9px;padding:0 12px;cursor:pointer;font-size:13px}
+#pageContractTab .addbtn{width:100%;min-height:44px;border:1.5px dashed rgba(89,167,255,.55);background:rgba(47,123,255,.1);color:#a9d2ff;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+#pageContractTab .total-box{margin-top:12px;border-top:1px solid var(--ctline);padding-top:12px}
+#pageContractTab .total-box #pageContractTab .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#pageContractTab .total-box #pageContractTab .amt{font-size:24px;font-weight:800;color:#fff}
+#pageContractTab .total-box #pageContractTab .upper{font-size:14px;color:#ffd9a0;margin-top:6px;line-height:1.6;word-break:break-all}
+#pageContractTab .linkbtn{background:none;border:0;color:#8fd0ff;font-size:13px;cursor:pointer;min-height:44px;padding:4px 2px;text-decoration:underline}
+#pageContractTab .paste-box{border:1px dashed rgba(89,167,255,.55);background:rgba(47,123,255,.08);border-radius:12px;padding:12px;margin-bottom:12px}
+#pageContractTab .paste-box textarea{min-height:76px;resize:vertical;line-height:1.6;font-size:14px}
+#pageContractTab .parsebtn{width:100%;min-height:46px;margin-top:10px;border:0;border-radius:11px;background:linear-gradient(180deg,var(--ctblue2),var(--ctblue));
+  color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(47,123,255,.35)}
+#pageContractTab .parsebtn:active{transform:scale(.99)}
+#pageContractTab .parse-msg{font-size:13px;line-height:1.65;margin-top:9px;display:none}
+#pageContractTab .parse-msg.ok{display:block;color:#9fe8b4}
+#pageContractTab .parse-msg.warn{display:block;color:#ffd9a0}
+/* preview */
+#pageContractTab .preview-col{position:sticky;top:14px}
+@media(max-width:900px){#pageContractTab .preview-col{position:static}}
+#pageContractTab .paper-wrap{max-width:100%;overflow:hidden;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#pageContractTab .paper{background:#fff;color:#111;width:100%;padding:34px 30px 44px;overflow-wrap:break-word;
+  font-family:"Songti SC","STSong","SimSun","NSimSun",serif;font-size:15.5px;line-height:1.9}
+#pageContractTab .paper #pageContractTab .cover{page-break-after:always;padding-top:6px}
+#pageContractTab .paper #pageContractTab .proto{text-align:right;font-size:14.5px;font-family:"Songti SC","STSong","SimSun",serif}
+#pageContractTab .paper #pageContractTab .proto u{text-decoration:underline;text-underline-offset:3px;padding:0 2px}
+#pageContractTab .paper #pageContractTab .cover-space{height:300px}
+#pageContractTab .paper h1{text-align:center;font-size:42px;letter-spacing:.04em;margin:0 0 54px;color:#111;font-weight:800;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-indent:0}
+#pageContractTab .paper table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#pageContractTab .paper th,#pageContractTab .paper td{border:1px solid #111;padding:8px 9px;vertical-align:middle;word-break:break-word;text-align:left}
+#pageContractTab .paper #pageContractTab .party-table th{background:#c7daf2;text-align:center;font-size:16px;font-weight:700;padding:11px 9px;width:50%}
+#pageContractTab .paper #pageContractTab .party-table td{height:46px}
+#pageContractTab .paper #pageContractTab .party-table tr.signrow td{height:66px}
+#pageContractTab .paper #pageContractTab .party-table #pageContractTab .daterow td{height:46px}
+#pageContractTab .paper #pageContractTab .party-table #pageContractTab .daterow #pageContractTab .place{margin-left:56px}
+#pageContractTab .paper #pageContractTab .body-page{padding:14px 30px 0}
+#pageContractTab .paper #pageContractTab .partyline{margin:0 0 12px;text-indent:0;text-align:left}
+#pageContractTab .paper p{margin:0 0 10px;text-align:justify;text-indent:2em}
+#pageContractTab .paper p.noind{text-indent:0}
+#pageContractTab .paper p.sub{text-indent:2em}
+#pageContractTab .paper #pageContractTab .prod-table{width:94%;margin:14px auto 18px;font-family:"Songti SC","STSong","SimSun",serif;font-size:13.5px}
+#pageContractTab .paper #pageContractTab .prod-table th,#pageContractTab .paper #pageContractTab .prod-table td{text-align:center;padding:9px 6px;font-weight:400;background:#fff}
+#pageContractTab .paper #pageContractTab .prod-table td.total-lab{line-height:1.7}
+#pageContractTab .paper #pageContractTab .prod-table td.total-val{text-align:left;line-height:1.7;padding-left:10px}
+#pageContractTab .paper #pageContractTab .sign-title{text-align:center;font-size:21px;font-weight:800;margin:64px 0 44px;letter-spacing:.06em;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#pageContractTab .paper #pageContractTab .sign-table td{width:50%;vertical-align:top;font-weight:700;font-size:13.5px;line-height:2.15;padding:52px 14px 64px}
+#pageContractTab .blank{display:inline-block;min-width:8em;border-bottom:1px solid #111;height:1em;vertical-align:bottom}
+@media(max-width:700px){
+  #pageContractTab .paper{padding:22px 14px 32px;font-size:13.5px;line-height:1.8}
+  #pageContractTab .paper #pageContractTab .cover-space{height:150px}
+  #pageContractTab .paper h1{font-size:30px;margin-bottom:34px}
+  #pageContractTab .paper table{font-size:11.5px}
+  #pageContractTab .paper #pageContractTab .party-table th{font-size:13.5px;padding:8px 6px}
+  #pageContractTab .paper #pageContractTab .party-table td{height:38px;padding:6px 7px}
+  #pageContractTab .paper #pageContractTab .party-table tr.signrow td{height:52px}
+  #pageContractTab .paper #pageContractTab .party-table #pageContractTab .daterow #pageContractTab .place{margin-left:22px}
+  #pageContractTab .paper #pageContractTab .body-page{padding:8px 6px 0}
+  #pageContractTab .paper #pageContractTab .prod-table{width:100%;font-size:11px}
+  #pageContractTab .paper #pageContractTab .prod-table th,#pageContractTab .paper #pageContractTab .prod-table td{padding:6px 3px}
+  #pageContractTab .paper #pageContractTab .sign-title{font-size:18px;margin:40px 0 28px}
+  #pageContractTab .paper #pageContractTab .sign-table td{font-size:11.5px;padding:34px 9px 42px;line-height:2}
+}
+#pageContractTab .pv-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+#pageContractTab .btn{flex:1;min-width:130px;min-height:48px;border-radius:12px;border:1px solid var(--ctline);background:rgba(255,255,255,.08);
+  color:var(--cttext);font-size:15px;font-weight:700;cursor:pointer;padding:10px}
+#pageContractTab .btn.primary{background:linear-gradient(180deg,var(--ctblue2),var(--ctblue));border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(47,123,255,.4)}
+#pageContractTab .btn:active{transform:scale(.98)}
+#pageContractTab .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,17,31,.88);backdrop-filter:blur(14px);
+  border-top:1px solid var(--ctline);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#pageContractTab .bottombar #pageContractTab .inner{max-width:1280px;margin:0 auto;display:flex;gap:10px}
+#pageContractTab .bottombar #pageContractTab .btn{min-height:50px;min-width:0;padding:10px 6px;font-size:14px;white-space:nowrap}
+#pageContractTab .toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);
+  background:#12325e;color:#fff;border:1px solid rgba(89,167,255,.5);padding:11px 18px;border-radius:12px;font-size:14px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#pageContractTab .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#pageContractTab .bottombar{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:40}
+#pageContractTab{padding-bottom:8px}
+#pageContractTab .wrap{padding-top:10px}
+@media print{
+  .tabbar,#pageHome,#pageSize,#pageDesign,#pagePrice,#pageLedgerTab{display:none!important}
+  #pageContractTab .form-col,#pageContractTab .bottombar,#pageContractTab .pv-actions,#pageContractTab .toast,#pageContractTab h1.page-title,#pageContractTab .sub{display:none!important}
+  #pageContractTab{background:#fff;padding:0}
+  #pageContractTab .wrap{padding:0;max-width:none}
+  #pageContractTab .layout{display:block}
+  #pageContractTab .preview-col{position:static}
+  #pageContractTab .paper-wrap{overflow:visible;box-shadow:none;border-radius:0}
+  #pageContractTab .paper{min-width:0;padding:0;font-size:14.5px}
+  #pageContractTab .paper .cover-space{height:290px}
+  @page{size:A4;margin:14mm 12mm;@bottom-center{content:counter(page);font-size:10px;font-family:'Songti SC','SimSun',serif}}
+}
+</style><!--CONTRACT-CSS-END-->
+<style>.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tabbtn{font-size:12px;padding-left:2px;padding-right:2px}</style><script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script></head>
 <body>
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.14</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.15</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1125,7 +1262,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.14。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.15。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1405,7 +1542,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.14（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.15（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1471,6 +1608,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 </div>
         <button type="button" class="copyquote" id="btnCopyQuote">复制报价单（发微信给客户）</button>
         <button type="button" class="confirmmake" id="btnConfirmMake">确认制作（计入记账账簿）</button>
+        <button type="button" class="copyquote" id="btnToContract" style="background:linear-gradient(180deg,#2563eb,#1d4ed8)">带入合同（生成买卖合同）</button>
         <p class="note">报价构成：电芯价格 +（保护板 + 外壳 + 辅材 + 充电器）= 预估总价，未装/未选的项按0计。辅材小计默认50元、不锈钢外壳默认150元，均可改；保护板价参考闲鱼卖家「美羊羊保护板」2026-12-28主页在售价；充电器按串数/体系自动匹配（默认10A）亿玲铝壳18款参考价；全部为预估，以实际报价为准。</p>
   </main>
 </div>
@@ -1694,10 +1832,129 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div>
 </div>
 
+<!--CONTRACT-HTML-START-->
+<main class="page" id="pageContractTab" aria-label="合同：一键制作合同" hidden>
+<div class="wrap">
+  <h1 class="page-title">一键制作合同</h1>
+  <p class="sub">填甲方和产品，选乙方公司与物控 / 全款，自动生成合同预览。核对无误后下载合同文件，可打印另存 PDF。</p>
+
+  <div class="layout">
+    <!-- ============ 表单 ============ -->
+    <div class="form-col">
+      <section class="card">
+        <h2><span class="no">1</span>合同基本信息</h2>
+        <div class="grid">
+          <div><label for="fNo">协议编号（可改）</label><input id="fNo" autocomplete="off"></div>
+          <div><label for="fDate">签订日期</label><input id="fDate" type="date"></div>
+          <div class="full"><label for="fPlace">签署地</label><input id="fPlace" value="安徽合肥" autocomplete="off"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">2</span>甲方（需方）开票资料</h2>
+        <div class="paste-box">
+          <label for="aPaste">一键粘贴识别：把甲方开票资料整段粘贴进来</label>
+          <textarea id="aPaste" placeholder="把甲方开票资料整段粘贴到这里，自动识别填入"></textarea>
+          <button class="parsebtn" id="aParse" type="button">一键识别填入</button>
+          <div class="parse-msg" id="aParseMsg" role="status"></div>
+          <p class="hint">粘贴后自动识别，也可点按钮。识别会覆盖下面甲方各栏，没识别到的留空，请核对后手动补。</p>
+        </div>
+        <div class="grid">
+          <div class="full"><label for="aName">甲方公司名称</label><input id="aName" placeholder="如：某某新能源有限公司" autocomplete="off"></div>
+          <div class="full"><label for="aAddr">地址</label><input id="aAddr" placeholder="甲方地址" autocomplete="off"></div>
+          <div class="full"><label for="aTax">纳税人识别号（税号）</label><input id="aTax" placeholder="统一社会信用代码" autocomplete="off"></div>
+          <div class="mfull"><label for="aBank">开户行</label><input id="aBank" placeholder="开户银行" autocomplete="off"></div>
+          <div class="mfull"><label for="aAcct">账号</label><input id="aAcct" inputmode="numeric" placeholder="银行账号" autocomplete="off"></div>
+          <div><label for="aRep">授权代表</label><input id="aRep" placeholder="姓名" autocomplete="off"></div>
+          <div><label for="aTitle">职务</label><input id="aTitle" placeholder="如：总经理" autocomplete="off"></div>
+          <div class="mfull"><label for="aPhone">联系电话（可空）</label><input id="aPhone" type="tel" inputmode="tel" placeholder="甲方联系电话" autocomplete="off"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">3</span>乙方（供方）三选一</h2>
+        <div class="seg" id="bSeg" role="tablist" aria-label="乙方公司"></div>
+        <div id="bBankWrap" style="display:none;margin-top:12px">
+          <label>合肥邦芯收款银行（三选一）</label>
+          <div class="seg" id="bBankSeg" aria-label="合肥邦芯收款银行"></div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="full"><label for="bName">乙方公司名称</label><input id="bName" autocomplete="off"></div>
+          <div class="full"><label for="bAddr">地址</label><input id="bAddr" autocomplete="off"></div>
+          <div class="full"><label for="bTax">纳税人识别号（税号）</label><input id="bTax" autocomplete="off"></div>
+          <div class="mfull"><label for="bBank">开户行</label><input id="bBank" autocomplete="off"></div>
+          <div class="mfull"><label for="bAcct">账号</label><input id="bAcct" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="bLine">行号（可空）</label><input id="bLine" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="bRep">授权代表（可空）</label><input id="bRep" placeholder="姓名" autocomplete="off"></div>
+          <div><label for="bPhone">联系电话（可空）</label><input id="bPhone" inputmode="tel" autocomplete="off"></div>
+        </div>
+        <p class="hint">乙方三家已预置：安徽盈贵达、合肥邦芯、安徽多隆。合肥邦芯可选交通银行、杭州银行、徽商银行三家收款银行。资料改完<b>自动保存</b>在这台设备上，下次打开还在；切换公司整套带出。</p>
+        <button class="linkbtn" id="bReset" type="button">恢复乙方预置资料</button>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">4</span>产品（可多行）</h2>
+        <div id="prodList"></div>
+        <button class="addbtn" id="addProd" type="button">＋ 再加一行产品</button>
+        <div class="total-box">
+          <div class="row"><span style="color:var(--muted);font-size:13px">含税合计</span><span class="amt" id="grandAmt">¥0.00</span></div>
+          <div class="upper" id="grandUpper">大写：零元整</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">5</span>付款与运输方式</h2>
+        <div class="seg" id="modeSeg" aria-label="付款方式">
+          <button type="button" data-mode="wukong">物控<small>付首付发出，货到付尾款卸货</small></button>
+          <button type="button" data-mode="quankuan">全款<small>付清全款后发货</small></button>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div id="downWrap"><label for="fDown">首付比例 %（物控）</label><input id="fDown" type="number" inputmode="decimal" min="0" max="100" step="1" value="30"></div>
+          <div><label>运输及保险费用由谁承担</label>
+            <div class="seg" id="freightSeg" aria-label="运费承担方">
+              <button type="button" data-f="甲">甲方</button>
+              <button type="button" data-f="乙">乙方</button>
+            </div>
+          </div>
+          <div class="full"><label for="fDelivery">交货地（甲方指定地址）</label><input id="fDelivery" placeholder="不填则合同里留空手写" autocomplete="off"></div>
+        </div>
+        <p class="hint" id="modeHint"></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="no">6</span>其他条款</h2>
+        <div class="grid">
+          <div><label for="fWarranty">质保期（个月）</label><input id="fWarranty" type="number" inputmode="numeric" min="0" step="1" value="3"></div>
+          <div><label for="fTaxRate">含税率 %</label><input id="fTaxRate" type="number" inputmode="decimal" min="0" step="0.5" value="13"></div>
+          <div class="full"><label for="fUse">应用领域</label><input id="fUse" value="两轮车、三轮车、储能" autocomplete="off"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 预览 ============ -->
+    <div class="preview-col" id="previewCol">
+      <div class="paper-wrap"><article class="paper" id="paper" aria-label="合同预览"></article></div>
+      <div class="pv-actions">
+        <button class="btn" id="ctBtnCopy" type="button">复制合同文本</button>
+        <button class="btn primary" id="ctBtnDownload" type="button">下载合同文件（打印 / PDF）</button>
+      </div>
+      <p class="hint">点「下载合同文件」得到合同文件，可发微信；打开后用浏览器打印、另存为 PDF，或直接发给客户盖章。</p>
+    </div>
+  </div>
+</div>
+
+<div class="bottombar"><div class="inner">
+  <button class="btn" id="ctBtnCopy2" type="button">复制文本</button>
+  <button class="btn primary" id="ctBtnGen" type="button">生成合同预览</button>
+  <button class="btn" id="ctBtnDownload2" type="button">下载合同</button>
+</div></div>
+<div class="toast" id="ctToast"></div>
+</main>
+<!--CONTRACT-HTML-END-->
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.14</b></h3>
+    <h3>已更新到 <b id="updVer">v3.15</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -1729,7 +1986,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </button>
   <button class="tabbtn" type="button" role="tab" aria-selected="false" data-tab="size" aria-label="按尺寸搜电池">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8 10.5h5M10.5 8v5"/></svg>
-    <span>按尺寸搜电池</span>
+    <span>按尺寸搜</span>
   </button>
   <button class="tabbtn" type="button" role="tab" aria-selected="false" data-tab="price" aria-label="价格：报价构成">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M6.5 6.5 12 12l5.5-5.5"/><path d="M7 14.5h10M7 17.5h10"/></svg>
@@ -1738,6 +1995,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <button class="tabbtn" type="button" role="tab" aria-selected="false" data-tab="ledger" aria-label="记账：邦芯记账">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16a1 1 0 0 1 1-1h13"/><path d="M9 8h6"/></svg>
     <span>记账</span>
+  </button>
+  <button class="tabbtn" type="button" role="tab" aria-selected="false" data-tab="contract" aria-label="合同：一键制作合同">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
+    <span>合同</span>
   </button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -4355,7 +4616,7 @@ function initBrandChips(){
    iPhone 文件预览/WebView 里历史栈不可靠。各页滚动位置分别保留，
    切页签不丢型号、设置、尺寸输入和推算结果（DOM 不销毁）。 */
 var currentPage="home";
-var pageScrollY={home:0,design:0,size:0,price:0,ledger:0};
+var pageScrollY={home:0,design:0,size:0,price:0,ledger:0,contract:0};
 function markTabs(page){
   document.querySelectorAll("[data-tab]").forEach(function(b){
     var on=b.getAttribute("data-tab")===page;
@@ -4364,7 +4625,7 @@ function markTabs(page){
   });
 }
 function showPage(page,resetScroll){
-  if(["home","design","size","price","ledger"].indexOf(page)<0)page="home";
+  if(["home","design","size","price","ledger","contract"].indexOf(page)<0)page="home";
   if(page===currentPage&&!resetScroll){window.scrollTo(0,0);return;}
   pageScrollY[currentPage]=window.scrollY||window.pageYOffset||0;
   currentPage=page;
@@ -4373,6 +4634,8 @@ function showPage(page,resetScroll){
   $("pageDesign").hidden=page!=="design";
   $("pagePrice").hidden=page!=="price";
   $("pageLedgerTab").hidden=page!=="ledger";
+  var _pct=$("pageContractTab");if(_pct)_pct.hidden=page!=="contract";
+  if(page==="contract"&&window.__bangxinContractInit)window.__bangxinContractInit();
   markTabs(page);
   if(page==="home")renderPresets();
   window.scrollTo(0,resetScroll?0:(pageScrollY[page]||0));
@@ -6402,11 +6665,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.14";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.15";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.15":"· 新增合同页签：一键制作电芯买卖合同（甲方粘贴识别、乙方三家、物控/全款）\n· 价格页方案可一键带入合同，合同表单自动保存\n· 今日价格库存同步（2026-12-28表）保持不变",
     "3.14":"· 今日价格库存同步（2026-12-28表）：国轩104含税117、国轩105含税127.68、国轩164.5含税163、国轩139含税140\n· A品库存更新：国轩52 1,867只、国轩104 7,840只、国轩54 422只、国轩314 1,108只\n· B品104含税价更新108，B品大表数量不变",
     "3.13":"· B品同步：首页卡片/价格页区分A品（蓝）与B品（橙）价格库存\n· B品28款863,742只，有价显示B品价、无价标价格待定\n· 价格页新增B品库存价格汇总（30条）",
     "3.12":"· 全面优化：启动/搜索/滑动更流畅，界面细节打磨\n· 健壮性：异常输入与损坏数据容错，账目更安全\n· 功能与价格口径不变",
@@ -6602,5 +6866,591 @@ window.__bangxinLedger={
   }catch(e){}
 })();
 </script>
+<!--CONTRACT-BRIDGE-START--><script>
+/* 价格页方案带入合同（主人版） */
+(function(){var b=$("btnToContract");if(!b)return;b.addEventListener("click",function(){
+  var q=window._quote;if(!q){toast("先选好方案再带入合同");return;}
+  showPage("contract",false);
+  if(window.__bangxinContractImport)window.__bangxinContractImport({
+    name:q.cellName+" "+q.series+"S"+q.parallel+"P 电池包（"+q.voltage+"V "+q.capacityAh+"Ah）",
+    qty:1,price:q.total,param:"容量≥"+q.capacityAh+"Ah，"+q.cells+"只电芯，整包"+q.dim,note:q.state});
+});})();
+</script><!--CONTRACT-BRIDGE-END-->
+<!--CONTRACT-JS-START--><script>
+(function(){
+
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function val(id){return $(id).value.trim()}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function blankOr(s){return s?esc(s):'<span class="blank"></span>'}
+
+/* ---------- 金额大写 ---------- */
+function amountUpper(num){
+  if(!isFinite(num)||num<0) return "零元整"; if(num>=1e24) num=999999999999999999999999;
+  num=Math.round(num*100)/100;
+  var digits="零壹贰叁肆伍陆柒捌玖", units=["","拾","佰","仟"], big=["","万","亿","兆","京","垓","秭","穰"];
+  var intPart=Math.floor(num), dec=Math.round((num-intPart)*100);
+  var jiao=Math.floor(dec/10), fen=dec%10;
+  var s="";
+  if(intPart===0){ s="零"; }
+  else{
+    var str=String(intPart), groups=[];
+    while(str.length>0){ groups.unshift(str.slice(-4)); str=str.slice(0,-4); }
+    var out="", zeroPending=false;
+    for(var gi=0;gi<groups.length;gi++){
+      var g=groups[gi], gVal=parseInt(g,10), gOut="";
+      if(gVal===0){ if(out) zeroPending=true; continue; }
+      var padded=("000"+g).slice(-4);
+      if(out&&(zeroPending||padded[0]==="0")) out+="零";
+      zeroPending=false;
+      for(var i=0;i<4;i++){
+        var d=+padded[i];
+        if(d===0){ if(gOut && !/零$/.test(gOut) && +padded.slice(i)>0) gOut+="零"; }
+        else gOut+=digits[d]+units[3-i];
+      }
+      /* 壹拾 -> 拾（仅当拾在整段开头且前面没有更高位数字时保留规范写法：合同金额保留壹拾亦可，
+         这里按财务习惯：十位为壹且百位为零时省略壹，如 拾万；但 壹拾万 更正式，保留不省） */
+      out+=gOut+big[groups.length-1-gi];
+    }
+    s=out;
+  }
+  s+="元";
+  if(jiao===0&&fen===0) s+="整";
+  else{
+    if(jiao>0) s+=digits[jiao]+"角";
+    else if(fen>0) s+="零";
+    if(fen>0) s+=digits[fen]+"分";
+    else if(jiao>0) s+="整";
+  }
+  return s;
+}
+
+/* ---------- 乙方三家 ---------- */
+var B_DEFAULTS=[
+  {name:"安徽盈贵达新能源科技有限公司",addr:"合肥市庐阳区阜阳北路948号中辰创富大厦北座1502室",
+   tax:"91340103MA2WQLGX0K",bank:"交通银行合肥高新区支行",acct:"341313000013000965107",line:"",rep:"",phone:""},
+  {name:"合肥邦芯科技有限公司",addr:"合肥市新站区站北社区新蚌埠路佳海工业园一期G71栋102",
+   tax:"91340102MADCTB2M2W",bank:"杭州银行股份有限公司合肥分行",acct:"3401041060000704678",line:"313361080022",rep:"",phone:""},
+  {name:"安徽多隆企业管理服务有限公司",addr:"安徽省合肥市新站区七里塘社区双七路中兴西湖花园5幢112",
+   tax:"91340100MA2WKX1A7F",bank:"中国建设银行股份有限公司合肥瑶海支行",acct:"34050144860800003054",line:"",rep:"",phone:"15555070389"}
+];
+/* 合肥邦芯三家收款银行，默认杭州银行（下标1） */
+var BANGXIN_BANKS=[
+  {label:"交通银行",sub:"合肥经开区支行",bank:"交通银行合肥经开区支行",acct:"341311000015003016426",line:"301361000193"},
+  {label:"杭州银行",sub:"合肥分行",bank:"杭州银行股份有限公司合肥分行",acct:"3401041060000704678",line:"313361080022"},
+  {label:"徽商银行",sub:"太湖路支行",bank:"徽商银行太湖路支行",acct:"263784896281000002",line:"319361002054"}
+];
+var B_KEY="bangxin_contract_partyB_v1";
+var companies=JSON.parse(JSON.stringify(B_DEFAULTS)), bIndex=0, bangxinBankIndex=1;
+try{
+  var saved=JSON.parse(localStorage.getItem(B_KEY)||"null");
+  if(saved&&Array.isArray(saved.companies)&&saved.companies.length===3){
+    bIndex=Math.min(2,Math.max(0,+saved.index||0));
+    /* 形状清洗：损坏/非字符串字段回退预置，空字段用预置补齐，已填不覆盖 */
+    companies=saved.companies.map(function(c,i){
+      var out={};
+      for(var k in B_DEFAULTS[i]) out[k]=(c&&typeof c[k]==="string"&&c[k])?c[k]:B_DEFAULTS[i][k];
+      return out;
+    });
+    if(saved.bangxinBankIndex===0||saved.bangxinBankIndex===1||saved.bangxinBankIndex===2){
+      bangxinBankIndex=saved.bangxinBankIndex;
+    }else{
+      /* 旧存档没有银行选择：按已存账号匹配，匹配不到默认杭州银行 */
+      bangxinBankIndex=1;
+      BANGXIN_BANKS.forEach(function(bk,i){ if(companies[1].acct===bk.acct) bangxinBankIndex=i; });
+    }
+  }
+}catch(e){}
+function saveB(){ try{localStorage.setItem(B_KEY,JSON.stringify({companies:companies,index:bIndex,bangxinBankIndex:bangxinBankIndex}))}catch(e){} }
+var B_FIELDS={bName:"name",bAddr:"addr",bTax:"tax",bBank:"bank",bAcct:"acct",bLine:"line",bRep:"rep",bPhone:"phone"};
+function bShort(c,i){ return c.name?c.name.replace(/(新能源)?科技有限公司$/,"").replace(/企业管理服务有限公司$/,"").replace(/有限公司$/,"")||c.name : "第三家（待填）"; }
+function renderBSeg(){
+  $("bSeg").innerHTML=companies.map(function(c,i){
+    return '<button type="button" data-i="'+i+'" class="'+(i===bIndex?"on":"")+'">'+esc(bShort(c,i))+"</button>";
+  }).join("");
+  Array.prototype.forEach.call($("bSeg").children,function(btn){
+    btn.onclick=function(){ bIndex=+btn.dataset.i; saveB(); fillB(); renderBSeg(); render(); };
+  });
+}
+function renderBBankSeg(){
+  var wrap=$("bBankWrap");
+  if(!wrap) return;
+  wrap.style.display=(bIndex===1)?"block":"none";
+  if(bIndex!==1) return;
+  var c=companies[1];
+  $("bBankSeg").innerHTML=BANGXIN_BANKS.map(function(bk,i){
+    var on=(i===bangxinBankIndex&&c.bank===bk.bank&&c.acct===bk.acct&&c.line===bk.line);
+    return '<button type="button" data-i="'+i+'" class="'+(on?"on":"")+'">'+esc(bk.label)+"<small>"+esc(bk.sub)+"</small></button>";
+  }).join("");
+  Array.prototype.forEach.call($("bBankSeg").children,function(btn){
+    btn.onclick=function(){
+      bangxinBankIndex=+btn.dataset.i;
+      var bk=BANGXIN_BANKS[bangxinBankIndex];
+      companies[1].bank=bk.bank; companies[1].acct=bk.acct; companies[1].line=bk.line;
+      saveB(); fillB(); renderBBankSeg(); render();
+    };
+  });
+}
+function fillB(){
+  var c=companies[bIndex];
+  for(var id in B_FIELDS) $(id).value=c[B_FIELDS[id]]||"";
+  renderBBankSeg();
+}
+Object.keys(B_FIELDS).forEach(function(id){
+  $(id).addEventListener("input",function(){
+    companies[bIndex][B_FIELDS[id]]=$(id).value.trim(); saveB();
+    if(id==="bName") renderBSeg();
+    if(bIndex===1&&(id==="bBank"||id==="bAcct"||id==="bLine")) renderBBankSeg();
+    render();
+  });
+});
+$("bReset").onclick=function(){
+  companies=JSON.parse(JSON.stringify(B_DEFAULTS)); bIndex=0; bangxinBankIndex=1; saveB(); fillB(); renderBSeg(); render();
+  toast("乙方资料已恢复预置");
+};
+
+/* ---------- 产品行 ---------- */
+var products=[{name:"融捷314Ah",qty:1000,price:252,param:"容量≥314Ah",remark:"A品"}];
+function renderProdForm(){
+  $("prodList").innerHTML=products.map(function(p,i){
+    return '<div class="prod" data-i="'+i+'">'
+      +'<div class="prod-head"><b>产品 '+(i+1)+'</b><span class="prod-total" data-total></span>'
+      +(products.length>1?'<button type="button" class="del" data-del>删除</button>':"")+'</div>'
+      +'<div class="grid">'
+      +'<div class="full"><label>产品名称</label><input data-k="name" value="'+esc(p.name)+'" placeholder="如：融捷314Ah"></div>'
+      +'<div><label>数量（只）</label><input data-k="qty" type="number" inputmode="decimal" min="0" step="any" value="'+esc(p.qty)+'"></div>'
+      +'<div><label>含税单价（元）</label><input data-k="price" type="number" inputmode="decimal" min="0" step="any" value="'+esc(p.price)+'"></div>'
+      +'<div><label>参数</label><input data-k="param" value="'+esc(p.param)+'" placeholder="如：容量≥314Ah"></div>'
+      +'<div><label>备注</label><input data-k="remark" value="'+esc(p.remark)+'" placeholder="如：A品"></div>'
+      +'</div></div>';
+  }).join("");
+  Array.prototype.forEach.call($("prodList").querySelectorAll(".prod"),function(box){
+    var i=+box.dataset.i;
+    Array.prototype.forEach.call(box.querySelectorAll("input"),function(inp){
+      inp.addEventListener("input",function(){
+        var k=inp.dataset.k;
+        products[i][k]=(k==="qty"||k==="price")?clampNum(inp.value,0,1e9):inp.value;
+        render();
+      });
+    });
+    var del=box.querySelector("[data-del]");
+    if(del) del.onclick=function(){ products.splice(i,1); renderProdForm(); render(); };
+  });
+  updateProdTotals();
+}
+function clampNum(v,lo,hi){ var n=parseFloat(v); if(!isFinite(n)) return lo; return Math.min(hi,Math.max(lo,n)); }
+function lineTotal(p){ return Math.round(clampNum(p.qty,0,1e9)*clampNum(p.price,0,1e9)*100)/100; }
+function grandTotal(){ return Math.round(products.reduce(function(s,p){return s+lineTotal(p)},0)*100)/100; }
+function updateProdTotals(){
+  Array.prototype.forEach.call($("prodList").querySelectorAll(".prod"),function(box){
+    var el=box.querySelector("[data-total]");
+    if(el) el.textContent="小计 ¥"+fmt(lineTotal(products[+box.dataset.i]));
+  });
+  var g=grandTotal();
+  $("grandAmt").textContent="¥"+fmt(g);
+  $("grandUpper").textContent="大写："+amountUpper(g);
+}
+$("addProd").onclick=function(){
+  products.push({name:"",qty:"",price:"",param:"",remark:""});
+  renderProdForm(); render();
+  var boxes=$("prodList").querySelectorAll(".prod");
+  var last=boxes[boxes.length-1]; if(last){ var inp=last.querySelector("input"); if(inp) inp.focus(); }
+};
+
+/* ---------- 模式 / 运费 ---------- */
+var mode="wukong", freight="甲";
+function renderSegs(){
+  Array.prototype.forEach.call($("modeSeg").children,function(b){ b.classList.toggle("on",b.dataset.mode===mode); });
+  Array.prototype.forEach.call($("freightSeg").children,function(b){ b.classList.toggle("on",b.dataset.f===freight); });
+  $("downWrap").style.display=(mode==="wukong")?"":"none";
+  $("modeHint").innerHTML=(mode==="wukong")
+    ? "物控：甲方先付 <b>"+clampNum(val("fDown")||30,0,100)+"%</b>，物控发出；货到确认质量无误，付清尾款才可卸货。合同第五、七条按此写。"
+    : "全款：甲方付清全部货款后乙方发货。合同第五、七条按此写，首付比例不显示。";
+}
+Array.prototype.forEach.call($("modeSeg").children,function(b){
+  b.onclick=function(){ mode=b.dataset.mode; renderSegs(); render(); };
+});
+Array.prototype.forEach.call($("freightSeg").children,function(b){
+  b.onclick=function(){ freight=b.dataset.f; renderSegs(); render(); };
+});
+
+/* ---------- 日期与编号 ---------- */
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+$("fDate").value=todayStr();
+function autoNo(){ return "BX"+($("fDate").value||todayStr()).replace(/-/g,""); }
+$("fNo").value=autoNo();
+var noTouched=false;
+$("fNo").addEventListener("input",function(){ noTouched=true; render(); });
+function onDate(){ if(!noTouched) $("fNo").value=autoNo(); render(); }
+$("fDate").addEventListener("change",onDate); $("fDate").addEventListener("input",onDate);
+function cnDate(iso){
+  if(!iso) return "";
+  var p=iso.split("-"); return p[0]+"年"+(+p[1])+"月"+(+p[2])+"日";
+}
+
+/* ---------- 生成合同 ---------- */
+function contractData(){
+  var b=companies[bIndex];
+  return {
+    no:val("fNo"), date:cnDate($("fDate").value), place:val("fPlace"),
+    a:{name:val("aName"),addr:val("aAddr"),tax:val("aTax"),bank:val("aBank"),acct:val("aAcct"),rep:val("aRep"),title:val("aTitle"),phone:val("aPhone")},
+    b:{name:b.name,addr:b.addr,tax:b.tax,bank:b.bank,acct:b.acct,line:b.line,rep:b.rep,phone:b.phone},
+    down:String(clampNum(val("fDown")||30,0,100)), delivery:val("fDelivery"),
+    warranty:String(Math.round(clampNum(val("fWarranty")||3,0,120))), taxRate:String(clampNum(val("fTaxRate")||13,0,100)), use:val("fUse"),
+    total:grandTotal()
+  };
+}
+function clause5(d){
+  var addr=d.delivery?("【"+esc(d.delivery)+"】"):'<span class="blank"></span>';
+  if(mode==="wukong")
+    return "乙方送货到甲方指定中国境内地址"+addr+"，甲方负责卸货，因甲方支付货款"+esc(d.down)+"%，所以物控发出。货物到达甲方地址，甲方确认货物质量无误后需支付剩余尾款，才可进行卸货。运输及保险费用：由"+freight+"方承担。";
+  return "乙方送货到甲方指定中国境内地址"+addr+"，甲方负责卸货。甲方付清全部货款后，乙方安排发货。运输及保险费用：由"+freight+"方承担。";
+}
+function clause7(){
+  return mode==="wukong"
+    ? "甲方收到电芯后，确认无误，付清尾款后，才可进行提货，乙方根据甲方付款金额匹配电芯数量发货。"
+    : "甲方应于乙方发货前付清本合同全部货款，乙方收到全款后安排发货。";
+}
+function render(){
+  updateProdTotals(); renderSegs();
+  var d=contractData();
+  function num(n){return (Math.round(n*100)/100).toLocaleString("zh-CN",{maximumFractionDigits:2})}
+  var rows=products.map(function(p){
+    return "<tr><td>"+blankOr(p.name)+"</td><td>"+esc(clampNum(p.qty,0,1e9).toLocaleString("zh-CN"))+"</td>"
+      +"<td>"+num(clampNum(p.price,0,1e9))+"</td><td>"+num(lineTotal(p))+"</td>"
+      +"<td>"+esc(p.param||"")+"</td><td>"+esc(p.remark||"")+"</td></tr>";
+  }).join("");
+  var c5=clause5(d).split("运输及保险费用");
+  $("paper").innerHTML=
+    '<section class="cover">'
+    +'<div class="proto">协议编号： <u>'+blankOr(d.no)+"</u></div>"
+    +'<div class="cover-space"></div>'
+    +"<h1>电芯买卖合同</h1>"
+    +'<table class="party-table"><tr><th>需方（甲方）</th><th>供方（乙方）</th></tr>'
+    +"<tr><td>名称："+blankOr(d.a.name)+"</td><td>名称："+blankOr(d.b.name)+"</td></tr>"
+    +"<tr><td>地址："+blankOr(d.a.addr)+"</td><td>地址："+blankOr(d.b.addr)+"</td></tr>"
+    +"<tr><td>授权代表姓名（打印/楷体手写）："+esc(d.a.rep)+"</td><td>授权代表姓名（打印/楷体手写）："+esc(d.b.rep)+"</td></tr>"
+    +'<tr class="signrow"><td>签署：</td><td>签署：</td></tr>'
+    +"<tr><td>授权代表职务（打印/楷体手写）："+esc(d.a.title)+"</td><td>授权代表职务（打印/楷体手写）：</td></tr>"
+    +'<tr class="daterow"><td colspan="2">签订日期：'+blankOr(d.date)+'<span class="place">签署地：'+blankOr(d.place)+"</span></td></tr>"
+    +"</table></section>"
+
+    +'<section class="body-page">'
+    +'<p class="partyline">甲方（需方）：'+blankOr(d.a.name)+"</p>"
+    +'<p class="partyline">乙方（供方）：'+blankOr(d.b.name)+"</p>"
+    +"<p>甲乙双方就买卖电芯事宜，本着诚实友好、互惠互利的原则，经过友好协商订立合同条款如下：</p>"
+
+    +"<p><b>一、合同产品</b>（产品名称、规格型号、数量、含税单价、金额、备注）：</p>"
+    +'<table class="prod-table"><thead><tr><th>产品名称</th><th>数量（只）</th><th>含税单价（元）</th><th>含税总价（元）</th><th>参数</th><th>备注</th></tr></thead>'
+    +"<tbody>"+rows
+    +'<tr><td class="total-lab">合计金额<br>含税率 '+esc(d.taxRate)+'%</td>'
+    +'<td class="total-val" colspan="5">人民币（小写）：¥'+num(d.total)+"<br>人民币（大写）："+amountUpper(d.total)+"</td></tr>"
+    +"</tbody></table>"
+
+    +"<p><b>二、质量标准及质保要求：</b>本合同产品符合相关的国家标准，甲方应在到货后 24 小时内组织验收，延期未验收或者未反馈验收信息，视为验收合格。质保期【"+esc(d.warranty)+"】个月，自产品交付之日起计算，质保期内乙方负责对故障产品（指由产品本身质量问题导致的故障，不包含不当使用、不当存放等非乙方原因导致的产品故障），（到货验货期间如出现零电压，外观严重变形等问题包退换）进行免费维修，无法维修的乙方负责更换。</p>"
+
+    +"<p><b>三、甲方的承诺及保证：</b>甲方承诺购买的本合同产品仅被应用于【 "+blankOr(d.use)+" 】领域。因超出使用范围及违规使用产生的责任由甲方自行承担。</p>"
+    +"<p>甲方应按照乙方“产品规格书”的要求存储、使用电芯。甲方承诺，购买产品后将妥善保管、使用，产品应存放于阴凉干燥处（温度≤35℃，17%SOC，环境湿度≤85%ROH，无凝露），且至少 3 个月进行一次补电。如对乙方交付的产品进行 pack 或加工等行为，甲方将确保 pack 厂商是依法成立的，具有独立承担民事和刑事责任的能力，具有良好的商业信誉及技术条件，拥有其拟销售相关产品的生产/经营资质等，以确保产品安全，因甲方 pack（又称封装）或其他原因所导致的产品质量问题与乙方无关，由甲方自行承担全部责任。</p>"
+
+    +"<p><b>四、包装标准：</b>货物包装应满足运输至交货地点的要求。</p>"
+
+    +"<p><b>五、运输方式及费用负担：</b>"+c5[0]+"</p>"
+    +"<p>运输及保险费用"+(c5[1]||"")+"</p>"
+
+    +"<p><b>六、所有权转移：</b>本合同产品的所有权自甲方依据合同金额支付完 100%货款之日起转移。</p>"
+
+    +"<p><b>七、结算方式：</b>"+clause7()+"</p>"
+
+    +"<p><b>八、违约责任：</b></p>"
+    +"<p>1、如甲方未按本合同约定期限付款，视为甲方违约，乙方可以选择以下方式处理：</p>"
+    +'<p class="sub">（1）部分或全部解除本合同，并要求甲方向乙方支付合同总金额 20% 的违约金。</p>'
+    +'<p class="sub">（2）要求甲方继续按本合同履行，但如遇合同产品价格上涨，乙方有权要求甲方按合同产品上涨后最新的市场价格执行，且有权要求甲方按照应付未付金额的万分之五/日向乙方承担违约责任。</p>'
+    +"<p>2、货物到达甲方指定地点视为乙方交付完毕，甲方应在货物到达指定地点后 6 小时内提货，逾期不提货或甲方明确拒绝提货造成的货物毁损及乙方的损失，应由甲方承担，且乙方有权要求甲方继续履行合同。</p>"
+    +"<p>3、任何一方如有其他违约给另一方造成经济损失时，除承担本合同约定的违约责任以外，还应赔偿给守约方造成的损失，该损失包括但不限于对守约方所造成的直接损失、守约方支付给第三方的赔偿费用、违约金、调查取证费用、公证费、诉讼费用、律师费用以及因此而支付的其他合理费用。</p>"
+    +"<p>4、甲方应严格遵守本合同第三条，违反该条产生的后果与责任由甲方承担。</p>"
+
+    +"<p><b>九、本合同争议的解决方式：</b>合同履行过程中发生争议的，双方应友好协商解决；协商不成可向合同签订地人民法院起诉。</p>"
+
+    +"<p><b>十、保密责任：</b>双方应对其各自在业务活动中知悉的和对方为实现合同目的而提供的任何数据、模型、工艺、程序、信息等书面、口头及电子数据资料严格保密，未经过对方的书面许可，不得擅自对外公开、披露或使用，否则造成相对损失的一方应负责赔偿。</p>"
+
+    +"<p>十一、本合同一式两份，双方各执一份，经双方盖章后生效。甲、乙方均确认签署本合同的签署人已充分获得了各自公司的充分授权，本合同一经盖章后生效，扫描件、传真件与原件同样具有法律效力。</p>"
+    +"<p>（以下无正文）</p>"
+
+    +'<div class="sign-title">签属页</div>'
+    +'<table class="sign-table"><tr>'
+    +"<td>甲方（盖章）："+esc(d.a.name)
+      +"<br>地址："+esc(d.a.addr)
+      +"<br>纳税人识别号："+esc(d.a.tax)+"<br>开户行："+esc(d.a.bank)+"<br>账号："+esc(d.a.acct)
+      +(d.a.phone?"<br>联系电话："+esc(d.a.phone):"")+"</td>"
+    +"<td>乙方（盖章）："+esc(d.b.name)
+      +"<br>地址："+esc(d.b.addr)
+      +"<br>纳税人识别号："+esc(d.b.tax)+"<br>开户行："+esc(d.b.bank)+"<br>账号："+esc(d.b.acct)
+      +(d.b.line?"<br>行号："+esc(d.b.line):"")
+      +(d.b.phone?"<br>联系电话："+esc(d.b.phone):"")+"</td>"
+    +"</tr></table>"
+    +"</section>";
+}
+["fPlace","aName","aAddr","aTax","aBank","aAcct","aRep","aTitle","aPhone","fDown","fDelivery","fWarranty","fTaxRate","fUse"]
+  .forEach(function(id){ $(id).addEventListener("input",render); });
+
+/* ---------- 复制 / 下载 / 打印 ---------- */
+function plainText(){
+  var d=contractData(), L=[];
+  function v(s){return s||"＿＿＿＿＿＿"}
+  L.push("电芯买卖合同","协议编号："+v(d.no)+"　签订日期："+v(d.date)+"　签署地："+v(d.place),"");
+  L.push("甲方（需方）："+v(d.a.name),"地址："+v(d.a.addr),"授权代表："+v(d.a.rep)+"　职务："+v(d.a.title),"");
+  L.push("乙方（供方）："+v(d.b.name),"地址："+v(d.b.addr),"");
+  L.push("甲、乙双方本着平等自愿、诚实信用的原则，经友好协商，就甲方向乙方购买电芯事宜达成一致，订立本合同，共同遵守。","");
+  L.push("一、产品名称、数量及价格");
+  products.forEach(function(p){
+    L.push(v(p.name)+"｜数量 "+clampNum(p.qty,0,1e9)+" 只｜含税单价 "+fmt(clampNum(p.price,0,1e9))+" 元｜含税总价 "+fmt(lineTotal(p))+" 元｜参数 "+(p.param||"—")+"｜备注 "+(p.remark||"—"));
+  });
+  L.push("合计金额（小写）：人民币 ¥"+fmt(d.total)+" 元");
+  L.push("合计金额（大写）：人民币 "+amountUpper(d.total));
+  L.push("本合同价格为含税价，含税率"+d.taxRate+"%，乙方开具相应增值税发票。","");
+  var tmp=document.createElement("div"); tmp.innerHTML=clause5(d);
+  L.push("二、质量标准及质保要求","本合同产品符合相关的国家标准，甲方应在到货后24小时内组织验收，延期未验收或者未反馈验收信息，视为验收合格。质保期【"+d.warranty+"】个月，自产品交付之日起计算，质保期内乙方负责对故障产品（指由产品本身质量问题导致的故障，不包含不当使用、不当存放等非乙方原因导致的产品故障），（到货验货期间如出现零电压，外观严重变形等问题包退换）进行免费维修，无法维修的乙方负责更换。","");
+  L.push("三、甲方的承诺及保证","甲方承诺购买的本合同产品仅被应用于【"+v(d.use)+"】领域。因超出使用范围及违规使用产生的责任由甲方自行承担。甲方应按照乙方“产品规格书”的要求存储、使用电芯。甲方承诺，购买产品后将妥善保管、使用，产品应存放于阴凉干燥处（温度≤35℃，17%SOC，环境湿度≤85%ROH，无凝露），且至少3个月进行一次补电。如对乙方交付的产品进行pack或加工等行为，甲方将确保pack厂商是依法成立的，具有独立承担民事和刑事责任的能力，具有良好的商业信誉及技术条件，拥有其拟销售相关产品的生产/经营资质等，以确保产品安全，因甲方pack（又称封装）或其他原因所导致的产品质量问题与乙方无关，由甲方自行承担全部责任。","");
+  L.push("四、包装标准","货物包装应满足运输至交货地点的要求。","");
+  L.push("五、运输方式及费用负担",tmp.textContent,"");
+  L.push("六、所有权转移","本合同产品的所有权自甲方依据合同金额支付完100%货款之日起转移。","");
+  L.push("七、结算方式",clause7(),"");
+  L.push("八、违约责任",
+    "1、如甲方未按本合同约定期限付款，视为甲方违约，乙方可以选择以下方式处理：（1）部分或全部解除本合同，并要求甲方向乙方支付合同总金额20%的违约金。（2）要求甲方继续按本合同履行，但如遇合同产品价格上涨，乙方有权要求甲方按合同产品上涨后最新的市场价格执行，且有权要求甲方按照应付未付金额的万分之五/日向乙方承担违约责任。",
+    "2、货物到达甲方指定地点视为乙方交付完毕，甲方应在货物到达指定地点后6小时内提货，逾期不提货或甲方明确拒绝提货造成的货物毁损及乙方的损失，应由甲方承担，且乙方有权要求甲方继续履行合同。",
+    "3、任何一方如有其他违约给另一方造成经济损失时，除承担本合同约定的违约责任以外，还应赔偿给守约方造成的损失，该损失包括但不限于对守约方所造成的直接损失、守约方支付给第三方的赔偿费用、违约金、调查取证费用、公证费、诉讼费用、律师费用以及因此而支付的其他合理费用。",
+    "4、甲方应严格遵守本合同第三条，违反该条产生的后果与责任由甲方承担。","");
+  L.push("九、本合同争议的解决方式","合同履行过程中发生争议的，双方应友好协商解决；协商不成可向合同签订地人民法院起诉。","");
+  L.push("十、保密责任","双方应对其各自在业务活动中知悉的和对方为实现合同目的而提供的任何数据、模型、工艺、程序、信息等书面、口头及电子数据资料严格保密，未经过对方的书面许可，不得擅自对外公开、披露或使用，否则造成相对损失的一方应负责赔偿。","");
+  L.push("十一、其他","本合同一式两份，双方各执一份，经双方盖章后生效。甲、乙方均确认签署本合同的签署人已充分获得了各自公司的充分授权，本合同一经盖章后生效，扫描件、传真件与原件同样具有法律效力。","（以下无正文）","");
+  L.push("甲方（盖章）："+d.a.name,"授权代表（签字）："+d.a.rep,"地址："+d.a.addr,"纳税人识别号："+d.a.tax,"开户行："+d.a.bank,"账号："+d.a.acct);
+  if(d.a.phone) L.push("联系电话："+d.a.phone);
+  L.push("日期："+d.date,"");
+  L.push("乙方（盖章）："+d.b.name,"授权代表（签字）："+d.b.rep,"地址："+d.b.addr,"纳税人识别号："+d.b.tax,"开户行："+d.b.bank,"账号："+d.b.acct);
+  if(d.b.line) L.push("行号："+d.b.line);
+  if(d.b.phone) L.push("联系电话："+d.b.phone);
+  L.push("日期："+d.date);
+  return L.join("\n");
+}
+var toastTimer;
+function toast(msg){
+  var t=$("ctToast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},2600);
+}
+function copyText(){
+  var text=plainText();
+  function done(){ toast("合同文本已复制，可粘贴到微信 / Word"); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy");done()}catch(e){toast("复制失败，请长按预览手动复制")}
+    document.body.removeChild(ta);
+  }
+}
+function downloadFile(){
+  var d=contractData();
+  var css="body{font-family:'Songti SC','STSong','SimSun',serif;color:#111;max-width:820px;margin:24px auto;padding:0 28px;line-height:1.9;font-size:15.5px}"
+    +".cover{page-break-after:always}.proto{text-align:right;font-size:14.5px}.proto u{text-decoration:underline;text-underline-offset:3px}"
+    +".cover-space{height:300px}h1{text-align:center;font-size:42px;letter-spacing:.04em;margin:0 0 54px;font-weight:800;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}"
+    +"table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}"
+    +"th,td{border:1px solid #111;padding:8px 9px;vertical-align:middle;word-break:break-word;text-align:left}"
+    +".party-table th{background:#c7daf2;text-align:center;font-size:16px;font-weight:700;padding:11px 9px;width:50%}"
+    +".party-table td{height:46px}.party-table tr.signrow td{height:66px}.party-table .daterow .place{margin-left:56px}"
+    +".body-page{padding:14px 30px 0}.partyline{margin:0 0 12px;text-indent:0}"
+    +"p{margin:0 0 10px;text-align:justify;text-indent:2em}.noind{text-indent:0}"
+    +".prod-table{width:94%;margin:14px auto 18px;font-family:'Songti SC','STSong','SimSun',serif}"
+    +".prod-table th,.prod-table td{text-align:center;padding:9px 6px;font-weight:400}"
+    +".prod-table td.total-lab{line-height:1.7}.prod-table td.total-val{text-align:left;line-height:1.7;padding-left:10px}"
+    +".sign-title{text-align:center;font-size:21px;font-weight:800;margin:64px 0 44px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}"
+    +".sign-table td{width:50%;vertical-align:top;font-weight:700;line-height:2.15;padding:52px 14px 64px}"
+    +".blank{display:inline-block;min-width:8em;border-bottom:1px solid #111}"
+    +"@page{size:A4;margin:14mm 12mm;@bottom-center{content:counter(page);font-size:10px}}"
+    +"@media print{body{margin:0;max-width:none;padding:0}.cover-space{height:290px}}";
+  var html="<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>电芯买卖合同 "+esc(d.no)+"</title><style>"+css+"</style></head><body>"
+    +$("paper").innerHTML+"</body></html>";
+  var blob=new Blob(["\ufeff"+html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="电芯买卖合同-"+(d.no||"合同")+".html";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+  toast("合同文件已下载，可发微信，打开后可打印另存 PDF");
+}
+$("ctBtnCopy").onclick=copyText; $("ctBtnCopy2").onclick=copyText;
+$("ctBtnDownload").onclick=downloadFile; $("ctBtnDownload2").onclick=downloadFile;
+$("ctBtnGen").onclick=function(){
+  render();
+  if(!val("aName")) toast("甲方名称还没填，合同里先留空");
+  else toast("合同已生成，核对后下载合同文件");
+  $("previewCol").scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+/* ---------- 甲方一键粘贴识别 ---------- */
+var A_LABELS=[
+  ["name",["公司全称","公司名称","单位名称","企业名称","甲方名称","开户名称","户名","名称","甲方","公司"]],
+  ["tax",["统一社会信用代码","纳税人识别号","纳税人识别码","社会信用代码","信用代码","税号"]],
+  ["addr",["注册地址","公司地址","单位地址","联系地址","经营地址","地址","住所"]],
+  ["bank",["开户银行名称","开户银行","开户行名称","开户行","开户机构","银行名称","银行"]],
+  ["acct",["银行账号","银行账户","银行帐号","账号","帐号","账户","卡号"]],
+  ["phone",["联系电话","联系手机","联系方式","电话","手机"]],
+  ["rep",["授权代表姓名","授权代表","法定代表人","法人代表","联系人","法人"]],
+  ["title",["授权代表职务","职务"]],
+  ["_ignore",["乙方（供方）","乙方","联行号","行号","邮编","备注","开票资料","开票信息"]]
+];
+function cleanSpaces(s){ return String(s||"").replace(/[\s　]+/g,"").replace(/^[：:，,；;|]+/,"").replace(/[，,；;|]+$/,""); }
+function cleanName(s){
+  s=cleanSpaces(s).replace(/^（?(需方|甲方)）?[：:]?/,"").replace(/^["“”'‘’]+|["“”'‘’]+$/g,"");
+  if(!s||(/银行/.test(s)&&/(支行|分行)/.test(s))) return "";
+  var m=s.match(/^(.+?(?:有限责任公司|股份有限公司|有限公司|集团公司|经营部|商行|公司|中心|厂))/);
+  return m?m[1]:s;
+}
+function cleanBank(s){
+  s=cleanSpaces(s).replace(/[0-9]+$/,"");
+  var m=s.match(/^(.+(?:支行|营业部|分行|信用社|农商行|银行))/);
+  return m?m[1]:s;
+}
+function extractTax(s){
+  if(!s) return "";
+  var compact=String(s).toUpperCase().replace(/[^0-9A-Z]/g,"");
+  var m=compact.match(/[0-9][0-9A-Z]{17}/);
+  return m?m[0]:"";
+}
+function extractAcct(s){
+  if(!s) return "";
+  var groups=String(s).match(/[0-9][0-9 \-]{6,}[0-9]/g)||[], best="";
+  groups.forEach(function(g){ var d=g.replace(/\D/g,""); if(d.length>=8&&d.length<=24&&d.length>best.length) best=d; });
+  return best;
+}
+function extractPhone(s){
+  if(!s) return "";
+  var compact=String(s).replace(/[\s\-]/g,"");
+  var m=compact.match(/(?:\+?86)?(1[3-9]\d{9})/);
+  if(m) return m[1];
+  m=String(s).match(/0\d{2,3}-?\d{7,8}/);
+  return m?m[0]:"";
+}
+function parsePartyA(text){
+  text=String(text||"").replace(/\r\n?/g,"\n");
+  var labelField={}, alts=[];
+  A_LABELS.forEach(function(pair){ pair[1].forEach(function(l){ labelField[l]=pair[0]; alts.push(l); }); });
+  alts.sort(function(a,b){ return b.length-a.length; });
+  var re=new RegExp("(?:^|[\\n;；,，|])[ \\t　]*("+alts.join("|")+")[ \\t　]*[:：]?[ \\t　]*","g");
+  var hits=[], m;
+  while((m=re.exec(text))!==null){
+    hits.push({field:labelField[m[1]],labelStart:m.index+m[0].indexOf(m[1]),valueStart:m.index+m[0].length});
+    if(re.lastIndex===m.index) re.lastIndex++;
+  }
+  var raw={};
+  hits.forEach(function(h,i){
+    if(h.field==="_ignore"||raw[h.field]!=null) return; /* 同名字段取第一次出现，甲方在前 */
+    var end=(i+1<hits.length)?hits[i+1].labelStart:text.length;
+    raw[h.field]=text.slice(h.valueStart,end).trim();
+  });
+  var data={name:"",addr:"",tax:"",bank:"",acct:"",phone:"",rep:"",title:""};
+  data.name=cleanName(raw.name);
+  if(!data.name){ /* 兜底：单独一行以有限公司结尾（排除银行名） */
+    text.split("\n").forEach(function(line){
+      if(data.name) return;
+      var s=cleanSpaces(line.replace(/^[^：:]{0,8}[:：]/,"")).replace(/^(公司全称|公司名称|单位名称|企业名称|甲方名称|户名|名称|甲方)/,"");
+      if(s.length>=4&&s.length<=40&&/(有限责任公司|股份有限公司|有限公司)$/.test(s)&&!/银行/.test(s)) data.name=s;
+    });
+  }
+  data.addr=cleanSpaces(raw.addr);
+  if(!data.addr){
+    var best="";
+    text.split("\n").forEach(function(line){
+      var s=cleanSpaces(line);
+      if(/(省|市|区|县|镇)/.test(s)&&/(路|街|号|栋|幢|园|镇|乡|村)/.test(s)&&!/有限公司|银行|税号|账号/.test(s)&&s.length>best.length) best=s;
+    });
+    data.addr=best;
+  }
+  data.tax=extractTax(raw.tax);
+  var invalidTax=!!(raw.tax&&!data.tax);
+  if(!data.tax){ /* 兜底：全文找18位统一社会信用代码（9开头、含字母，避免误认账号） */
+    var cand=text.toUpperCase().match(/[0-9A-Z](?:[ ]?[0-9A-Z]){17}/g)||[];
+    for(var i=0;i<cand.length;i++){
+      var c=cand[i].replace(/ /g,"");
+      if(/^9[0-9A-Z]{17}$/.test(c)&&/[A-Z]/.test(c)){ data.tax=c; invalidTax=false; break; }
+    }
+  }
+  data.bank=cleanBank(raw.bank);
+  if(!data.bank){
+    text.split("\n").forEach(function(line){
+      if(data.bank||!/银行/.test(line)||!/(支行|分行)/.test(line)) return;
+      data.bank=cleanBank(line.replace(/^[^：:]{0,10}[:：]/,""));
+    });
+  }
+  data.phone=extractPhone(raw.phone);
+  if(!data.phone){ /* 兜底：全文找手机号，前后不能是数字（避免从账号里截） */
+    var rePhone=/1[3-9]\d{9}/g, pm;
+    while((pm=rePhone.exec(text))!==null){
+      var before=text.charAt(pm.index-1), after=text.charAt(pm.index+11);
+      if(!/[0-9]/.test(before)&&!/[0-9]/.test(after)){ data.phone=pm[0]; break; }
+    }
+  }
+  data.acct=extractAcct(raw.acct);
+  if(!data.acct){ /* 兜底：全文最长数字串，排除税号/电话/行号 */
+    var groups=text.match(/[0-9][0-9 \-]{10,}[0-9]/g)||[], bestAcct="";
+    groups.forEach(function(g){
+      var d=g.replace(/\D/g,"");
+      if(d.length>=12&&d.length<=24&&d!==data.tax&&d!==data.phone&&d.length>bestAcct.length) bestAcct=d;
+    });
+    data.acct=bestAcct;
+  }
+  data.rep=cleanSpaces(raw.rep).slice(0,20);
+  data.title=cleanSpaces(raw.title).slice(0,20);
+  return {data:data,invalidTax:invalidTax};
+}
+window.__parsePartyA=parsePartyA; /* 供自动测试 */
+var A_FIELDS=[["aName","name","公司名称"],["aAddr","addr","地址"],["aTax","tax","税号"],
+  ["aBank","bank","开户行"],["aAcct","acct","账号"],["aPhone","phone","电话"],
+  ["aRep","rep","授权代表"],["aTitle","title","职务"]];
+function applyPartyAParse(){
+  var text=$("aPaste").value.trim(), msg=$("aParseMsg");
+  if(!text){ msg.className="parse-msg warn"; msg.textContent="先把甲方开票资料粘贴到上面框里，再点识别。"; return; }
+  var r=parsePartyA(text), got=[], missing=[];
+  A_FIELDS.forEach(function(f){
+    $(f[0]).value=r.data[f[1]]||""; /* 没识别到的留空，避免旧甲方资料残留 */
+    if(f[1]!=="rep"&&f[1]!=="title") (r.data[f[1]]?got:missing).push(f[2]);
+  });
+  render();
+  var note="已识别填入："+(got.length?got.join("、"):"无")+"。";
+  if(r.invalidTax) note+="税号不是18位，未填入，请核对。";
+  if(missing.length) note+="未识别到："+missing.join("、")+"，已留空，请手动补。";
+  else note+="请核对无误后再生成合同。";
+  msg.className="parse-msg "+(missing.length||r.invalidTax?"warn":"ok");
+  msg.textContent=note;
+  toast(missing.length?"识别完成，有字段没识别到":"甲方资料识别完成");
+}
+$("aParse").onclick=applyPartyAParse;
+$("aPaste").addEventListener("paste",function(){ setTimeout(applyPartyAParse,60); });
+
+/* ---------- 初始化 ---------- */
+
+
+/* 合同表单自动保存（主人版） */
+var CT_KEY="bangxinContractFormV1";
+function ctSave(){try{var d={};["fNo","fDate","fPlace","aName","aAddr","aTax","aBank","aAcct","aRep","aTitle","aPhone","fDown","fDelivery","fWarranty","fTaxRate","fUse"].forEach(function(id){d[id]=$(id).value;});d.products=products;d.mode=mode;d.freight=freight;localStorage.setItem(CT_KEY,JSON.stringify(d));}catch(e){}}
+function ctRestore(){try{var d=JSON.parse(localStorage.getItem(CT_KEY)||"null");if(!d||typeof d!=="object")return;
+ ["fNo","fDate","fPlace","aName","aAddr","aTax","aBank","aAcct","aRep","aTitle","aPhone","fDown","fDelivery","fWarranty","fTaxRate","fUse"].forEach(function(id){if(typeof d[id]==="string")$(id).value=d[id];});
+ if(Array.isArray(d.products)&&d.products.length)products=d.products.filter(function(p){return p&&typeof p==="object";}).map(function(p){return{name:String(p.name||""),qty:+p.qty||0,price:+p.price||0,param:String(p.param||""),remark:String(p.remark||p.note||"")};});
+ if(d.mode==="wukong"||d.mode==="quankuan")mode=d.mode;
+ if(d.freight==="甲"||d.freight==="乙")freight=d.freight;
+}catch(e){}}
+var _ctRender=render; render=function(){_ctRender();ctSave();};
+window.__bangxinContractImport=function(p){try{
+  products=[{name:String(p.name||""),qty:+p.qty||1,price:+p.price||0,param:String(p.param||""),remark:String(p.remark||p.note||"")}];
+  renderProdForm();render();toast("已带入合同产品，请核对甲方资料");
+}catch(e){}};
+var _ctInited=false;
+window.__bangxinContractInit=function(){if(_ctInited)return;_ctInited=true;try{fillB();ctRestore();renderBSeg();renderProdForm();renderSegs();render();}catch(e){}};
+
+})();
+</script><!--CONTRACT-JS-END-->
 </body>
 </html>

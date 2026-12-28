@@ -927,7 +927,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.13";
+window.__BANGXIN_PAGE_VERSION="3.14";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1101,12 +1101,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .empty{padding:22px 16px;text-align:center;color:var(--dim);line-height:1.7}
 ::placeholder{color:#5f7a94;opacity:1}
 </style>
-<script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script></head>
+</head>
 <body>
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.13</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.14</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1125,7 +1125,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.13。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.14。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1405,7 +1405,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.13（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.14（底栏：首页 / 设计 / 按尺寸搜电池 / 价格 / 记账；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1697,7 +1697,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.13</b></h3>
+    <h3>已更新到 <b id="updVer">v3.14</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -1873,20 +1873,20 @@ var FORM_LABEL={prism:"方壳",blade:"刀片",cyl:"圆柱",pouch:"软包"};
 function brandOf(pr){return pr.brand||(pr.name.indexOf("国轩")===0?"国轩":"宁德");}
 
 /* ===== v2.9预览 价格估算 =====
-   电芯单价：优先2026-12-26库存价格表对得上的型号（含税价）；
+   电芯单价：优先2026-12-28库存价格表对得上的型号（含税价）；
    对不上的按体系/容量段 元/Wh 推算，标「预估」。自定义价按型号存 localStorage。 */
 var PRICE_TABLE={"国轩21":20.4,"国轩27":47,"国轩30":30.6,"国轩52":61,"国轩54":74,
-"国轩91.5":107.1,"国轩96":109,"国轩104":116,"国轩105":123,"国轩119":145,"国轩146":146,
-"国轩156":190,"国轩164.5":162,"国轩314":288,"国轩588":498,"中创88":118.4,"中创314":330,"鹏辉100":110};
-/* 库存数量：2026-12-26库存表（52款）按品牌+容量匹配到程序型号，共21款。
+"国轩91.5":107.1,"国轩96":109,"国轩104":117,"国轩105":127.68,"国轩119":145,"国轩139":140,"国轩146":146,
+"国轩156":190,"国轩164.5":163,"国轩314":288,"国轩588":498,"中创88":118.4,"中创314":330,"鹏辉100":110};
+/* 库存数量：2026-12-28库存表（52款）按品牌+容量匹配到程序型号，共21款。
    同型号多个货源/品级时，取与上表仓库价对应、品牌写明的那一行，不跨货源相加；
    表里没有的型号不显示数量（库存 —），不猜。 */
-var STOCK_TABLE={"国轩21":2,"国轩27":106,"国轩30":8,"国轩52":1891,"国轩54":498,
-"国轩91.5":2041,"国轩96":146,"国轩104":7844,"国轩105":11437,"国轩119":7,"国轩146":240,
-"国轩156":408,"国轩164.5":5270,"国轩314":1116,"国轩588":208,"中创88":396,"中创314":8,
+var STOCK_TABLE={"国轩21":2,"国轩27":106,"国轩30":8,"国轩52":1867,"国轩54":422,
+"国轩91.5":2041,"国轩96":146,"国轩104":7840,"国轩105":11437,"国轩119":7,"国轩139":18,"国轩146":240,
+"国轩156":408,"国轩164.5":5270,"国轩314":1108,"国轩588":208,"中创88":396,"中创314":8,
 "鹏辉100":1187,"蜂巢122":1920,"蜂巢184刀片":448};
 var uploadedInv=null; /* 上传库存截图更新 {date,items:{型号:{price,stock}}}，localStorage 持久化 */
-function invDateLabel(){return uploadedInv&&uploadedInv.date?uploadedInv.date:"2026-12-26";}
+function invDateLabel(){return uploadedInv&&uploadedInv.date?uploadedInv.date:"2026-12-28";}
 function stockOf(pr){
   if(pr&&uploadedInv&&uploadedInv.items&&uploadedInv.items[pr.name]&&uploadedInv.items[pr.name].stock!=null)return uploadedInv.items[pr.name].stock;
   return pr&&STOCK_TABLE.hasOwnProperty(pr.name)?STOCK_TABLE[pr.name]:null;}
@@ -1896,7 +1896,7 @@ function stockHtml(pr){var n=stockOf(pr);return '<span class="stock'+(n!=null&&n
 /* B品库存/价格：2026-12-28 B品表28款共863,742只 + 原有54Ah B品2条（924/199只），合计30条864,865只。
    有库存表价的显示B品价（不含税=含税×0.98；只有不含税价时含税约=不含税÷0.98；156B含税175/不含税150按表原样）；
    没价格的22款标「价格待定」不编价。preset为空的（品牌未定/程序无同型号）只在价格页B品汇总里列，不挂卡片。 */
-var B_GRADE_ITEMS=[{model:"20Ah B品",preset:"",stock:54367},{model:"国轩27Ah B品",preset:"国轩27",stock:10105},{model:"国轩52Ah B品",preset:"国轩52",stock:9645,tax:53},{model:"53Ah B品",preset:"国轩53",stock:2684},{model:"54Ah B品",preset:"国轩54",stock:924,tax:63},{model:"54Ah B品",preset:"国轩54",stock:199,tax:65},{model:"56Ah B品",preset:"",stock:1109},{model:"国轩63Ah B品",preset:"国轩63",stock:1003,noTax:70},{model:"67Ah B品",preset:"国轩67",stock:70383},{model:"72Ah B品",preset:"国轩72",stock:543},{model:"78Ah B品",preset:"",stock:244},{model:"87Ah B品",preset:"国轩87",stock:3897},{model:"102Ah B品",preset:"国轩102",stock:54936},{model:"104Ah B品",preset:"国轩104",stock:112592,tax:103},{model:"105Ah B品",preset:"国轩105",stock:1217},{model:"106Ah B品",preset:"",stock:1227},{model:"114Ah B品",preset:"",stock:13824},{model:"120Ah B品",preset:"国轩120",stock:170257},{model:"123Ah B品",preset:"",stock:21131},{model:"134Ah B品",preset:"",stock:5291},{model:"138.5Ah B品",preset:"",stock:29687},{model:"国轩139Ah B品",preset:"",stock:22099},{model:"国轩146Ah B品",preset:"国轩146",stock:172578},{model:"国轩156Ah B品",preset:"国轩156",stock:35542,tax:175,noTax:150},{model:"166Ah B品",preset:"国轩166",stock:32755},{model:"230Ah B品",preset:"国轩230",stock:3355},{model:"国轩314Ah B品",preset:"国轩314",stock:804,noTax:300},{model:"330Ah B品",preset:"",stock:20363,tax:285},{model:"340Ah B品",preset:"国轩340",stock:202},{model:"国轩588Ah B品",preset:"国轩588",stock:11902}];
+var B_GRADE_ITEMS=[{model:"20Ah B品",preset:"",stock:54367},{model:"国轩27Ah B品",preset:"国轩27",stock:10105},{model:"国轩52Ah B品",preset:"国轩52",stock:9645,tax:53},{model:"53Ah B品",preset:"国轩53",stock:2684},{model:"54Ah B品",preset:"国轩54",stock:924,tax:63},{model:"54Ah B品",preset:"国轩54",stock:199,tax:65},{model:"56Ah B品",preset:"",stock:1109},{model:"国轩63Ah B品",preset:"国轩63",stock:1003,noTax:70},{model:"67Ah B品",preset:"国轩67",stock:70383},{model:"72Ah B品",preset:"国轩72",stock:543},{model:"78Ah B品",preset:"",stock:244},{model:"87Ah B品",preset:"国轩87",stock:3897},{model:"102Ah B品",preset:"国轩102",stock:54936},{model:"104Ah B品",preset:"国轩104",stock:112592,tax:108},{model:"105Ah B品",preset:"国轩105",stock:1217},{model:"106Ah B品",preset:"",stock:1227},{model:"114Ah B品",preset:"",stock:13824},{model:"120Ah B品",preset:"国轩120",stock:170257},{model:"123Ah B品",preset:"",stock:21131},{model:"134Ah B品",preset:"",stock:5291},{model:"138.5Ah B品",preset:"",stock:29687},{model:"国轩139Ah B品",preset:"国轩139",stock:22099},{model:"国轩146Ah B品",preset:"国轩146",stock:172578},{model:"国轩156Ah B品",preset:"国轩156",stock:35542,tax:175,noTax:150},{model:"166Ah B品",preset:"国轩166",stock:32755},{model:"230Ah B品",preset:"国轩230",stock:3355},{model:"国轩314Ah B品",preset:"国轩314",stock:804,noTax:300},{model:"330Ah B品",preset:"",stock:20363,tax:285},{model:"340Ah B品",preset:"国轩340",stock:202},{model:"国轩588Ah B品",preset:"国轩588",stock:11902}];
 function bGradePriceText(it){
   if(it.tax&&it.noTax)return "含税 ¥"+it.tax.toFixed(2)+" · 不含税 ¥"+it.noTax.toFixed(2);
   if(it.tax)return "含税 ¥"+it.tax.toFixed(2)+" · 不含税 ¥"+(Math.round(it.tax*0.98*100)/100).toFixed(2);
@@ -3730,7 +3730,7 @@ function renderPrice(S,bmsSel,sd){
   var total=cellTotal+material;
   if(document.activeElement!==$("inCellPrice"))$("inCellPrice").value=cp.price;
   if(document.activeElement!==$("inCellMarkup"))$("inCellMarkup").value=cp.markup||0;
-  $("cellPriceSrc").textContent=P.cellName+" · 仓库价"+trimN(cp.base)+"元"+(cp.src==="上传库存价"?"（"+invDateLabel()+"上传库存价）":cp.src==="库存表价"?"（2026-12-26库存含税价）":cp.src==="预估"?"（按元/Wh推算）":"（手动改单价反推，已保存）")+ " + 每只加价"+trimN(cp.markup||0)+"元 = 单价"+trimN(cp.price)+"元/只 · "+stockText(pr)+(stockOf(pr)!=null?"（"+invDateLabel()+"库存表）":"（库存表里没有）")+(bGradeText(pr)?" · "+bGradeText(pr)+"（2026-12-28 B品表）":"");
+  $("cellPriceSrc").textContent=P.cellName+" · 仓库价"+trimN(cp.base)+"元"+(cp.src==="上传库存价"?"（"+invDateLabel()+"上传库存价）":cp.src==="库存表价"?"（2026-12-28库存含税价）":cp.src==="预估"?"（按元/Wh推算）":"（手动改单价反推，已保存）")+ " + 每只加价"+trimN(cp.markup||0)+"元 = 单价"+trimN(cp.price)+"元/只 · "+stockText(pr)+(stockOf(pr)!=null?"（"+invDateLabel()+"库存表）":"（库存表里没有）")+(bGradeText(pr)?" · "+bGradeText(pr)+"（2026-12-28 B品表）":"");
   $("cellTotalNote").textContent=trimN(cp.price)+" 元/只 × "+S.totalCells+" 只（纯电芯）";
   $("cellTotalVal").textContent=money(cellTotal);
   if(typeof invStatusRefresh==="function")invStatusRefresh();
@@ -6402,11 +6402,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.13";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.14";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.14":"· 今日价格库存同步（2026-12-28表）：国轩104含税117、国轩105含税127.68、国轩164.5含税163、国轩139含税140\n· A品库存更新：国轩52 1,867只、国轩104 7,840只、国轩54 422只、国轩314 1,108只\n· B品104含税价更新108，B品大表数量不变",
     "3.13":"· B品同步：首页卡片/价格页区分A品（蓝）与B品（橙）价格库存\n· B品28款863,742只，有价显示B品价、无价标价格待定\n· 价格页新增B品库存价格汇总（30条）",
     "3.12":"· 全面优化：启动/搜索/滑动更流畅，界面细节打磨\n· 健壮性：异常输入与损坏数据容错，账目更安全\n· 功能与价格口径不变",
     "3.10":"· 界面升级：深色渐变背景、玻璃卡片、普通贴底底栏\n· 功能不变，主人版/用户版同步新界面",

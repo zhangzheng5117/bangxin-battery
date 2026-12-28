@@ -263,6 +263,8 @@ header.top .brand h1{white-space:normal}
 .preset .chemtag{display:inline-block;margin:5px 0 1px 6px;padding:1px 6px;border-radius:999px;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.65);color:#cdbffb;font-size:11px;font-weight:700}
 .size-group h3{font-size:16px;margin:0 0 8px;color:var(--cyan2)}
 .size-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.size-brands{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}.size-brands .sb-label{width:100%;font-size:13px;color:var(--dim);font-weight:700}.size-brand-chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:#0a1a2e;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}.size-brand-chip.on{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#fff;border-color:transparent}
+.size-more{display:block;width:100%;margin-top:12px;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:#0a1a2e;color:#7dd3fc;font-size:15px;font-weight:700;cursor:pointer}
 .size-card{text-align:left;border:1px solid var(--line2);border-radius:12px;background:#0a1a2e;color:var(--ink);padding:12px;cursor:pointer;width:100%}
 .size-card:active{transform:translateY(1px)}
 .size-card .sc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -927,7 +929,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.19";
+window.__BANGXIN_PAGE_VERSION="3.20";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1270,7 +1272,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.19</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.20</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1289,7 +1291,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.19。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.20。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1368,6 +1370,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <button class="btn primary" id="btnSizeCalc" type="button">推算方案</button>
         <button class="btn" id="btnSizeClear" type="button">清空</button>
       </div>
+      <div class="size-brands" id="sizeBrands" aria-label="选择品牌"></div>
       <div class="size-msg" id="sizeMsg" role="status"></div>
       <div class="size-seg" id="sizeSeg" role="tablist" aria-label="切换电压方案" hidden>
         <button type="button" id="btnSize60" class="on" role="tab" aria-selected="true">60V（20串）<span class="seg-count">点推算后显示方案</span></button>
@@ -1569,7 +1572,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.19（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.20（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1986,7 +1989,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.19</b></h3>
+    <h3>已更新到 <b id="updVer">v3.20</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -5081,11 +5084,14 @@ function sizePick(cands,cons){
   extreme(mainstream,function(c,b){return c.score>b.score;},"常用容量");
   extreme(pool,function(c,b){return c.energyKwh/c.volumeL>b.energyKwh/b.volumeL;},"空间利用率最高");
   pool.slice().sort(function(a,b){return b.score-a.score;})
-    .forEach(function(c){if(picks.length<6)add(c,"");});
-  return picks.slice(0,6);
+    .forEach(function(c){add(c,"");});
+  return picks; /* 全部符合方案，推荐标签在前，其余按综合分排序 */
 }
+var sizeBrandSel={}; /* 空=全部品牌；有键=只看选中品牌（可多选） */
 function sizeCalc(series,cons){
   var all=sizeAllCandidates(series);
+  var selBrands=Object.keys(sizeBrandSel);
+  if(selBrands.length)all=all.filter(function(c){return sizeBrandSel[brandOf(c.pr)];});
   var fits=all.filter(function(c){return sizeOverflow(c,cons).total<=0.01;});
   var closest=null;
   if(!fits.length){
@@ -5177,7 +5183,9 @@ function sizeRun(){
       return head+'<div class="size-none">这个尺寸放不下 '+g.title+'。最接近的是 '+esc(c.pr.name)+' '+c.series+'S'+c.parallel+'P '+SIZE_LAYOUT_NAMES[c.layoutMode]+
         '，整包 '+fmt(c.lengthMm,0)+'×'+fmt(c.depthMm,0)+'×'+fmt(c.heightMm,0)+'mm，'+fmt(c.capacityAh,1)+'Ah。建议：'+need.join("；")+'。</div></div>';
     }
-    return head+'<div class="size-cards">'+r.picks.map(function(c,ci){return sizeCardHtml(c,cons,gi,ci);}).join("")+'</div></div>';
+    var first=r.picks.slice(0,12);
+    return head+'<div class="size-cards" data-size-cards="'+gi+'">'+first.map(function(c,ci){return sizeCardHtml(c,cons,gi,ci);}).join("")+'</div>'+
+      (r.picks.length>12?'<button type="button" class="size-more" data-size-more="'+gi+'">查看全部 '+r.picks.length+' 个方案（还有 '+(r.picks.length-12)+' 个）</button>':"")+'</div>';
   }).join("");
   [$("btnSize60"),$("btnSize72")].forEach(function(b,gi){
     var n=sizeLastPicks[gi].length;
@@ -5185,7 +5193,21 @@ function sizeRun(){
   });
   $("sizeSeg").hidden=false;
   sizeShowGroup(sizeActiveGroup);
-  box.querySelectorAll("[data-size-group]").forEach(function(b){
+  bindSizeCards(box);
+  box.querySelectorAll("[data-size-more]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var gi=+btn.getAttribute("data-size-more");
+      var cards=box.querySelector('[data-size-cards="'+gi+'"]');
+      var rest=sizeLastPicks[gi].slice(12);
+      cards.insertAdjacentHTML("beforeend",rest.map(function(c,i){return sizeCardHtml(c,sizeLastCons,gi,i+12);}).join(""));
+      bindSizeCards(cards);
+      btn.remove();
+    });
+  });
+}
+function bindSizeCards(root){
+  root.querySelectorAll("[data-size-group]").forEach(function(b){
+    if(b.__sizeBound)return;b.__sizeBound=true;
     b.addEventListener("click",function(){
       var c=sizeLastPicks[+b.getAttribute("data-size-group")][+b.getAttribute("data-size-idx")];
       if(!c)return;
@@ -5198,6 +5220,28 @@ function sizeRun(){
     });
   });
 }
+(function renderSizeBrands(){
+  var box=$("sizeBrands");if(!box)return;
+  var brands=BRAND_ORDER.filter(function(br){return PRESETS.some(function(pr){return brandOf(pr)===br;});});
+  box.innerHTML='<span class="sb-label">品牌（可多选，不选=全部）</span>'+
+    '<button type="button" class="size-brand-chip on" data-size-brand="">全部</button>'+
+    brands.map(function(br){return '<button type="button" class="size-brand-chip" data-size-brand="'+esc(br)+'">'+esc(br)+'</button>';}).join("");
+  box.querySelectorAll("[data-size-brand]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var br=btn.getAttribute("data-size-brand");
+      if(!br)sizeBrandSel={};
+      else if(sizeBrandSel[br])delete sizeBrandSel[br];
+      else sizeBrandSel[br]=true;
+      var any=Object.keys(sizeBrandSel).length>0;
+      box.querySelectorAll("[data-size-brand]").forEach(function(b){
+        var v=b.getAttribute("data-size-brand");
+        b.classList.toggle("on",v?!!sizeBrandSel[v]:!any);
+      });
+      var cons=readSizeCons();
+      if(cons.l||cons.w||cons.h)sizeRun();
+    });
+  });
+})();
 $("btnSizeCalc").addEventListener("click",sizeRun);
 $("btnSize60").addEventListener("click",function(){sizeShowGroup(0);});
 $("btnSize72").addEventListener("click",function(){sizeShowGroup(1);});
@@ -6697,11 +6741,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.19";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.20";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.20":"· 按尺寸搜推算方案不再只给6个：60V/72V全部符合方案都显示，先看12个、点查看全部加载其余，推荐优先排序\n· 推算加品牌选择按键：全部+各品牌可多选，只显示选中品牌方案",
     "3.19":"· 测试自动检查更新弹窗：打开App发现新版弹窗，确认退出后重开即更新",
     "3.18":"· B品汇总全部标注国轩品牌（均为国轩B品）\n· 国轩104 B品含税价修正为108",
     "3.17":"· 合同下载可选 Word / PDF 两种格式\n· Word 可编辑，PDF 版式固定直接发微信",

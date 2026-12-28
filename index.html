@@ -927,7 +927,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.15";
+window.__BANGXIN_PAGE_VERSION="3.16";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1237,13 +1237,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   #pageContractTab .paper .cover-space{height:290px}
   @page{size:A4;margin:14mm 12mm;@bottom-center{content:counter(page);font-size:10px;font-family:'Songti SC','SimSun',serif}}
 }
+
+/* v3.16 合同页修复 */
+#pageContractTab{padding-bottom:170px}
+#pageContractTab .pv-actions{display:none!important}
+#pageContractTab .bottombar{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:55;padding:10px 14px;background:rgba(8,17,31,.94);border-top:1px solid var(--ctline);backdrop-filter:blur(14px)}
+#pageContractTab .bottombar .inner{max-width:1280px;margin:0 auto;display:flex;gap:10px}
+#pageContractTab .bottombar .btn{flex:1 1 0;min-width:0;min-height:50px;padding:10px 4px;font-size:14px;white-space:nowrap}
+#pageContractTab .toast{position:fixed;left:50%;bottom:calc(152px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(16px);z-index:70;max-width:92vw;text-align:center}
+#pageContractTab .toast.show{transform:translateX(-50%) translateY(0)}
+#pageContractTab .paper .sign-table{width:100%;table-layout:fixed}
+#pageContractTab .paper .sign-table td{width:50%;vertical-align:top;font-weight:700;font-size:13px;line-height:2;padding:34px 10px 42px;word-break:break-word;overflow-wrap:anywhere}
+@media(max-width:700px){#pageContractTab .paper .sign-table td{font-size:11.5px;padding:26px 8px 34px;line-height:1.9}}
+@media print{#pageContractTab .bottombar,#pageContractTab .toast{display:none!important}}
 </style><!--CONTRACT-CSS-END-->
 <style>.tabbar{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tabbtn{font-size:12px;padding-left:2px;padding-right:2px}</style><script>try{localStorage.setItem("bangxinDeviceTrusted","1");}catch(e){}</script></head>
 <body>
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.15</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.16</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1262,7 +1275,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">邦芯科技</span>锂电池定制服务</h1>
-          <p class="hero-sub">电池包排布设计 · v3.15。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.16。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1542,7 +1555,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">邦芯科技锂电池定制服务 · v3.15（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">邦芯科技锂电池定制服务 · v3.16（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1934,11 +1947,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <!-- ============ 预览 ============ -->
     <div class="preview-col" id="previewCol">
       <div class="paper-wrap"><article class="paper" id="paper" aria-label="合同预览"></article></div>
-      <div class="pv-actions">
-        <button class="btn" id="ctBtnCopy" type="button">复制合同文本</button>
-        <button class="btn primary" id="ctBtnDownload" type="button">下载合同文件（打印 / PDF）</button>
-      </div>
-      <p class="hint">点「下载合同文件」得到合同文件，可发微信；打开后用浏览器打印、另存为 PDF，或直接发给客户盖章。</p>
+      <p class="hint">用下方操作栏复制或下载合同，可发微信；下载文件打开后可打印、另存为 PDF。</p>
     </div>
   </div>
 </div>
@@ -1954,7 +1963,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.15</b></h3>
+    <h3>已更新到 <b id="updVer">v3.16</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -6665,11 +6674,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.15";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.16";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "3.16":"· 修复合同页按钮重叠、复制下载无反应、签属页左栏太窄\n· 合同页单排操作栏，复制下载加兜底和提示",
     "3.15":"· 新增合同页签：一键制作电芯买卖合同（甲方粘贴识别、乙方三家、物控/全款）\n· 价格页方案可一键带入合同，合同表单自动保存\n· 今日价格库存同步（2026-12-28表）保持不变",
     "3.14":"· 今日价格库存同步（2026-12-28表）：国轩104含税117、国轩105含税127.68、国轩164.5含税163、国轩139含税140\n· A品库存更新：国轩52 1,867只、国轩104 7,840只、国轩54 422只、国轩314 1,108只\n· B品104含税价更新108，B品大表数量不变",
     "3.13":"· B品同步：首页卡片/价格页区分A品（蓝）与B品（橙）价格库存\n· B品28款863,742只，有价显示B品价、无价标价格待定\n· 价格页新增B品库存价格汇总（30条）",
@@ -7239,18 +7249,20 @@ function toast(msg){
   var t=$("ctToast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},2600);
 }
-function copyText(){
+function ctHaptic(){ try{ if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haptic) window.webkit.messageHandlers.haptic.postMessage("light"); else if(navigator.vibrate) navigator.vibrate(12); }catch(e){} }
+function copyText(cb){
   var text=plainText();
-  function done(){ toast("合同文本已复制，可粘贴到微信 / Word"); }
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,function(){fallback()});
-  } else fallback();
+  function done(ok){ toast(ok?"合同文本已复制，可粘贴到微信 / Word":"复制失败，请长按预览手动复制"); if(cb)cb(ok); }
   function fallback(){
-    var ta=document.createElement("textarea"); ta.value=text;
-    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
-    ta.select(); try{document.execCommand("copy");done()}catch(e){toast("复制失败，请长按预览手动复制")}
-    document.body.removeChild(ta);
+    var ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.left="0"; ta.style.top="0"; ta.style.opacity="0.01";
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0,text.length);
+    var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done(!!ok);
   }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(true)},fallback);
+  } else fallback();
 }
 function downloadFile(){
   var d=contractData();
@@ -7267,28 +7279,40 @@ function downloadFile(){
     +".prod-table th,.prod-table td{text-align:center;padding:9px 6px;font-weight:400}"
     +".prod-table td.total-lab{line-height:1.7}.prod-table td.total-val{text-align:left;line-height:1.7;padding-left:10px}"
     +".sign-title{text-align:center;font-size:21px;font-weight:800;margin:64px 0 44px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}"
-    +".sign-table td{width:50%;vertical-align:top;font-weight:700;line-height:2.15;padding:52px 14px 64px}"
+    +".sign-table{width:100%;table-layout:fixed}.sign-table td{width:50%;word-break:break-word;overflow-wrap:anywhere;vertical-align:top;font-weight:700;line-height:2.15;padding:52px 14px 64px}"
     +".blank{display:inline-block;min-width:8em;border-bottom:1px solid #111}"
     +"@page{size:A4;margin:14mm 12mm;@bottom-center{content:counter(page);font-size:10px}}"
     +"@media print{body{margin:0;max-width:none;padding:0}.cover-space{height:290px}}";
   var html="<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>电芯买卖合同 "+esc(d.no)+"</title><style>"+css+"</style></head><body>"
     +$("paper").innerHTML+"</body></html>";
+  var fname="电芯买卖合同-"+(d.no||"合同")+".html";
   var blob=new Blob(["\ufeff"+html],{type:"text/html;charset=utf-8"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="电芯买卖合同-"+(d.no||"合同")+".html";
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
-  toast("合同文件已下载，可发微信，打开后可打印另存 PDF");
+  function fallbackCopy(){ copyText(function(ok){ toast(ok?"App内下载受限，合同文本已复制，可粘贴发送":"下载受限，请用复制文本发送"); }); }
+  try{
+    var file=new File([blob],fname,{type:"text/html"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      navigator.share({files:[file],title:fname}).then(function(){toast("已打开分享，可发微信")},function(e){ if(!e||e.name!=="AbortError") fallbackCopy(); });
+      return;
+    }
+  }catch(e){}
+  try{
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a"); a.href=url; a.download=fname; a.target="_blank"; a.rel="noopener";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1500);
+    toast("已尝试下载；若无反应，点复制文本发送");
+  }catch(e){ fallbackCopy(); }
 }
-$("ctBtnCopy").onclick=copyText; $("ctBtnCopy2").onclick=copyText;
-$("ctBtnDownload").onclick=downloadFile; $("ctBtnDownload2").onclick=downloadFile;
-$("ctBtnGen").onclick=function(){
+
+function ctBind(id,fn){ var el=$(id); if(!el) return; el.onclick=function(){ ctHaptic(); var old=el.textContent; el.disabled=true; try{ fn(); }catch(e){ toast("操作失败，请重试"); } setTimeout(function(){ el.disabled=false; el.textContent=old; },600); }; }
+ctBind("ctBtnCopy2",function(){ copyText(); });
+ctBind("ctBtnDownload2",downloadFile);
+ctBind("ctBtnGen",function(){
   render();
   if(!val("aName")) toast("甲方名称还没填，合同里先留空");
   else toast("合同已生成，核对后下载合同文件");
   $("previewCol").scrollIntoView({behavior:"smooth",block:"start"});
-};
+});
 
 /* ---------- 甲方一键粘贴识别 ---------- */
 var A_LABELS=[

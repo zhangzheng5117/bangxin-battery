@@ -956,7 +956,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="6.71";
+window.__BANGXIN_PAGE_VERSION="6.72";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1340,7 +1340,7 @@ button{min-height:44px;touch-action:manipulation}
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉检查更新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v6.71</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v6.72</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1359,7 +1359,7 @@ button{min-height:44px;touch-action:manipulation}
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>定制服务平台</h1>
-          <p class="hero-sub">电池包排布设计 · v6.71。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v6.72。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1635,7 +1635,7 @@ button{min-height:44px;touch-action:manipulation}
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">合肥邦芯科技定制服务平台 · v6.71（底栏：首页 / 设计 / 按尺寸搜 / 合同 / 我的客户；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">合肥邦芯科技定制服务平台 · v6.72（底栏：首页 / 设计 / 按尺寸搜 / 合同 / 我的客户；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -4174,7 +4174,7 @@ function renderPrice(S,bmsSel,sd){
   var eff=sd?sd:(bd2?bd2:{l:S.lengthMm,w:S.depthMm,h:S.heightMm});
   var dimTxt=Math.round(eff.l)+"×"+Math.round(eff.w)+"×"+Math.round(eff.h)+"mm"; /* 与设计页统计/复制尺寸统一整数口径 */
   var stateTxt=(bmsSel?"极空"+bmsSel.amps+"A保护板":"未装保护板")+" · "+(sd?"201不锈钢外壳":"未装外壳");
-  $("priceMiniVal").textContent=cp.pending?"价格待定":money(total);
+  var _pmv=$("priceMiniVal");if(_pmv)_pmv.textContent=cp.pending?"价格待定":money(total);
   var _pmn=$("priceMiniNote");if(_pmn)_pmn.innerHTML=_formula.html;
   $("priceSummaryTitle").textContent=P.cellName+" · "+P.series+"S"+P.parallel+"P";
   $("priceSummarySub").textContent=fmt(S.nominalVoltage)+"V "+fmt(S.capacityAh,0)+"Ah · "+fmt(S.energyWh/1000,2)+"kWh · 共"+S.totalCells+"只 · 整包 "+dimTxt+" · "+stateTxt;
@@ -6908,12 +6908,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"6.71";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"6.72";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
-    "6.71":"· 用户版新增我的客户和合同页签：客户查找/微信号/需要的型号/状态/跟进记录，合同一键制作/重置/Word/PDF下载，与主人版同功能\n· 下拉检查更新仅首页生效",
+    "6.72":"· 修复用户版启动失败（价格简版元素判空）\n· 用户版新增我的客户和合同页签：客户查找/微信号/需要的型号/状态/跟进记录，合同一键制作/重置/Word/PDF下载，与主人版同功能\n· 下拉检查更新仅首页生效",
     "6.70":"· 我的客户页调整：下拉提示不再遮挡返回/标题，下拉检查更新仅首页生效、其他页签下拉正常滚动，搜索框吸顶不重叠\n· 新增我的客户：底栏七页签，二级页面查找客户，微信号、需要的型号、客户状态、跟进记录，本地保存\n· 价格更新：国轩164.5未税152活动到月底；孚能58整车106散单108、55整车96散单98；储能正A314 323；东驰314 A-品打包267零售275（未注税口径待确认）",
     "6.67":"· 合同页新增重置按钮：一键清空甲方乙方信息恢复默认（带确认防误触）",
     "6.66":"· 下拉检查更新修复：弱网慢也不再误报检查失败，有新版原地更新",

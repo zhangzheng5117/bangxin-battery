@@ -937,7 +937,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="6.66";
+window.__BANGXIN_PAGE_VERSION="6.67";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1321,7 +1321,7 @@ button{min-height:44px;touch-action:manipulation}
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉检查更新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v6.66</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v6.67</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1340,7 +1340,7 @@ button{min-height:44px;touch-action:manipulation}
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>工作台</h1>
-          <p class="hero-sub">电池包排布设计 · v6.66。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v6.67。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1621,7 +1621,7 @@ button{min-height:44px;touch-action:manipulation}
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">合肥邦芯科技工作台 · v6.66（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">合肥邦芯科技工作台 · v6.67（底栏：首页 / 设计 / 按尺寸搜 / 价格 / 记账 / 合同；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1917,6 +1917,7 @@ button{min-height:44px;touch-action:manipulation}
 <div class="wrap">
   <h1 class="page-title">一键制作合同</h1>
   <p class="sub">填甲方和产品，选乙方公司与物控 / 全款，自动生成合同预览。核对无误后下载合同，可选 Word 或 PDF 格式。</p>
+  <button class="btn" id="ctBtnReset" type="button" style="margin:0 0 14px;color:#fca5a5;border-color:rgba(248,113,113,.45)">重置合同（清空甲方乙方信息）</button>
 
   <div class="layout">
     <!-- ============ 表单 ============ -->
@@ -2031,6 +2032,14 @@ button{min-height:44px;touch-action:manipulation}
     <button class="fmt-opt" id="ctFmtWord" type="button"><span class="fmt-ic word">W</span><span><b>Word 文档</b><small>.doc 格式，可打开编辑修改</small></span></button>
     <button class="fmt-opt" id="ctFmtPdf" type="button"><span class="fmt-ic pdf">PDF</span><span><b>PDF 文件</b><small>.pdf 格式，版式固定直接发送</small></span></button>
     <button class="fmt-cancel" id="ctFmtCancel" type="button">取消</button>
+  </div>
+</div>
+<div class="fmt-mask" id="ctResetSheet" hidden>
+  <div class="fmt-sheet" role="alertdialog" aria-modal="true" aria-label="确认重置合同">
+    <h3>确认重置合同？</h3>
+    <p>将清空甲方开票资料、乙方选择与银行、产品行和粘贴内容，恢复默认。此操作不能撤销。</p>
+    <button class="fmt-opt" id="ctResetYes" type="button"><span><b style="color:#f87171">确认重置，全部清空</b></span></button>
+    <button class="fmt-cancel" id="ctResetCancel" type="button">取消</button>
   </div>
 </div>
 <div class="toast" id="ctToast"></div>
@@ -6885,11 +6894,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"6.66";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"6.67";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
+    "6.67":"· 合同页新增重置按钮：一键清空甲方乙方信息恢复默认（带确认防误触）",
     "6.66":"· 下拉检查更新修复：弱网慢也不再误报检查失败，有新版原地更新",
     "3.27":"· 下拉检查更新不再退出：有新版直接原地热更新，不用退出重开\n· 打开App自动检查也原地更新，更新完弹窗提示",
     "3.26":"· 合同页标题贴顶修复，顶部不再大片空白\n· 所有界面UI优化：间距统一、卡片层级、按钮输入框对齐、字号对比度、底栏弹窗",
@@ -7872,6 +7882,29 @@ function applyPartyAParse(){
 }
 $("aParse").onclick=applyPartyAParse;
 $("aPaste").addEventListener("paste",function(){ setTimeout(applyPartyAParse,60); });
+
+/* ---------- 合同重置：清空甲方乙方信息恢复默认 ---------- */
+function ctResetAll(){
+  ["aName","aAddr","aTax","aBank","aAcct","aRep","aTitle","aPhone","aPaste","fDelivery"].forEach(function(id){$(id).value="";});
+  var msg=$("aParseMsg"); if(msg){msg.className="parse-msg";msg.textContent="";}
+  companies=JSON.parse(JSON.stringify(B_DEFAULTS)); bIndex=0; bangxinBankIndex=1;
+  products=[{name:"",qty:"",price:"",param:"",remark:""}];
+  mode="wukong"; freight="甲"; noTouched=false;
+  $("fDate").value=todayStr(); $("fNo").value=autoNo(); $("fPlace").value="安徽合肥";
+  $("fDown").value="30"; $("fWarranty").value="3"; $("fTaxRate").value="13"; $("fUse").value="两轮车、三轮车、储能";
+  try{localStorage.removeItem(CT_KEY);localStorage.removeItem(B_KEY);}catch(e){}
+  fillB(); renderBSeg(); renderProdForm(); renderSegs(); render();
+  var page=$("pageContractTab"); if(page) page.scrollTop=0;
+  toast("合同已重置，甲方乙方信息已清空");
+}
+(function(){
+  var sheet=$("ctResetSheet");
+  function close(){ if(sheet) sheet.hidden=true; }
+  var btn=$("ctBtnReset"); if(btn) btn.onclick=function(){ ctHaptic(); if(sheet) sheet.hidden=false; };
+  var yes=$("ctResetYes"); if(yes) yes.onclick=function(){ ctHaptic(); close(); ctResetAll(); };
+  var cancel=$("ctResetCancel"); if(cancel) cancel.onclick=close;
+  if(sheet) sheet.addEventListener("click",function(e){ if(e.target===sheet) close(); });
+})();
 
 /* ---------- 初始化 ---------- */
 

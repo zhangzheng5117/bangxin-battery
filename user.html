@@ -920,7 +920,7 @@ html,body{overscroll-behavior-y:none}
 <script>
 /* 热更新提示：页面版本号与更新日期（发版/热更新/每日预估价更新递增版本时，同步改这里的版本号和日期，并同步页脚与首页版本行）。先于主程序快照本机记录，
    区分全新安装（无任何数据，不弹）与旧版升级（有使用数据、无版本记录，照样弹）。 */
-window.__BANGXIN_PAGE_VERSION="3.11";
+window.__BANGXIN_PAGE_VERSION="3.12";
 window.__BANGXIN_PAGE_DATE="2026-12-28";
 window.__bangxinVerSnap=(function(){
   var snap={last:null,hadData:false,keys:[]};
@@ -1077,12 +1077,29 @@ details.sec[open]>summary{border-bottom:1px solid var(--line)}
   .stats{padding:10px;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
+</style><style>
+/* v3.12 性能优化: 长列表离屏跳过渲染, 减少大面积毛玻璃合成 */
+.brand-card{content-visibility:auto;contain-intrinsic-size:auto 320px}
+.panel,.home-panel,.size-panel,.brand-card,details.sec,.viewer,.pricebox,.price-mini,.price-summary,#pageLedgerTab .card{backdrop-filter:none}
+.chip,.toggle,.tabbtn{transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .15s}
+.preset{transition:transform .16s,border-color .16s,box-shadow .16s}
+img,canvas{max-width:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* v3.12 界面细节 */
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgba(34,211,238,.8);outline-offset:2px}
+.chip{min-height:40px}
+.empty{padding:22px 16px;text-align:center;color:var(--dim);line-height:1.7}
+::placeholder{color:#5f7a94;opacity:1}
+</style>
+</head>
 <body>
 <div id="ptr" aria-hidden="true"><span id="ptrArrow">↓</span><span id="ptrText">下拉刷新</span></div>
 <div class="wrap">
   <main class="page" id="pageHome" aria-label="首页：选择电芯型号">
-    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.11</b> · 更新日期 2026-12-28</div>
+    <div class="home-verline" id="homeVerLine">最新版本 <b>v3.12</b> · 更新日期 2026-12-28</div>
     <section class="hero">
       <div class="hero-brand">
         <svg class="bx-logo" viewBox="0 0 220 118" role="img" aria-label="BX 邦芯科技标志">
@@ -1101,7 +1118,7 @@ details.sec[open]>summary{border-bottom:1px solid var(--line)}
         </div>
         <div class="hero-titleblock">
           <h1><span class="grad">合肥邦芯科技</span>定制服务平台</h1>
-          <p class="hero-sub">电池包排布设计 · v3.11。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
+          <p class="hero-sub">电池包排布设计 · v3.12。点下方型号进「设计」调串并联、看 3D 实体图和连接片清单；保护板和不锈钢外壳在 3D 图下方一键装。</p>
         </div>
       </div>
       <div class="current-strip"><span>当前方案：<b id="homeCurrent">国轩52 · 20S1P · 每排 10 · 蛇形排布</b></span>
@@ -1376,7 +1393,7 @@ details.sec[open]>summary{border-bottom:1px solid var(--line)}
       <p class="note">短连接片：每片只连相邻正负极，孔精确落在极柱上；并联先并后串，一片串并联片连上一组全部正极与下一组全部负极。每颗极柱只压一片，不重叠堆叠。总负 B−（黑蓝）从首组空负极引出、总正 B+（红）从末组空正极引出，均伸出整包便于接线。下料长含孔边余量与绕端/跨层折弯路径，按紫铜估算重量；实际下料请结合极柱孔距与折弯余量复核。</p>
       <p class="note">填入箱体内腔尺寸后，视图下方会提示整包是否放得下、超出多少。填 0 表示该方向不限。</p>
       <p class="note">方案保存在本机浏览器本地存储中，换手机或清缓存后不保留；重要方案请导出 JSON 备份，或把本 HTML 文件连同 JSON 一起发微信。</p>
-      <p class="note">合肥邦芯科技定制服务平台 · v3.11（底栏：首页 / 设计 / 按尺寸搜电池；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
+      <p class="note">合肥邦芯科技定制服务平台 · v3.12（底栏：首页 / 设计 / 按尺寸搜电池；默认无端板，极空保护板在3D图下方折叠可选、装总正总负那头，可一键装201不锈钢外壳，3D 全程高清）</p>
     </section>
   </div>
   </main>
@@ -1667,7 +1684,7 @@ details.sec[open]>summary{border-bottom:1px solid var(--line)}
 <div id="updModal" hidden role="alertdialog" aria-modal="true" aria-label="更新提示">
   <div class="updbox">
     <span class="upd-badge">热更新完成</span>
-    <h3>已更新到 <b id="updVer">v3.11</b></h3>
+    <h3>已更新到 <b id="updVer">v3.12</b></h3>
     <div class="upd-notes" id="updNotes"></div>
     <button type="button" id="btnUpdOk">知道了</button>
   </div>
@@ -1869,11 +1886,13 @@ function estCellPrice(pr){
   if(PRICE_TABLE.hasOwnProperty(pr.name))return{price:PRICE_TABLE[pr.name],src:"库存表价"};
   return{price:Math.round(pr.capacityAh*pr.nominalV*pricePerWh(pr)*10)/10,src:"预估"};
 }
-function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsGet(k,d){try{var v=localStorage.getItem(k);if(!v)return d;var o=JSON.parse(v);
+  if(d&&typeof d==="object"){if(!o||typeof o!=="object")return d;if(Array.isArray(d)!==Array.isArray(o))return d;}
+  return o;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var customCellPrice=lsGet("bangxinCellPrice",{}); /* 仓库价基准自定义（手动改最终单价时按 最终价-加价 反推保存） */
 var customCellMarkup=lsGet("bangxinCellMarkup",{}); /* 每只加价，按型号保存，默认0 */
-uploadedInv=lsGet("bangxinInvUpload",null);
+uploadedInv=lsGet("bangxinInvUpload",null);if(uploadedInv&&(!uploadedInv.items||typeof uploadedInv.items!=="object"))uploadedInv=null;
 var customFee=lsGet("bangxinFee",{}); /* {process,bms60...,shell} 自定义覆盖 */
 if(!customFee.receiptV1){delete customFee.process;delete customFee.receipt;customFee.receiptV1=1;lsSet("bangxinFee",customFee);} /* 改收款金额：首次打开清旧保存值 */
 if(!customFee.receiptPricePageRemovedV1){delete customFee.receipt;customFee.receiptPricePageRemovedV1=1;lsSet("bangxinFee",customFee);} /* 价格页删收款金额行：清旧保存值，确认制作弹窗默认300+材料费用不受影响 */
@@ -1886,17 +1905,18 @@ if(!customFee.chargerAutoV1){customFee.chargerManual=0;customFee.chargerAmps=10;
 function cellMarkupOf(pr){var m=+customCellMarkup[pr.name];return isFinite(m)&&m>0?m:0;}
 function cellPriceOf(pr){
   var est=estCellPrice(pr),custom=customCellPrice.hasOwnProperty(pr.name);
-  var base=custom?+customCellPrice[pr.name]:est.price,markup=cellMarkupOf(pr);
+  var base=custom?+customCellPrice[pr.name]:est.price;if(!isFinite(base)||base<0)base=est.price;var markup=cellMarkupOf(pr);
   return{price:Math.round((base+markup)*100)/100,base:base,markup:markup,src:custom?"自定义仓库价":est.src};
 }
-function presetByName(n){for(var i=0;i<PRESETS.length;i++)if(PRESETS[i].name===n)return PRESETS[i];return null;}
+var PRESET_BY_NAME={};PRESETS.forEach(function(pr){PRESET_BY_NAME[pr.name]=pr;});
+function presetByName(n){return PRESET_BY_NAME[n]||null;}
 var RECEIPT_BASE=300; /* 确认制作弹窗收款金额默认=300+材料费用（参考），价格页不显示收款金额 */
 var BMS_PRICE={40:[90,94],60:[96,101],80:[123,128],100:132,120:138,150:165,200:[170,178]}; /* 闲鱼「美羊羊保护板」规格价（均衡0.6A）：40/60/80/200A分20串/24串两档，100A¥130–135取132、120A¥135–140取138、150A¥165（无分串价） */
 function bmsTierPrice(amps,series){var p=BMS_PRICE[amps];if(p==null)return 0;return Array.isArray(p)?((series||20)>20?p[1]:p[0]):p;} /* ≤20串用20串价，21–24串用24串价 */
-function bmsPriceOf(amps){return customFee.hasOwnProperty("bms"+amps)?+customFee["bms"+amps]:bmsTierPrice(amps,(typeof P!=="undefined"&&P.series)||20);} /* 自定义价优先，改串数不覆盖 */
-function shellPriceOf(){return customFee.hasOwnProperty("shell")?+customFee.shell:150;} /* 不锈钢外壳默认150元，可改（旧按面积估算已取消） */
+function bmsPriceOf(amps){var v=customFee.hasOwnProperty("bms"+amps)?+customFee["bms"+amps]:bmsTierPrice(amps,(typeof P!=="undefined"&&P.series)||20);return isFinite(v)&&v>=0?Math.min(v,1000000):bmsTierPrice(amps,(typeof P!=="undefined"&&P.series)||20);} /* 自定义价优先，改串数不覆盖 */
+function shellPriceOf(){var v=customFee.hasOwnProperty("shell")?+customFee.shell:150;return isFinite(v)&&v>=0?Math.min(v,1000000):150;} /* 不锈钢外壳默认150元，可改（旧按面积估算已取消） */
 /* 辅材小计：默认50元一行，可改（明细已按用户要求删除） */
-function auxSubtotal(){return customFee.hasOwnProperty("auxTotal")?+customFee.auxTotal:50;}
+function auxSubtotal(){var v=customFee.hasOwnProperty("auxTotal")?+customFee.auxTotal:50;return isFinite(v)&&v>=0?Math.min(v,1000000):50;}
 /* 充电器可选加购：只留亿玲铝壳18款（48/60/72V × 铁锂/三元 × 10/15/20A），
    价格2026-12-28按用户录屏逐帧核对（20A为大二孔）；60V铁锂20串10A帧中未单独列出，
    按同档60V三元10A及其实付93.9取93.9。价格可改。 */
@@ -1962,7 +1982,7 @@ function chargerPriceOf(series,chem){
   if(customFee.chargerManual&&customFee.hasOwnProperty("chargerPriceSel"))return +customFee.chargerPriceSel;
   return o?o.price:0;
 }
-function money(v){return "¥"+Math.round(v).toLocaleString("zh-CN");}
+function money(v){v=+v;if(!isFinite(v))v=0;return "¥"+Math.round(v).toLocaleString("zh-CN");}
 function priceFormula(cellTotal,bmsP,bmsOn,shellP,shellOn,auxP,chargerP,chargerOn){
   var rest=bmsP+shellP+auxP+chargerP;
   var plain="电芯 "+money(cellTotal)+" +（保护板 "+money(bmsP)+(bmsOn?"":"（未装）")+" + 外壳 "+money(shellP)+(shellOn?"":"（未装）")+" + 辅材 "+money(auxP)+" + 充电器 "+money(chargerP)+(chargerOn?"":"（未加购）")+"）= "+money(cellTotal+rest);
@@ -1984,8 +2004,8 @@ var VIEWS={top:{yaw:DEFAULT_VIEW.yaw,pitch:1.45},front:{yaw:0,pitch:0.12},side:{
 
 function clampInt(v,a,b){v=Math.round(+v)||a;return Math.min(b,Math.max(a,v));}
 function num(v,d){v=parseFloat(v);return isFinite(v)?v:d;}
-function fmt(v,d){if(d==null)d=1;return (+v).toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d});}
-function trimN(v){return String(parseFloat((+v).toFixed(2)));}
+function fmt(v,d){if(d==null)d=1;v=+v;if(!isFinite(v))v=0;return v.toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function trimN(v){v=+v;if(!isFinite(v))return "0";return String(parseFloat(v.toFixed(2)));}
 function clampMoney(v){v=parseFloat(v);if(!isFinite(v)||v<0)return NaN;return Math.min(v,1000000);} /* 价格输入兜底：0~100万 */
 /* 预估续航：可用能量=总能量×可用比例（铁锂90%/三元85%）；
    两轮电动车约25–35Wh/km，三轮/载重约45–60Wh/km。仅供估算。 */
@@ -2481,20 +2501,28 @@ function glInit(){
   return true;
 }
 function glReady(){return glInit();}
+var _glLocCache=new WeakMap();
+function glLoc(prog,name,isAttr){
+  var m=_glLocCache.get(prog);
+  if(!m){m={};_glLocCache.set(prog,m);}
+  var k=(isAttr?"a:":"u:")+name;
+  if(!(k in m))m[k]=isAttr?GL.getAttribLocation(prog,name):GL.getUniformLocation(prog,name);
+  return m[k];
+}
 function glSetProj(prog,cx,cy,scale,w,h,depthScale){
-  GL.uniform1f(GL.getUniformLocation(prog,"uCy"),Math.cos(view.yaw));
-  GL.uniform1f(GL.getUniformLocation(prog,"uSy"),Math.sin(view.yaw));
-  GL.uniform1f(GL.getUniformLocation(prog,"uCp"),Math.cos(view.pitch));
-  GL.uniform1f(GL.getUniformLocation(prog,"uSp"),Math.sin(view.pitch));
-  GL.uniform1f(GL.getUniformLocation(prog,"uScale"),scale);
-  GL.uniform1f(GL.getUniformLocation(prog,"uCx"),cx);
-  GL.uniform1f(GL.getUniformLocation(prog,"uCyPx"),cy);
-  GL.uniform1f(GL.getUniformLocation(prog,"uW"),w);
-  GL.uniform1f(GL.getUniformLocation(prog,"uH"),h);
-  GL.uniform1f(GL.getUniformLocation(prog,"uDepthScale"),depthScale);
+  GL.uniform1f(glLoc(prog,"uCy"),Math.cos(view.yaw));
+  GL.uniform1f(glLoc(prog,"uSy"),Math.sin(view.yaw));
+  GL.uniform1f(glLoc(prog,"uCp"),Math.cos(view.pitch));
+  GL.uniform1f(glLoc(prog,"uSp"),Math.sin(view.pitch));
+  GL.uniform1f(glLoc(prog,"uScale"),scale);
+  GL.uniform1f(glLoc(prog,"uCx"),cx);
+  GL.uniform1f(glLoc(prog,"uCyPx"),cy);
+  GL.uniform1f(glLoc(prog,"uW"),w);
+  GL.uniform1f(glLoc(prog,"uH"),h);
+  GL.uniform1f(glLoc(prog,"uDepthScale"),depthScale);
 }
 function glAttr(prog,name,size,stride,offset){
-  var loc=GL.getAttribLocation(prog,name);
+  var loc=glLoc(prog,name,true);
   if(loc<0)return;
   GL.enableVertexAttribArray(loc);
   GL.vertexAttribPointer(loc,size,GL.FLOAT,false,stride,offset);
@@ -3561,7 +3589,9 @@ function drawScene(cur){
     sceneHiTimer=setTimeout(function(){sceneHiTimer=null;sceneDragging=false;
       try{drawScene(current());}catch(err){}},180);},{passive:false});
 })();
+var _markViewLast=undefined;
 function markView(name){
+  if(_markViewLast===name)return;_markViewLast=name;
   document.querySelectorAll("[data-view]").forEach(function(b){
     b.classList.toggle("on",b.getAttribute("data-view")===name);});
 }
@@ -3805,7 +3835,7 @@ function setPickCellOpen(open){
 }
 $("btnPickCell").addEventListener("click",function(){setPickCellOpen($("pickCellPanel").hidden);});
 $("btnPickCellCollapse").addEventListener("click",function(){setPickCellOpen(false);});
-$("inPickCellSearch").addEventListener("input",renderPickCellList);
+var _pickDeb=null;$("inPickCellSearch").addEventListener("input",function(){clearTimeout(_pickDeb);_pickDeb=setTimeout(renderPickCellList,110);});
 $("btnPickBms").addEventListener("click",function(){
   if(togglePanel("btnPickBms","pickBmsPanel"))renderPickBms();
 });
@@ -4107,7 +4137,7 @@ function render(){
     cur.bars.map(function(b){return'<div class="row '+b.kind+'"><span class="tag">'+esc(b.label)+'</span><span class="ep">'+esc(b.endpoints)+
       (b.kind==="series"||b.kind.indexOf("parallel")===0?' · 孔距 '+fmt(b.holeDistMm,0)+'mm':'')+
       '</span><span class="len">'+fmt(b.lengthMm,0)+"×"+fmt(b.widthMm,0)+" mm</span></div>";}).join("");
-  syncInputs();renderPresets();try{drawScene(cur);}catch(err){}
+  syncInputs();if(!$("pageHome").hidden)renderPresets();try{drawScene(cur);}catch(err){}
 }
 /* 电芯库（只在首页选型号；换型号回首页，二级页不再放尺寸库） */
 function presetActive(pr){
@@ -4146,11 +4176,13 @@ function typeMatch(pr){
   return pr.form===homeType; /* blade/cyl/pouch */
 }
 function presetHay(pr){
-  return (brandOf(pr)+(BRAND_SUB[brandOf(pr)]||"")+pr.name+(pr.model||"")+
+  if(pr._hay)return pr._hay;
+  return pr._hay=(brandOf(pr)+(BRAND_SUB[brandOf(pr)]||"")+pr.name+(pr.model||"")+
     CHEM_LABEL[pr.chem||"LFP"]+(pr.chem==="LFP"?"铁锂lfp":"")+(pr.chem==="NMC"?"nmc":"")+
     FORM_LABEL[pr.form||"prism"]+(pr.terminals==="sides"?"极耳在两边":"")+
     pr.capacityAh+"ah"+pr.thickness+"×"+pr.width+"×"+pr.height+pr.nominalV+"v").toLowerCase();
 }
+var BRAND_TOTAL={};PRESETS.forEach(function(pr){var b=brandOf(pr);BRAND_TOTAL[b]=(BRAND_TOTAL[b]||0)+1;});
 function presetListHtml(q,home){
   var tokens=q?q.split(/\s+/).filter(Boolean):[];
   var matched=[],shown=0;
@@ -4178,7 +4210,7 @@ function presetListHtml(q,home){
   var html=BRAND_ORDER.map(function(br){
     var mine=matched.filter(function(pr){return brandOf(pr)===br;});
     if(!mine.length)return"";
-    var total=PRESETS.filter(function(pr){return brandOf(pr)===br;}).length;
+    var total=BRAND_TOTAL[br]||0;
     var open=filtering?true:!!brandOpen[br];
     var secHtml=secs.map(function(sec){
       var list=mine.filter(function(pr){return secOf(pr)===sec.key;});
@@ -4194,10 +4226,11 @@ function presetListHtml(q,home){
   }).join("");
   return{html:html,shown:shown};
 }
-function recentCells(){return lsGet("bangxinRecentCells",[]);}
+var _recentCache=null;
+function recentCells(){if(!_recentCache)_recentCache=lsGet("bangxinRecentCells",[]);return _recentCache;}
 function pushRecent(name){
   var r=recentCells().filter(function(n){return n!==name;});
-  r.unshift(name);lsSet("bangxinRecentCells",r.slice(0,5));
+  r.unshift(name);_recentCache=r.slice(0,5);lsSet("bangxinRecentCells",_recentCache);
 }
 function renderRecent(){
   var r=recentCells().filter(function(n){return presetByName(n);});
@@ -4213,6 +4246,35 @@ function renderRecent(){
     });
   });
 }
+/* 首页列表事件委托: 只绑一次 */
+(function(){
+  var list=$("homePresetList");if(!list)return;
+  list.addEventListener("click",function(e){
+    var t=e.target;
+    var clr=t.closest?t.closest("[data-clear-filters]"):null;
+    if(clr){clearHomeFilters();return;}
+    var tog=t.closest?t.closest("[data-brand-toggle]"):null;
+    if(tog){
+      var key=tog.getAttribute("data-brand-toggle");
+      var card=tog.closest("[data-brand-card]"),body=card?card.querySelector(".brand-body"):null;
+      if(!body)return;
+      var open=body.hidden;
+      body.hidden=!open;
+      card.classList.toggle("open",open);
+      tog.setAttribute("aria-expanded",open?"true":"false");
+      var filtering=!!(($("inSearchHome").value||"").trim()||homeBrand||homeType);
+      if(!filtering)brandOpen[key]=open;
+      return;
+    }
+    var cardBtn=t.closest?t.closest("[data-home-preset]"):null;
+    if(cardBtn){
+      var pr=PRESETS[+cardBtn.getAttribute("data-home-preset")];
+      if(!pr)return;
+      applyPreset(pr);pushRecent(pr.name);
+      enterDesign(true);
+    }
+  });
+})();
 function renderPresets(){
   var qHome=($("inSearchHome").value||"").trim().toLowerCase();
   var home=presetListHtml(qHome,true);
@@ -4220,27 +4282,7 @@ function renderPresets(){
   var filtering=!!(qHome||homeBrand||homeType);
   $("homeCount").textContent=filtering?("当前显示 "+home.shown+" 款（共 "+PRESETS.length+" 款）"):("共 "+PRESETS.length+" 款 · 25 个品牌");
   renderRecent();
-  document.querySelectorAll("[data-brand-toggle]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var key=b.getAttribute("data-brand-toggle");
-      var card=b.closest("[data-brand-card]"),body=card.querySelector(".brand-body");
-      var open=body.hidden;
-      body.hidden=!open;
-      card.classList.toggle("open",open);
-      b.setAttribute("aria-expanded",open?"true":"false");
-      if(!filtering)brandOpen[key]=open;
-    });
-  });
-  document.querySelectorAll("[data-home-preset]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var pr=PRESETS[+b.getAttribute("data-home-preset")];
-      applyPreset(pr);pushRecent(pr.name);
-      enterDesign(true);
-    });
-  });
-  document.querySelectorAll("[data-clear-filters]").forEach(function(b){
-    b.addEventListener("click",clearHomeFilters);
-  });
+  /* 点击走下方事件委托, 不再每次渲染给367张卡片逐个绑监听 */
 }
 function clearHomeFilters(){
   $("inSearchHome").value="";homeBrand="";homeType="";
@@ -4258,7 +4300,7 @@ function initBrandChips(){
   var row=$("brandFilterRow");
   var html='<button type="button" class="chip on" data-brand-filter="">全部品牌</button>';
   BRAND_ORDER.forEach(function(br){
-    var n=PRESETS.filter(function(pr){return brandOf(pr)===br;}).length;
+    var n=BRAND_TOTAL[br]||0;
     if(n)html+='<button type="button" class="chip" data-brand-filter="'+br+'">'+br+" "+n+'</button>';
   });
   row.innerHTML=html;
@@ -4312,7 +4354,7 @@ function enterLedger(){showPage("ledger",false);}
 NUM_FIELDS.forEach(function(f){
   $(f[0]).addEventListener("input",function(){
     var v=num(this.value,NaN);if(!isFinite(v))return;
-    P[f[1]]=f[2]?clampInt(v,1,f[1]==="parallel"?16:64):Math.max(0,v);render();});
+    P[f[1]]=f[2]?clampInt(v,1,f[1]==="parallel"?16:64):Math.min(1000,Math.max(0,v));render();});
   $(f[0]).addEventListener("change",function(){syncInputs();});
 });
 $("inOrientation").addEventListener("change",function(){P.orientation=this.value;render();});
@@ -4332,7 +4374,7 @@ $("layoutStack").addEventListener("click",function(){if(P.form==="cyl"||P.form==
   var total=P.series*P.parallel;
   toast("已切换上下双层堆叠：电芯直立，下"+P.perRow+"+上"+(total-P.perRow)+"，层间间隙 "+P.rowGap+"mm");});
 function syncSearch(){renderPresets();}
-$("inSearchHome").addEventListener("input",function(){syncSearch();});
+var _searchDeb=null;$("inSearchHome").addEventListener("input",function(){clearTimeout(_searchDeb);_searchDeb=setTimeout(syncSearch,110);});
 $("btnClearSearchHome").addEventListener("click",function(){$("inSearchHome").value="";syncSearch();$("inSearchHome").focus();});
 initBrandChips();
 $("btnDirect").addEventListener("click",function(){enterDesign();});
@@ -4502,8 +4544,9 @@ $("fileImport").addEventListener("change",function(){
 });
 function applyParams(raw){
   if(!raw||typeof raw!=="object")return;
+  var RANGES={thickness:[1,2000],width:[1,2000],height:[1,2000],nominalV:[0.5,10],fullV:[0.5,12],cutoffV:[0.5,10],capacityAh:[0.1,2000],weightG:[1,100000],series:[1,64],parallel:[1,16],perRow:[1,64],gap:[0,100],rowGap:[0,100],busbarWidth:[0,500],busbarThick:[0,50],endPlateThick:[0,100],topAllowance:[0,200],boxL:[0,10000],boxW:[0,10000],boxH:[0,10000],bmsAmps:[0,200]};
   for(var k in DEFAULTS){
-    if(typeof DEFAULTS[k]==="number"&&isFinite(+raw[k]))P[k]=+raw[k];
+    if(typeof DEFAULTS[k]==="number"&&isFinite(+raw[k])){var _v=+raw[k],_r=RANGES[k];P[k]=_r?Math.min(_r[1],Math.max(_r[0],_v)):Math.min(10000,Math.max(0,_v));}
     else if(typeof DEFAULTS[k]==="boolean"&&typeof raw[k]==="boolean")P[k]=raw[k];
     else if(k==="orientation"&&(raw[k]==="stack"||raw[k]==="side"))P[k]=raw[k];
     else if(k==="layoutMode")P[k]=(raw[k]==="backToBack"||raw[k]==="stacked")?raw[k]:"normal";
@@ -4515,10 +4558,15 @@ function applyParams(raw){
   /* 极耳位置：新方案带 terminals 字段；旧方案没有时按型号表推断（六款两边极耳） */
   P.terminals=(raw.terminals==="sides"||raw.terminals==="top"||raw.terminals==="end")
     ?raw.terminals:terminalTypeFor(P.cellName);
+  if(["prism","blade","cyl","pouch"].indexOf(raw.form)>=0)P.form=raw.form;
+  if(["LFP","NMC","LMO","LTO","NA","SEMI","SOLID"].indexOf(raw.chem)>=0)P.chem=raw.chem;
 }
 /* 本地保存方案 */
 var LS_KEY="battery-pack-designs-v1";
-function loadSaved(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"[]");}catch(e){return[];}}
+function loadSaved(){try{var v=JSON.parse(localStorage.getItem(LS_KEY)||"[]");
+  if(!Array.isArray(v))return[];
+  return v.filter(function(d){return d&&typeof d==="object";}).map(function(d){d.name=String(d.name||"未命名方案");if(!d.params||typeof d.params!=="object")d.params={};return d;});
+}catch(e){return[];}}
 function storeSaved(list){try{localStorage.setItem(LS_KEY,JSON.stringify(list));return true;}
   catch(e){toast("本机存储不可用，请改用导出 JSON 保存");return false;}}
 function renderSaved(){
@@ -4593,7 +4641,7 @@ function initInstallHint(){
   });
 }
 initInstallHint();
-window.addEventListener("resize",function(){try{drawScene(current());}catch(err){}});
+window.addEventListener("resize",function(){scheduleScene();},{passive:true});
 function boot(){
   try{
     render();
@@ -5368,7 +5416,7 @@ importOct2026();
 })();
 
 function $(id){ return document.getElementById(id); }
-function r2(n){ return Math.round((Number(n) || 0) * 100) / 100; }
+function r2(n){ var v=Number(n); if(!isFinite(v))return 0; v=Math.max(-1e9,Math.min(1e9,v)); return Math.round(v*100)/100; }
 function money(n){ return "¥" + r2(n).toFixed(2); }
 function num(n){ return n === "" || n == null ? "" : r2(n).toFixed(2); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -5385,7 +5433,10 @@ function derive(r){
 function load(){
   try {
     var v2 = JSON.parse(storageGet(KEY));
-    if (Array.isArray(v2)) return v2.map(function(r){
+    if (Array.isArray(v2)) return v2.filter(function(r){return r&&typeof r==="object";}).map(function(r){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(String(r.date||"")))r.date=todayStr();
+      ["model","product","name","material","remaining","required"].forEach(function(f){r[f]=String(r[f]==null?"":r[f]);});
+      ["price","qty","materialQty","sales","costUnit","advance","materialCost"].forEach(function(f){var n=Number(r[f]);r[f]=isFinite(n)?n:0;});
       if (r.product === "半成品") r.product = "半成品加工";
       if (r.material === "半成品") r.material = "半成品加工";
       if (r.materialCost == null) {
@@ -5397,7 +5448,8 @@ function load(){
   } catch(e){}
   try {
     var old = JSON.parse(storageGet(OLDKEY)) || [];
-    return old.map(function(r){
+    if(!Array.isArray(old))return [];
+    return old.filter(function(r){return r&&typeof r==="object";}).map(function(r){
       return { id: r.id, date: r.date, model: "", product: "转螺柱", price: r.price, qty: r.qty,
         materialQty: r.qty * 2, sales: r2(r.qty * r.price), name: r.customer || "", material: r.type,
         costUnit: r.cost, advance: r2(r.qty * 2 * r.cost), materialCost: 0, remaining: "", required: "" };
@@ -5406,7 +5458,7 @@ function load(){
 }
 function save(){ storageSet(KEY, JSON.stringify(records)); }
 function loadExpenses(){
-  try { var v = JSON.parse(storageGet(EXPKEY)); if (Array.isArray(v)) return v; } catch(e){}
+  try { var v = JSON.parse(storageGet(EXPKEY)); if (Array.isArray(v)) return v.filter(function(x){return x&&typeof x==="object";}).map(function(x){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||"")))x.date=todayStr();x.material=String(x.material||"");x.note=String(x.note||"");var n=Number(x.amount);x.amount=isFinite(n)?n:0;return x;}); } catch(e){}
   return [];
 }
 function saveExpenses(){ storageSet(EXPKEY, JSON.stringify(expenses)); }
@@ -5753,7 +5805,7 @@ $("lg-eMaterial").addEventListener("change", function(){
 $("lg-btnAddExp").onclick = function(){
   var material = expMaterialVal(), amount = parseFloat($("lg-eAmount").value);
   if (!material) { toast("先填材料名称"); $("lg-eMaterialCustom").focus(); return; }
-  if (!(amount > 0)) { toast("先填金额"); $("lg-eAmount").focus(); return; }
+  if (!(amount > 0) || !isFinite(amount) || amount>1e7) { toast("金额填0到1000万之间"); $("lg-eAmount").focus(); return; }
   expenses.push({ id: Date.now(), date: $("lg-eDate").value || todayStr(), material: material,
     amount: r2(amount), note: $("lg-eNote").value.trim() });
   saveExpenses();
@@ -6314,12 +6366,12 @@ window.__bangxinLedger={
    同版本不弹；全新安装（无记录且无使用数据）只记录不弹；
    旧版升级（有使用数据、无版本记录，如 v2.8 热更新上来）照样弹。 */
 (function(){
-  var CUR=window.__BANGXIN_PAGE_VERSION||"3.11";
+  var CUR=window.__BANGXIN_PAGE_VERSION||"3.12";
   var PDATE=window.__BANGXIN_PAGE_DATE||"2026-12-28";
   var verLine=document.getElementById("homeVerLine");
   if(verLine)verLine.innerHTML="最新版本 <b>v"+CUR+"</b> · 更新日期 "+PDATE;
   var NOTES={
-    "3.11":"· 修复用户版热更新校验（title恢复），两版同步\n· 界面升级：深色渐变/玻璃卡片",
+    "3.12":"· 全面优化：启动/搜索/滑动更流畅，界面细节打磨\n· 健壮性：异常输入与损坏数据容错，账目更安全\n· 功能与价格口径不变",
     "3.10":"· 界面升级：深色渐变背景、玻璃卡片、普通贴底底栏\n· 功能不变，主人版/用户版同步新界面",
     "3.8":"· 用户版改名「合肥邦芯科技定制服务平台」，去掉价格和库存显示，只看尺寸等信息\n· 主人版功能不变",
     "3.6":"· 修密码锁漏洞：新手机第二次打开也不会免密，每次进价格/记账都要输密码\n· 本机已用过免密不变",
